@@ -1,0 +1,152 @@
+<div class="container-fluid py-4">
+  <div class="book-layout row">
+
+    <!-- Sidebar -->
+    <div class="book-sidebar col-12 col-md-3 col-lg-2" dd-view="#sidebar-tutorial"></div>
+
+    <!-- Content -->
+    <div class="book-content col-12 col-md-9 col-lg-10">
+      <div class="chapter-header">
+        <div class="chapter-label">Chapter 4</div>
+        <h1>Router &amp; Routes</h1>
+        <p class="chapter-intro">Defining routes, working with URL parameters and query strings, redirects, middleware, and auth guards.</p>
+      </div>
+
+      <h2>Route Definition Format</h2>
+      <p>Routes are defined as a plain JavaScript array, passed to <code>app.routes($routes)</code>. Each entry is a tuple:</p>
+      <pre><code class="language-javascript gray-bkg">const $routes = [
+  ['when',     '/path',  ControllerClass, options],
+  ['redirect', '/from',  '/to'],
+  ['do',       [fn1, fn2]],       // middleware for all routes
+  ['notfound', NotfoundCtrl],
+];</code></pre>
+
+      <h2>Route Types</h2>
+
+      <h3><code>when</code> — Match a URL</h3>
+      <pre><code class="language-javascript gray-bkg">['when', '/',                   HomeCtrl],
+['when', '/about',              AboutCtrl],
+['when', '/users',              UsersCtrl],
+['when', '/users/:id',          UserDetailCtrl],
+['when', '/users/:id/posts',    UserPostsCtrl],
+['when', '/admin/:section/:id', AdminCtrl],</code></pre>
+
+      <h3><code>redirect</code> — Redirect one path to another</h3>
+      <pre><code class="language-javascript gray-bkg">['redirect', '/home',   '/'],
+['redirect', '/login',  '/auth/login'],</code></pre>
+
+      <h3><code>do</code> — Middleware for all routes</h3>
+      <p>Functions in the <code>do</code> array run before every route match:</p>
+      <pre><code class="language-javascript gray-bkg">async function logNavigation(trx) {
+  console.log('navigating to:', trx.uri);
+}
+
+const $routes = [
+  ['do', [logNavigation]],
+  ['when', '/', HomeCtrl],
+  // ...
+];</code></pre>
+
+      <h3><code>notfound</code> — Catch-all 404</h3>
+      <pre><code class="language-javascript gray-bkg">['notfound', NotfoundCtrl]</code></pre>
+
+      <h2>URL Parameters</h2>
+      <p>Use <code>:param</code> syntax in the route pattern. Parameters are available on the <code>trx.params</code> object inside the controller.</p>
+      <pre><code class="language-javascript gray-bkg">// Route definition:
+['when', '/users/:id', UserCtrl],
+
+// URL: /users/42
+// In UserCtrl:
+async __loader(trx) {
+  console.log(trx.params); // { id: '42' }
+  const userId = trx.params.id;
+}</code></pre>
+
+      <p>Multiple parameters:</p>
+      <pre><code class="language-javascript gray-bkg">// Route: /products/:category/:id
+// URL: /products/electronics/99
+
+async __loader(trx) {
+  console.log(trx.params); // { category: 'electronics', id: '99' }
+}</code></pre>
+
+      <h2>Query Strings</h2>
+      <p>Query string parameters are parsed automatically and available on <code>trx.query</code>:</p>
+      <pre><code class="language-javascript gray-bkg">// URL: /users?sort=name&amp;order=asc&amp;page=2
+async __loader(trx) {
+  console.log(trx.query); // { sort: 'name', order: 'asc', page: '2' }
+}</code></pre>
+
+      <h2>The trx Object</h2>
+      <p>The <code>trx</code> (transitional) object is passed to every lifecycle hook. It contains everything about the current navigation:</p>
+      <div class="table-responsive">
+        <table class="table table-bordered ref-table">
+          <thead><tr><th>Property</th><th>Type</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td><code>trx.uri</code></td><td>string</td><td><code>"/users/42?sort=asc"</code></td></tr>
+            <tr><td><code>trx.params</code></td><td>object</td><td><code>{ id: '42' }</code></td></tr>
+            <tr><td><code>trx.query</code></td><td>object</td><td><code>{ sort: 'asc' }</code></td></tr>
+            <tr><td><code>trx.body</code></td><td>object</td><td><code>{}</code> (always empty for SPA)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Regex in Routes</h2>
+      <p>Route patterns support regular expressions. The pattern is matched against the URL:</p>
+      <pre><code class="language-javascript gray-bkg">// Match /api/v1/users, /api/v2/users, /api/v3/users
+['when', '/api/v.+/users', ApiCtrl],
+
+// Match /shop/cars/bmw, /shop/cars/audi, etc.
+['when', '/shop/cars/.+', CarCtrl],</code></pre>
+
+      <h2>Auth Guards</h2>
+      <p>Auth guards protect routes. They are method names on the <code>$auth</code> object (see Ch.9) that return a boolean. If the guard returns <code>false</code>, the route is blocked and the user is redirected.</p>
+      <pre><code class="language-javascript gray-bkg">const $routes = [
+  ['when', '/',          HomeCtrl],
+  ['when', '/dashboard', DashboardCtrl, { authGuards: ['isLogged'] }],
+  ['when', '/admin',     AdminCtrl,     { authGuards: ['isLogged', 'isAdmin'] }],
+  ['notfound', NotfoundCtrl],
+];
+
+// In Auth class:
+// isLogged() checks for valid JWT token
+// isAdmin() checks user role</code></pre>
+
+      <h2>Programmatic Navigation</h2>
+      <p>Navigate programmatically from within a controller using <code>this.navig.goto()</code>:</p>
+      <pre><code class="language-javascript gray-bkg">// In a controller method:
+async submitForm() {
+  await this.$httpClient.askJSON('/api/login', 'POST', this.$model.form);
+  this.navig.goto('/dashboard');
+}
+
+// Get current URL:
+const current = this.navig.getCurrentURI(); // '/dashboard?tab=settings'
+
+// Get previous URL:
+const prev = this.navig.getPreviousURI(); // '/login'</code></pre>
+
+      <h2>Navigation in HTML</h2>
+      <p>Use <code>dd-href</code> on anchor tags for client-side navigation (no page reload):</p>
+      <pre><code class="language-html gray-bkg">&lt;!-- Client-side navigation --&gt;
+&lt;a href="/about" dd-href&gt;About&lt;/a&gt;
+&lt;a href="/users/42" dd-href&gt;View User&lt;/a&gt;
+&lt;a href="/search?q=dodo" dd-href&gt;Search&lt;/a&gt;
+
+&lt;!-- External link — normal anchor, no dd-href --&gt;
+&lt;a href="https://github.com" target="_blank"&gt;GitHub&lt;/a&gt;</code></pre>
+
+      <div class="callout callout-info">
+        <div class="callout-title"><i class="fa-solid fa-circle-info"></i> How it works</div>
+        DoDo uses hash-based routing (<code>/#/path</code>) by default. The <code>dd-href</code> directive intercepts the click and updates <code>window.location.hash</code> instead of triggering a full page load.
+      </div>
+
+      <!-- Navigation -->
+      <div class="book-nav">
+        <a href="/tutorial/app" dd-href class="btn-nav btn-nav-prev"><i class="fa-solid fa-arrow-left me-1"></i> App &amp; AppOne</a>
+        <a href="/tutorial/controller" dd-href class="btn-nav btn-nav-next">Controller <i class="fa-solid fa-arrow-right ms-1"></i></a>
+      </div>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,22 @@
+{
+  "name": "dodojs-dev",
+  "version": "1.0.0",
+  "description": "dodojs.dev — Book-style tutorial site for the Dodo JS framework",
+  "author": "smikodanic@gmail.com",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --config vite.config.js",
+    "build": "vite build",
+    "prod": "vite --config vite.config.js --mode production",
+    "server": "export PORT=5053 && node server/index.js",
+    "inst": "rm -rf node_modules && rm -f package-lock.json && npm install --prefer-online"
+  },
+  "dependencies": {
+    "@mikosoft/dodo": "file:../dodo-framework/dodo",
+    "@mikosoft/spa-server": "^2.2.1"
+  },
+  "devDependencies": {
+    "vite": "^6.3.5"
+  }
+}

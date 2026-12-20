@@ -1,0 +1,200 @@
+<div class="container-fluid py-4">
+  <div class="book-layout row">
+
+    <!-- Sidebar -->
+    <div class="book-sidebar col-12 col-md-3 col-lg-2" dd-view="#sidebar-tutorial"></div>
+
+    <!-- Content -->
+    <div class="book-content col-12 col-md-9 col-lg-10">
+      <div class="chapter-header">
+        <div class="chapter-label">Chapter 1</div>
+        <h1>Introduction &amp; Overview</h1>
+        <p class="chapter-intro">What is DoDo, its design philosophy, and how it fits into the JavaScript ecosystem.</p>
+      </div>
+
+      <h2>What is DoDo?</h2>
+      <p>DoDo is a lightweight JavaScript framework for building reactive single-page applications (SPAs) using the classic <strong>Model-View-Controller (MVC)</strong> pattern. It is inspired by AngularJS 1.x — which pioneered the concept of HTML directives and a reactive scope — but modernized for ES6+ and stripped of everything non-essential.</p>
+      <p>The core idea is simple: <strong>one controller manages one page</strong>. That controller has a reactive <code>$model</code> object. When you change data on <code>$model</code>, the DOM updates automatically. HTML templates use <code>dd-*</code> attributes (directives) to declare what updates when.</p>
+
+      <div class="callout callout-info">
+        <div class="callout-title"><i class="fa-solid fa-circle-info"></i> Version</div>
+        This tutorial covers DoDo Framework <strong>v1.5.1</strong>. Install it with: <code>npm install @mikosoft/dodo</code>
+      </div>
+
+      <h2>Design Philosophy</h2>
+      <ul>
+        <li><strong>No build tools required</strong> — DoDo works with plain <code>&lt;script type="module"&gt;</code>. Vite is optional (but recommended for <code>?raw</code> HTML imports).</li>
+        <li><strong>No TypeScript</strong> — Plain JavaScript. Fewer abstractions, easier debugging, no compile step friction.</li>
+        <li><strong>No virtual DOM</strong> — DoDo updates real DOM nodes directly based on model changes. Simpler mental model.</li>
+        <li><strong>Zero dependencies</strong> — The framework itself has no npm runtime dependencies.</li>
+        <li><strong>MVC, not components</strong> — One controller per route. Data flows top-down. No component trees to manage.</li>
+      </ul>
+
+      <h2>How DoDo Compares</h2>
+      <div class="table-responsive">
+        <table class="table table-bordered ref-table">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>DoDo</th>
+              <th>Angular</th>
+              <th>Vue</th>
+              <th>React</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Pattern</td>
+              <td>MVC</td>
+              <td>Component</td>
+              <td>Component</td>
+              <td>Component</td>
+            </tr>
+            <tr>
+              <td>DOM Strategy</td>
+              <td>Direct DOM</td>
+              <td>Zone.js</td>
+              <td>Virtual DOM</td>
+              <td>Virtual DOM</td>
+            </tr>
+            <tr>
+              <td>TypeScript</td>
+              <td>Optional</td>
+              <td>Required</td>
+              <td>Optional</td>
+              <td>Optional</td>
+            </tr>
+            <tr>
+              <td>Build Tool</td>
+              <td>Optional</td>
+              <td>Required</td>
+              <td>Required</td>
+              <td>Required</td>
+            </tr>
+            <tr>
+              <td>Bundle Size</td>
+              <td>~25KB</td>
+              <td>~130KB</td>
+              <td>~95KB</td>
+              <td>~45KB</td>
+            </tr>
+            <tr>
+              <td>Learning Curve</td>
+              <td>Low</td>
+              <td>High</td>
+              <td>Medium</td>
+              <td>Medium</td>
+            </tr>
+            <tr>
+              <td>Runs in Extensions</td>
+              <td>Yes</td>
+              <td>Partial</td>
+              <td>Partial</td>
+              <td>Partial</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>When to Use DoDo</h2>
+      <p>DoDo is a great choice when:</p>
+      <ul>
+        <li>You want a simple, predictable MVC structure without framework magic</li>
+        <li>You're building browser extensions, Electron apps, or Cordova apps where component frameworks are overkill</li>
+        <li>Your team is comfortable with vanilla JavaScript and HTML</li>
+        <li>You want fast startup time and a tiny payload</li>
+        <li>You need routing, reactivity, and HTTP utilities without pulling in a full ecosystem</li>
+      </ul>
+
+      <h2>Core Concepts</h2>
+      <p>Before diving into code, here are the five building blocks you'll work with throughout this tutorial:</p>
+
+      <div class="row g-3 mt-1">
+        <div class="col-md-6">
+          <div class="card border-0 bg-light h-100">
+            <div class="card-body">
+              <h6 class="text-primary fw-bold"><i class="fa-solid fa-route me-2"></i>Router</h6>
+              <p class="mb-0 small">Maps URL paths to controllers using a simple array of route definitions.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card border-0 bg-light h-100">
+            <div class="card-body">
+              <h6 class="text-primary fw-bold"><i class="fa-solid fa-gear me-2"></i>Controller</h6>
+              <p class="mb-0 small">Handles the lifecycle of a page: load views, initialize data, render, fetch, destroy.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card border-0 bg-light h-100">
+            <div class="card-body">
+              <h6 class="text-primary fw-bold"><i class="fa-solid fa-database me-2"></i>Model</h6>
+              <p class="mb-0 small">A reactive <code>$model</code> Proxy object. Set a property → DOM updates automatically.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card border-0 bg-light h-100">
+            <div class="card-body">
+              <h6 class="text-primary fw-bold"><i class="fa-solid fa-file-code me-2"></i>View</h6>
+              <p class="mb-0 small">HTML fragments loaded into named slots (<code>dd-view</code>) in the SPA shell.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-12">
+          <div class="card border-0 bg-light">
+            <div class="card-body">
+              <h6 class="text-primary fw-bold"><i class="fa-solid fa-code me-2"></i>Directives (dd-*)</h6>
+              <p class="mb-0 small">HTML attributes like <code>dd-text</code>, <code>dd-each</code>, <code>dd-if</code>, <code>dd-click</code> that bind the view to the model declaratively.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h2>A Minimal App</h2>
+      <p>Here is the smallest possible DoDo application:</p>
+
+      <div class="code-label"><i class="fa-solid fa-file-code me-1"></i>index.html</div>
+      <pre><code class="language-html gray-bkg">&lt;!DOCTYPE HTML&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;My DoDo App&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;main dd-view="#main"&gt;&lt;/main&gt;
+  &lt;script type="module" src="/app.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+      <div class="code-label"><i class="fa-solid fa-file-code me-1"></i>app.js</div>
+      <pre><code class="language-javascript gray-bkg">import { App, Controller } from '@mikosoft/dodo';
+
+class HomeCtrl extends Controller {
+  async __loader(trx) {
+    this.loadView('#main', '&lt;h1 dd-text="$model.greeting"&gt;&lt;/h1&gt;');
+  }
+  async __init(trx) {
+    this.$model.greeting = 'Hello, DoDo!';
+  }
+  async __rend(trx) {
+    await this.render();
+  }
+}
+
+new App()
+  .routes([['when', '/', HomeCtrl]])
+  .listen();</code></pre>
+
+      <p>That's it. The browser renders <code>&lt;h1&gt;Hello, DoDo!&lt;/h1&gt;</code>. As you read through the tutorial, you'll learn how to build on this foundation.</p>
+
+      <!-- Navigation -->
+      <div class="book-nav">
+        <span></span>
+        <a href="/tutorial/installation" dd-href class="btn-nav btn-nav-next">Installation &amp; Setup <i class="fa-solid fa-arrow-right ms-1"></i></a>
+      </div>
+    </div>
+
+  </div>
+</div>

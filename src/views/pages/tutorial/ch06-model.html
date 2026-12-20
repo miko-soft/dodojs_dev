@@ -1,0 +1,145 @@
+<div class="container-fluid py-4">
+  <div class="book-layout row">
+
+    <!-- Sidebar -->
+    <div class="book-sidebar col-12 col-md-3 col-lg-2" dd-view="#sidebar-tutorial"></div>
+
+    <!-- Content -->
+    <div class="book-content col-12 col-md-9 col-lg-10">
+      <div class="chapter-header">
+        <div class="chapter-label">Chapter 6</div>
+        <h1>Model &amp; Reactivity</h1>
+        <p class="chapter-intro">The Proxy-based reactive <code>$model</code>, how automatic DOM updates work, deep nesting, and the <code>$modeler</code> helper API.</p>
+      </div>
+
+      <h2>What is $model?</h2>
+      <p>Every controller has a <code>this.$model</code> property — a JavaScript <code>Proxy</code> object. When you <strong>assign a value</strong> to any property on <code>$model</code>, DoDo automatically re-renders the DOM elements bound to that property via <code>dd-*</code> directives.</p>
+
+      <pre><code class="language-javascript gray-bkg">async __init(trx) {
+  this.$model.title  = 'Hello';   // triggers render('title')
+  this.$model.users  = [];        // triggers render('users')
+  this.$model.isOpen = false;     // triggers render('isOpen')
+}</code></pre>
+
+      <p>You don't need to call <code>render()</code> manually after changing <code>$model</code> — it happens automatically.</p>
+
+      <div class="callout callout-info">
+        <div class="callout-title"><i class="fa-solid fa-circle-info"></i> When does rendering happen?</div>
+        The initial <code>await this.render()</code> in <code>__rend()</code> processes <em>all</em> directives. After that, any assignment to <code>$model</code> automatically re-renders only the elements bound to that specific property.
+      </div>
+
+      <h2>Reactivity in Practice</h2>
+      <pre><code class="language-javascript gray-bkg">// In __postrend or any method:
+async loadUsers() {
+  const resp = await this.$httpClient.askJSON('/api/users', 'GET');
+  this.$model.users = resp.res.content;
+  // → automatically re-renders all dd-each="users" elements
+}
+
+toggleMenu() {
+  this.$model.menuOpen = !this.$model.menuOpen;
+  // → automatically updates all dd-visible="$model.menuOpen" elements
+}
+
+setError(msg) {
+  this.$model.error = msg;
+  // → updates dd-text="$model.error", dd-if="$model.error", etc.
+}</code></pre>
+
+      <h2>Deep Object Nesting</h2>
+      <p>DoDo's Proxy works recursively — changes to nested properties also trigger renders:</p>
+      <pre><code class="language-javascript gray-bkg">this.$model.user = { name: 'Ana', address: { city: 'Zagreb' } };
+
+// Later:
+this.$model.user.name = 'Maja';
+// → triggers render('user') — re-renders dd-text="$model.user.name"
+
+this.$model.user.address.city = 'Split';
+// → triggers render('user') — re-renders deep nested bindings</code></pre>
+
+      <h2>Debouncing</h2>
+      <p>Multiple rapid assignments to the <em>same</em> property are debounced — only the last value triggers a render:</p>
+      <pre><code class="language-javascript gray-bkg">// These 3 assignments collapse into 1 render:
+this.$model.counter = 1;
+this.$model.counter = 2;
+this.$model.counter = 100; // → only renders with 100</code></pre>
+
+      <h2>Serial Queue</h2>
+      <p>When <em>different</em> properties are changed in quick succession, renders are queued and executed one after another (not simultaneously) to prevent DOM conflicts:</p>
+      <pre><code class="language-javascript gray-bkg">this.$model.users    = data.users;    // queued first
+this.$model.isLoading = false;         // queued second
+this.$model.total    = data.total;    // queued third
+// → renders in sequence: users → isLoading → total</code></pre>
+
+      <h2>model-change Event</h2>
+      <p>Every model change emits a <code>model-change</code> event on the document. Useful for cross-controller communication:</p>
+      <pre><code class="language-javascript gray-bkg">// In any controller:
+document.addEventListener('model-change', (evt) => {
+  const { modelName, newValue } = evt.detail;
+  console.log(`${modelName} changed to`, newValue);
+});</code></pre>
+
+      <h2>$modeler — Helper API</h2>
+      <p>The <code>$modeler</code> provides helper methods for common model operations, especially for arrays.</p>
+
+      <h3>Basic Usage</h3>
+      <pre><code class="language-javascript gray-bkg">// Select which model property to work with:
+this.$modeler.use('items')
+
+// Then chain operations:
+this.$modeler.use('items').mpush({ id: 1, name: 'New' });
+this.$modeler.use('items').mpop();
+this.$modeler.use('items').mrender(); // force re-render</code></pre>
+
+      <h3>$modeler Methods</h3>
+      <div class="table-responsive">
+        <table class="table table-bordered ref-table">
+          <thead><tr><th>Method</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>.use(modelName)</code></td><td>Select a model property to operate on</td></tr>
+            <tr><td><code>.setValue(value, path?)</code></td><td>Set value (optionally at a dot-path)</td></tr>
+            <tr><td><code>.getValue(path?)</code></td><td>Get value (optionally from a dot-path)</td></tr>
+            <tr><td><code>.mpush(item)</code></td><td>Push item to array + re-render</td></tr>
+            <tr><td><code>.mpop()</code></td><td>Pop last item from array + re-render</td></tr>
+            <tr><td><code>.munshift(item)</code></td><td>Prepend item to array + re-render</td></tr>
+            <tr><td><code>.mshift()</code></td><td>Remove first item from array + re-render</td></tr>
+            <tr><td><code>.mreverse()</code></td><td>Reverse array in place + re-render</td></tr>
+            <tr><td><code>.mrender()</code></td><td>Force re-render of this property</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>$modeler Examples</h3>
+      <pre><code class="language-javascript gray-bkg">// Add item to list:
+this.$modeler.use('todos').mpush({ id: Date.now(), text: 'Buy milk', done: false });
+
+// Remove last item:
+this.$modeler.use('todos').mpop();
+
+// Set a nested value:
+this.$modeler.use('user').setValue('Zagreb', 'address.city');
+
+// Get a nested value:
+const city = this.$modeler.use('user').getValue('address.city');
+console.log(city); // 'Zagreb'
+
+// Force re-render after external mutation:
+this.$model.todos.sort((a, b) => a.text.localeCompare(b.text));
+this.$modeler.use('todos').mrender();</code></pre>
+
+      <h2>Reading Model Values</h2>
+      <p>Reading <code>$model</code> properties works just like a plain object — no special syntax:</p>
+      <pre><code class="language-javascript gray-bkg">const name  = this.$model.user.name;
+const count = this.$model.items.length;
+const first = this.$model.items[0];
+const all   = JSON.parse(JSON.stringify(this.$model.items)); // deep clone</code></pre>
+
+      <!-- Navigation -->
+      <div class="book-nav">
+        <a href="/tutorial/controller" dd-href class="btn-nav btn-nav-prev"><i class="fa-solid fa-arrow-left me-1"></i> Controller</a>
+        <a href="/tutorial/view" dd-href class="btn-nav btn-nav-next">View &amp; loadView <i class="fa-solid fa-arrow-right ms-1"></i></a>
+      </div>
+    </div>
+
+  </div>
+</div>

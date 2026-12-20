@@ -1,0 +1,189 @@
+<div class="container-fluid py-4">
+  <div class="book-layout row">
+
+    <!-- Sidebar -->
+    <div class="book-sidebar col-12 col-md-3 col-lg-2" dd-view="#sidebar-tutorial"></div>
+
+    <!-- Content -->
+    <div class="book-content col-12 col-md-9 col-lg-10">
+      <div class="chapter-header">
+        <div class="chapter-label">Chapter 2</div>
+        <h1>Installation &amp; Setup</h1>
+        <p class="chapter-intro">Installing DoDo via npm, structuring your project, configuring Vite, and creating the SPA shell.</p>
+      </div>
+
+      <h2>Prerequisites</h2>
+      <ul>
+        <li><strong>Node.js</strong> v18+ and <strong>npm</strong></li>
+        <li>A modern browser (Chrome, Firefox, Edge, Safari)</li>
+        <li>Basic knowledge of JavaScript ES6+ (classes, async/await, modules)</li>
+      </ul>
+
+      <h2>Install DoDo</h2>
+      <pre><code class="language-bash gray-bkg">npm install @mikosoft/dodo</code></pre>
+
+      <p>For development with Vite (recommended — enables <code>?raw</code> HTML imports and HMR):</p>
+      <pre><code class="language-bash gray-bkg">npm install @mikosoft/dodo
+npm install --save-dev vite</code></pre>
+
+      <h2>Recommended Project Structure</h2>
+      <pre><code class="language-bash gray-bkg">my-app/
+├── package.json
+├── vite.config.js
+├── server/
+│   └── index.js          # production spa-server
+└── src/
+    ├── index.html         # SPA shell
+    ├── app.js             # app entry point
+    ├── styles.css         # global styles
+    ├── conf/
+    │   ├── $routes.js     # route definitions
+    │   ├── $debugOpts.js  # debug flags
+    │   └── index.js       # re-exports
+    ├── views/
+    │   ├── inc/
+    │   │   ├── navbar.html
+    │   │   └── footer.html
+    │   └── pages/
+    │       └── home/
+    │           └── main.html
+    └── controllers/
+        ├── HomeCtrl.js
+        └── NotfoundCtrl.js</code></pre>
+
+      <h2>package.json</h2>
+      <pre><code class="language-json gray-bkg">{
+  "name": "my-dodo-app",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev":    "vite --config vite.config.js",
+    "build":  "vite build",
+    "server": "export PORT=5000 &amp;&amp; node server/index.js"
+  },
+  "dependencies": {
+    "@mikosoft/dodo":       "^1.5.1",
+    "@mikosoft/spa-server": "^2.2.1"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}</code></pre>
+
+      <h2>vite.config.js</h2>
+      <pre><code class="language-javascript gray-bkg">import { defineConfig } from 'vite';
+
+export default defineConfig({
+  root:        'src',
+  publicDir:   'public',
+  server: {
+    host: '127.0.0.1',
+    port: 5100,
+    hmr:  true,
+  },
+  build: {
+    outDir:     '../dist',
+    emptyOutDir: true,
+  },
+});</code></pre>
+
+      <div class="callout callout-tip">
+        <div class="callout-title"><i class="fa-solid fa-lightbulb"></i> Tip</div>
+        Setting <code>root: 'src'</code> means all your source files live under <code>src/</code>. Vite serves <code>src/index.html</code> as the entry point. The <code>public/</code> directory (inside <code>src/</code>) is copied as-is to the output — good for fonts, images, favicons.
+      </div>
+
+      <h2>The SPA Shell — index.html</h2>
+      <p>The SPA shell is a single HTML file that acts as the skeleton. DoDo injects HTML fragments into named slots via <code>dd-view</code> attributes.</p>
+      <pre><code class="language-html gray-bkg">&lt;!DOCTYPE HTML&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;My App&lt;/title&gt;
+  &lt;meta name="description" content=""&gt;
+  &lt;link rel="stylesheet" href="/styles.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+  &lt;!-- View slots — DoDo injects HTML fragments here --&gt;
+  &lt;nav dd-view="#navbar"&gt;&lt;/nav&gt;
+  &lt;main dd-view="#main"&gt;&lt;/main&gt;
+  &lt;footer dd-view="#footer"&gt;&lt;/footer&gt;
+
+  &lt;script type="module" src="/app.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+      <p>Key points:</p>
+      <ul>
+        <li>The <code>dd-view="#navbar"</code> attribute marks an element as a named view slot. The <code>#navbar</code> identifier is used in controllers to inject HTML.</li>
+        <li>There can be as many slots as you need — typically <code>#navbar</code>, <code>#main</code>, and <code>#footer</code>.</li>
+        <li>The shell has no actual content — it is completely filled by controllers at runtime.</li>
+      </ul>
+
+      <h2>App Entry Point — app.js</h2>
+      <pre><code class="language-javascript gray-bkg">import { App } from '@mikosoft/dodo';
+import { $routes, $debugOpts } from './conf/index.js';
+
+const app = new App();
+app
+  .debug($debugOpts)
+  .routes($routes)
+  .listen();</code></pre>
+
+      <h2>Debug Options — conf/$debugOpts.js</h2>
+      <p>DoDo has built-in debug logging for every subsystem. All flags default to <code>false</code>.</p>
+      <pre><code class="language-javascript gray-bkg">const $debugOpts = {
+  warnings:    false,  // show framework warnings
+  exeRoute:    false,  // log route execution
+  ddRender:    false,  // log directive rendering
+  ddListeners: false,  // log event binding
+  model:       false,  // log model changes
+  loadView:    false,  // log view loading
+  render:      false,  // log render calls
+  navig:       false,  // log navigation events
+};
+
+export { $debugOpts };</code></pre>
+
+      <h2>Routes — conf/$routes.js</h2>
+      <pre><code class="language-javascript gray-bkg">import HomeCtrl from '../controllers/HomeCtrl.js';
+import NotfoundCtrl from '../controllers/NotfoundCtrl.js';
+
+const $routes = [
+  ['when',     '/',  HomeCtrl],
+  ['notfound', NotfoundCtrl],
+];
+
+export { $routes };</code></pre>
+
+      <h2>Start the Dev Server</h2>
+      <pre><code class="language-bash gray-bkg">npm run dev
+# → http://127.0.0.1:5100</code></pre>
+
+      <p>The Vite dev server starts with hot module replacement (HMR). Edit any file and the browser updates instantly.</p>
+
+      <h2>Production Build</h2>
+      <pre><code class="language-bash gray-bkg">npm run build
+# → builds to /dist</code></pre>
+
+      <p>To serve the production build, install <code>@mikosoft/spa-server</code> and create <code>server/index.js</code>:</p>
+      <pre><code class="language-javascript gray-bkg">import { SpaServer } from '@mikosoft/spa-server';
+
+const server = new SpaServer({
+  port: 5000,
+  staticDir: '../dist',
+  indexFile: 'index.html',
+});
+
+server.start();</code></pre>
+
+      <!-- Navigation -->
+      <div class="book-nav">
+        <a href="/tutorial/introduction" dd-href class="btn-nav btn-nav-prev"><i class="fa-solid fa-arrow-left me-1"></i> Introduction</a>
+        <a href="/tutorial/app" dd-href class="btn-nav btn-nav-next">App &amp; AppOne <i class="fa-solid fa-arrow-right ms-1"></i></a>
+      </div>
+    </div>
+
+  </div>
+</div>

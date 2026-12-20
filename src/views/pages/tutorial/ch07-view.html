@@ -1,0 +1,146 @@
+<div class="container-fluid py-4">
+  <div class="book-layout row">
+
+    <!-- Sidebar -->
+    <div class="book-sidebar col-12 col-md-3 col-lg-2" dd-view="#sidebar-tutorial"></div>
+
+    <!-- Content -->
+    <div class="book-content col-12 col-md-9 col-lg-10">
+      <div class="chapter-header">
+        <div class="chapter-label">Chapter 7</div>
+        <h1>View &amp; loadView</h1>
+        <p class="chapter-intro">Loading HTML view fragments into slots, insert modes, selfview, dynamic JS loading, and best practices for structuring views.</p>
+      </div>
+
+      <h2>How Views Work</h2>
+      <p>DoDo uses a slot-based view system. The <code>index.html</code> shell has named slots (<code>dd-view="#name"</code>). Controllers inject HTML strings into those slots using <code>this.loadView()</code>.</p>
+      <p>With Vite, HTML files are imported as strings using the <code>?raw</code> suffix — no extra tooling needed:</p>
+      <pre><code class="language-javascript gray-bkg">import main from '/views/pages/home/main.html?raw';
+
+async __loader(trx) {
+  this.loadView('#main', main);
+}</code></pre>
+
+      <h2>loadView Signature</h2>
+      <pre><code class="language-javascript gray-bkg">this.loadView(selector, htmlContent, mode = 'inner');</code></pre>
+      <div class="table-responsive">
+        <table class="table table-bordered ref-table">
+          <thead><tr><th>Parameter</th><th>Type</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>selector</code></td><td>string</td><td>CSS selector for the slot element, e.g. <code>'#main'</code>, <code>'.content'</code></td></tr>
+            <tr><td><code>htmlContent</code></td><td>string</td><td>HTML string to inject</td></tr>
+            <tr><td><code>mode</code></td><td>string</td><td>Insert mode: <code>'inner'</code>, <code>'sibling'</code>, <code>'prepend'</code>, <code>'append'</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Insert Modes</h2>
+
+      <h3>inner (default)</h3>
+      <p>Replaces the entire <em>inner</em> HTML of the slot element. The slot element itself remains in the DOM.</p>
+      <pre><code class="language-javascript gray-bkg">this.loadView('#main', html);         // replaces innerHTML of #main
+this.loadView('#main', html, 'inner'); // same</code></pre>
+
+      <h3>sibling</h3>
+      <p>Inserts the HTML as a <em>sibling</em> element directly after the slot element.</p>
+      <pre><code class="language-javascript gray-bkg">this.loadView('#notifications', alertHtml, 'sibling');</code></pre>
+
+      <h3>prepend</h3>
+      <p>Inserts the HTML at the <em>beginning</em> of the slot element's content (before existing children).</p>
+      <pre><code class="language-javascript gray-bkg">this.loadView('#list', newItemHtml, 'prepend');</code></pre>
+
+      <h3>append</h3>
+      <p>Inserts the HTML at the <em>end</em> of the slot element's content (after existing children).</p>
+      <pre><code class="language-javascript gray-bkg">this.loadView('#log', newLogEntryHtml, 'append');</code></pre>
+
+      <h2>View Slots in index.html</h2>
+      <p>Slots are elements with the <code>dd-view</code> attribute in the SPA shell:</p>
+      <pre><code class="language-html gray-bkg">&lt;!-- Typical 3-slot layout --&gt;
+&lt;nav dd-view="#navbar"&gt;&lt;/nav&gt;
+&lt;main dd-view="#main"&gt;&lt;/main&gt;
+&lt;footer dd-view="#footer"&gt;&lt;/footer&gt;
+
+&lt;!-- You can have as many slots as needed --&gt;
+&lt;aside dd-view="#sidebar"&gt;&lt;/aside&gt;
+&lt;div class="notifications" dd-view="#alerts"&gt;&lt;/div&gt;</code></pre>
+
+      <h2>Inline HTML Strings</h2>
+      <p>For small views, you can pass HTML strings directly — no file needed:</p>
+      <pre><code class="language-javascript gray-bkg">async __loader(trx) {
+  this.loadView('#main', `
+    &lt;div class="container py-5"&gt;
+      &lt;h1 dd-text="$model.title"&gt;&lt;/h1&gt;
+      &lt;p dd-text="$model.body"&gt;&lt;/p&gt;
+    &lt;/div&gt;
+  `);
+}</code></pre>
+
+      <h2>loadSelfview — AppOne</h2>
+      <p>When using <code>AppOne</code>, there are no route-based slots. Instead, mark the view container with <code>dd-selfview</code> in HTML, then call <code>this.loadSelfview()</code>:</p>
+      <pre><code class="language-html gray-bkg">&lt;!-- index.html --&gt;
+&lt;div dd-selfview&gt;
+  &lt;h1 dd-text="$model.title"&gt;&lt;/h1&gt;
+  &lt;button dd-click="greet()"&gt;Greet&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+      <pre><code class="language-javascript gray-bkg">// In AppOne controller:
+async __loader(trx) {
+  this.loadSelfview(); // reads and registers the dd-selfview element
+}</code></pre>
+
+      <h2>loadJS — Dynamic Script Loading</h2>
+      <p>Load an external JavaScript file dynamically from within a controller:</p>
+      <pre><code class="language-javascript gray-bkg">async __loader(trx) {
+  // Load a script (waits for it to load)
+  await this.loadJS('https://cdn.example.com/chart.min.js', {
+    isModule: false,
+    isDefer:  true,
+    id:       'chartjs-script',
+  });
+}
+
+async __postrend(trx) {
+  // Now window.Chart is available
+  new window.Chart(document.getElementById('myChart'), { ... });
+}</code></pre>
+
+      <h3>loadJS Options</h3>
+      <div class="table-responsive">
+        <table class="table table-bordered ref-table">
+          <thead><tr><th>Option</th><th>Default</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>isModule</code></td><td><code>false</code></td><td>Add <code>type="module"</code> to the script tag</td></tr>
+            <tr><td><code>isDefer</code></td><td><code>false</code></td><td>Add <code>defer</code> attribute</td></tr>
+            <tr><td><code>id</code></td><td>auto</td><td>Script element ID (prevents duplicate loads)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Recommended View File Structure</h2>
+      <pre><code class="language-bash gray-bkg">src/views/
+├── inc/
+│   ├── navbar.html       # shared header
+│   └── footer.html       # shared footer
+└── pages/
+    ├── home/
+    │   └── main.html
+    ├── users/
+    │   ├── list.html
+    │   └── detail.html
+    └── admin/
+        ├── dashboard.html
+        └── settings.html</code></pre>
+
+      <div class="callout callout-tip">
+        <div class="callout-title"><i class="fa-solid fa-lightbulb"></i> Best Practice</div>
+        Keep views as pure HTML. No JavaScript logic in HTML files — that belongs in controllers. Views should only contain HTML structure, Bootstrap classes, and <code>dd-*</code> directives.
+      </div>
+
+      <!-- Navigation -->
+      <div class="book-nav">
+        <a href="/tutorial/model" dd-href class="btn-nav btn-nav-prev"><i class="fa-solid fa-arrow-left me-1"></i> Model</a>
+        <a href="/tutorial/directives" dd-href class="btn-nav btn-nav-next">Directives <i class="fa-solid fa-arrow-right ms-1"></i></a>
+      </div>
+    </div>
+
+  </div>
+</div>

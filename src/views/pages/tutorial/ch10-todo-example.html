@@ -1,0 +1,249 @@
+<div class="container-fluid py-4">
+  <div class="book-layout row">
+
+    <!-- Sidebar -->
+    <div class="book-sidebar col-12 col-md-3 col-lg-2" dd-view="#sidebar-tutorial"></div>
+
+    <!-- Content -->
+    <div class="book-content col-12 col-md-9 col-lg-10">
+      <div class="chapter-header">
+        <div class="chapter-label">Chapter 10</div>
+        <h1>Complete Todo Example</h1>
+        <p class="chapter-intro">Build a full CRUD Todo application from scratch, using $model reactivity, dd-* directives, dd-each loops, two-way binding, and event handling.</p>
+      </div>
+
+      <p>This chapter builds a minimal but complete todo app. It demonstrates every major concept from the tutorial working together: routing, controller lifecycle, reactive model, directives, loops, events, and two-way data binding.</p>
+
+      <div class="callout callout-tip">
+        <div class="callout-title"><i class="fa-solid fa-lightbulb"></i> What we'll build</div>
+        A single-page todo app with: add todo (Enter key), mark as done (checkbox), delete todo (button), show remaining count, clear completed button — all reactive, no manual DOM manipulation.
+      </div>
+
+      <h2 id="file-structure">File Structure</h2>
+      <pre><code class="language-bash gray-bkg">my-todo/
+├── package.json
+├── vite.config.js
+└── src/
+    ├── index.html
+    ├── app.js
+    ├── styles.css
+    ├── conf/
+    │   ├── $routes.js
+    │   └── $debugOpts.js
+    ├── views/
+    │   └── pages/
+    │       └── todo/
+    │           └── todo.html
+    └── controllers/
+        └── TodoCtrl.js</code></pre>
+
+      <h2 id="index-html">index.html</h2>
+      <pre><code class="language-html gray-bkg">&lt;!DOCTYPE HTML&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;DoDo Todo&lt;/title&gt;
+  &lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"&gt;
+  &lt;link rel="stylesheet" href="/styles.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;main dd-view="#main"&gt;&lt;/main&gt;
+  &lt;script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"&gt;&lt;/script&gt;
+  &lt;script type="module" src="/app.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+      <h2 id="todo-view">todo.html — The View</h2>
+      <p>This is the HTML template for the todo app. It uses directives for all dynamic behaviour:</p>
+      <pre><code class="language-html gray-bkg">&lt;div class="container py-5" style="max-width: 600px;"&gt;
+  &lt;h1 class="text-center mb-4"&gt;My Todos&lt;/h1&gt;
+
+  &lt;!-- Add new todo --&gt;
+  &lt;div class="input-group mb-4"&gt;
+    &lt;input
+      class="form-control form-control-lg"
+      placeholder="What needs to be done? Press Enter..."
+      dd-model="$model.newTodo"
+      dd-enter="addTodo()"
+    &gt;
+    &lt;button class="btn btn-primary" dd-click="addTodo()"&gt;Add&lt;/button&gt;
+  &lt;/div&gt;
+
+  &lt;!-- Filter tabs --&gt;
+  &lt;ul class="nav nav-tabs mb-3"&gt;
+    &lt;li class="nav-item"&gt;
+      &lt;a class="nav-link" href="#" dd-class="$model.filter === 'all' ? 'active' : ''" dd-click="setFilter('all')"&gt;All&lt;/a&gt;
+    &lt;/li&gt;
+    &lt;li class="nav-item"&gt;
+      &lt;a class="nav-link" href="#" dd-class="$model.filter === 'active' ? 'active' : ''" dd-click="setFilter('active')"&gt;Active&lt;/a&gt;
+    &lt;/li&gt;
+    &lt;li class="nav-item"&gt;
+      &lt;a class="nav-link" href="#" dd-class="$model.filter === 'done' ? 'active' : ''" dd-click="setFilter('done')"&gt;Done&lt;/a&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+
+  &lt;!-- Todo list --&gt;
+  &lt;ul class="list-group mb-3"&gt;
+    &lt;li class="list-group-item d-flex align-items-center gap-3" dd-each="filtered"&gt;
+      &lt;input
+        type="checkbox"
+        class="form-check-input flex-shrink-0"
+        dd-checked="$model.done"
+        dd-change="toggleDone($model.id)"
+      &gt;
+      &lt;span
+        dd-text="$model.text"
+        dd-class="$model.done ? 'text-decoration-line-through text-muted' : ''"
+        style="flex:1"
+      &gt;&lt;/span&gt;
+      &lt;button
+        class="btn btn-sm btn-outline-danger"
+        dd-click="deleteTodo($model.id)"
+      &gt;&times;&lt;/button&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+
+  &lt;!-- Empty state --&gt;
+  &lt;div class="text-center text-muted py-4" dd-visible="$model.filtered.length === 0"&gt;
+    No todos here. 🎉
+  &lt;/div&gt;
+
+  &lt;!-- Footer stats --&gt;
+  &lt;div class="d-flex justify-content-between align-items-center text-muted small" dd-visible="$model.todos.length &gt; 0"&gt;
+    &lt;span&gt;&lt;strong dd-text="$model.remaining"&gt;&lt;/strong&gt; item(s) left&lt;/span&gt;
+    &lt;button class="btn btn-sm btn-link text-danger" dd-click="clearCompleted()" dd-visible="$model.completedCount &gt; 0"&gt;
+      Clear completed (&lt;span dd-text="$model.completedCount"&gt;&lt;/span&gt;)
+    &lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+      <h2 id="todo-ctrl">TodoCtrl.js — The Controller</h2>
+      <pre><code class="language-javascript gray-bkg">import { Controller } from '@mikosoft/dodo';
+import main from '/views/pages/todo/todo.html?raw';
+
+export default class TodoCtrl extends Controller {
+  constructor(app) { super(); }
+
+  async __loader(trx) {
+    this.setTitle('My Todos — DoDo');
+    this.loadView('#main', main);
+  }
+
+  async __init(trx) {
+    // Load saved todos from localStorage
+    const saved = JSON.parse(localStorage.getItem('dodo-todos') || '[]');
+
+    this.$model.todos          = saved;
+    this.$model.newTodo        = '';
+    this.$model.filter         = 'all';
+    this.$model.filtered       = saved;
+    this.$model.remaining      = saved.filter(t =&gt; !t.done).length;
+    this.$model.completedCount = saved.filter(t =&gt; t.done).length;
+  }
+
+  async __rend(trx) {
+    await this.render();
+  }
+
+  // ===== Custom Methods =====
+
+  _refresh() {
+    const todos = this.$model.todos;
+    const filter = this.$model.filter;
+
+    // Update filtered list
+    if (filter === 'active') {
+      this.$model.filtered = todos.filter(t =&gt; !t.done);
+    } else if (filter === 'done') {
+      this.$model.filtered = todos.filter(t =&gt; t.done);
+    } else {
+      this.$model.filtered = [...todos];
+    }
+
+    // Update stats
+    this.$model.remaining      = todos.filter(t =&gt; !t.done).length;
+    this.$model.completedCount = todos.filter(t =&gt; t.done).length;
+
+    // Persist to localStorage
+    localStorage.setItem('dodo-todos', JSON.stringify(todos));
+  }
+
+  addTodo() {
+    const text = this.$model.newTodo.trim();
+    if (!text) return;
+
+    this.$model.todos.push({
+      id:   Date.now(),
+      text: text,
+      done: false,
+    });
+
+    this.$model.newTodo = '';  // clear the input (triggers re-render)
+    this._refresh();
+  }
+
+  toggleDone(id) {
+    const todo = this.$model.todos.find(t =&gt; t.id === id);
+    if (todo) {
+      todo.done = !todo.done;
+      this._refresh();
+    }
+  }
+
+  deleteTodo(id) {
+    this.$model.todos = this.$model.todos.filter(t =&gt; t.id !== id);
+    this._refresh();
+  }
+
+  setFilter(filter) {
+    this.$model.filter = filter;
+    this._refresh();
+  }
+
+  clearCompleted() {
+    this.$model.todos = this.$model.todos.filter(t =&gt; !t.done);
+    this._refresh();
+  }
+}</code></pre>
+
+      <h2 id="app-js">app.js &amp; routes</h2>
+      <pre><code class="language-javascript gray-bkg">// conf/$routes.js
+import TodoCtrl from '../controllers/TodoCtrl.js';
+
+const $routes = [
+  ['when', '/', TodoCtrl],
+];
+
+export { $routes };
+
+// app.js
+import { App } from '@mikosoft/dodo';
+import { $routes } from './conf/$routes.js';
+
+new App().routes($routes).listen();</code></pre>
+
+      <h2 id="run">Run It</h2>
+      <pre><code class="language-bash gray-bkg">npm install
+npm run dev
+# → open http://127.0.0.1:5100</code></pre>
+
+      <h2>How It Works — Summary</h2>
+      <ul>
+        <li><strong>Add todo:</strong> <code>dd-model="$model.newTodo"</code> binds the input. <code>dd-enter="addTodo()"</code> fires on Enter. <code>addTodo()</code> pushes to <code>$model.todos</code> and calls <code>_refresh()</code>.</li>
+        <li><strong>Reactive list:</strong> <code>dd-each="filtered"</code> re-renders the list whenever <code>$model.filtered</code> changes — no manual DOM updates needed.</li>
+        <li><strong>Strike-through:</strong> <code>dd-class="$model.done ? 'text-decoration-line-through' : ''"</code> applies CSS class based on each item's done state.</li>
+        <li><strong>Checkbox toggle:</strong> <code>dd-change="toggleDone($model.id)"</code> calls the method with the current item's id.</li>
+        <li><strong>Delete:</strong> <code>dd-click="deleteTodo($model.id)"</code> — the controller method filters the array and <code>$model.todos</code> assignment triggers re-render.</li>
+        <li><strong>Persistence:</strong> <code>localStorage.setItem()</code> in <code>_refresh()</code> saves state. <code>__init()</code> loads it on every route visit.</li>
+      </ul>
+
+      <!-- Navigation -->
+      <div class="book-nav">
+        <a href="/tutorial/corelib" dd-href class="btn-nav btn-nav-prev"><i class="fa-solid fa-arrow-left me-1"></i> corelib</a>
+        <a href="/tutorial" dd-href class="btn-nav btn-nav-next">Back to Contents <i class="fa-solid fa-arrow-right ms-1"></i></a>
+      </div>
+    </div>
+
+  </div>
+</div>

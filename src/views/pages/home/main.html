@@ -1,0 +1,302 @@
+<!-- ========== HERO ========== -->
+<section class="hero-section">
+  <div class="container position-relative">
+    <div class="hero-logo-placeholder">🦤</div>
+    <h1 class="hero-title">The <span>DoDo</span> Framework</h1>
+    <p class="hero-subtitle">A lightweight, zero-dependency JavaScript MVC framework for building reactive single-page applications. No build tools required.</p>
+    <div class="hero-badges">
+      <span class="hero-badge"><i class="fa-solid fa-tag me-1"></i>v1.5.1</span>
+      <span class="hero-badge"><i class="fa-solid fa-feather me-1"></i>Zero Dependencies</span>
+      <span class="hero-badge"><i class="fa-solid fa-layer-group me-1"></i>MVC Pattern</span>
+      <span class="hero-badge"><i class="fa-solid fa-bolt me-1"></i>Reactive Model</span>
+      <span class="hero-badge"><i class="fa-solid fa-code me-1"></i>dd-* Directives</span>
+    </div>
+    <div class="hero-cta">
+      <a href="/tutorial" dd-href class="btn-hero-primary"><i class="fa-solid fa-book-open me-2"></i>Start Tutorial</a>
+      <a href="https://github.com/smikodanic/dodo-framework" target="_blank" class="btn-hero-secondary"><i class="fa-brands fa-github me-2"></i>View on GitHub</a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== WHAT IS DODO ========== -->
+<section class="py-5">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-5">
+        <div class="section-label">About the framework</div>
+        <h2 class="section-title">What is DoDo?</h2>
+        <p class="section-lead">DoDo is a lightweight JavaScript framework inspired by AngularJS 1.x. It follows the classic <strong>Model-View-Controller</strong> pattern — one controller manages the whole page, a reactive <code>$model</code> auto-updates the DOM, and <code>dd-*</code> directives keep your HTML expressive and clean.</p>
+        <p class="mt-3" style="color:#555; line-height:1.75;">Unlike modern frameworks that require complex toolchains, DoDo works with plain ES6+ JavaScript and a simple Vite setup. It runs in browsers, Electron apps, Cordova, browser extensions, and PWAs.</p>
+        <a href="/tutorial/introduction" dd-href class="btn btn-primary mt-3 px-4">Learn More &rarr;</a>
+      </div>
+      <div class="col-lg-7">
+        <div class="code-label"><i class="fa-solid fa-file-code me-1"></i>app.js</div>
+        <pre><code class="language-javascript gray-bkg">import { App, Controller } from '@mikosoft/dodo';
+
+class HomeCtrl extends Controller {
+  async __loader(trx) {
+    this.loadView('#main', '&lt;h1 dd-text="$model.title"&gt;&lt;/h1&gt;');
+  }
+  async __init(trx) {
+    this.$model.title = 'Hello, DoDo!';
+  }
+  async __rend(trx) {
+    await this.render();
+  }
+}
+
+const $routes = [['when', '/', HomeCtrl]];
+
+new App().routes($routes).listen();</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== KEY FEATURES ========== -->
+<section class="py-5" style="background: #f8f9fa;">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="section-label">Why DoDo?</div>
+      <h2 class="section-title">Framework Features</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-feather-pointed"></i></div>
+          <h4>Zero Dependencies</h4>
+          <p>No external runtime dependencies. Pure ES6+ JavaScript. Tiny footprint — fast to load, easy to audit.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-bolt"></i></div>
+          <h4>Reactive Model</h4>
+          <p>Assign to <code>$model.prop</code> and the DOM updates automatically. Powered by JavaScript <code>Proxy</code> — no virtual DOM needed.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-code"></i></div>
+          <h4>dd-* Directives</h4>
+          <p>Familiar Angular-style directives: <code>dd-text</code>, <code>dd-each</code>, <code>dd-if</code>, <code>dd-click</code>, <code>dd-model</code> and 30+ more.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-globe"></i></div>
+          <h4>Works Everywhere</h4>
+          <p>Browser SPAs, Electron desktop apps, Cordova mobile apps, Chrome/Firefox extensions, PWAs.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-route"></i></div>
+          <h4>Built-in Router</h4>
+          <p>Client-side routing with URL params, query strings, regex patterns, redirects, and auth guards — all in a simple array.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-layer-group"></i></div>
+          <h4>MVC Pattern</h4>
+          <p>Clear separation of concerns. Controllers handle logic, Models hold state, Views define structure. Easy to understand and test.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-toolbox"></i></div>
+          <h4>Built-in Libraries</h4>
+          <p>Ships with <code>HTTPClient</code>, <code>Auth</code> (JWT), <code>Form</code>, <code>Cookie</code>, <code>BrowserStorage</code>, <code>eventEmitter</code>, and more.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-rotate"></i></div>
+          <h4>Lifecycle Hooks</h4>
+          <p>Predictable controller lifecycle: <code>__loader</code> → <code>__init</code> → <code>__rend</code> → <code>__postrend</code> → <code>__destroy</code>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== QUICK START ========== -->
+<section class="quickstart-section">
+  <div class="container">
+    <div class="row g-5 align-items-start">
+      <div class="col-lg-4">
+        <div class="section-label">Get started in minutes</div>
+        <h2 class="section-title">Quick Start</h2>
+        <p style="color:#555; line-height:1.75;">Install DoDo from npm, create your app entry point, define a route, and you're ready. No CLI, no configuration wizard — just JavaScript.</p>
+        <a href="/tutorial/installation" dd-href class="btn btn-primary mt-2 px-4">Full Installation Guide &rarr;</a>
+      </div>
+      <div class="col-lg-8">
+        <div class="quickstart-steps">
+          <div class="quickstart-step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <h5>Install via npm</h5>
+              <pre><code class="language-bash gray-bkg">npm install @mikosoft/dodo</code></pre>
+            </div>
+          </div>
+          <div class="quickstart-step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <h5>Set up your SPA shell (<code>index.html</code>)</h5>
+              <pre><code class="language-html gray-bkg">&lt;!DOCTYPE HTML&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;title&gt;My App&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;nav dd-view="#navbar"&gt;&lt;/nav&gt;
+  &lt;main dd-view="#main"&gt;&lt;/main&gt;
+  &lt;script type="module" src="/app.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            </div>
+          </div>
+          <div class="quickstart-step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <h5>Create your first controller and start the app</h5>
+              <pre><code class="language-javascript gray-bkg">import { App, Controller } from '@mikosoft/dodo';
+
+class HomeCtrl extends Controller {
+  async __loader(trx) {
+    this.loadView('#main', '&lt;h1 dd-text="$model.msg"&gt;&lt;/h1&gt;');
+  }
+  async __init(trx) {
+    this.$model.msg = 'Welcome to DoDo!';
+  }
+  async __rend(trx) {
+    await this.render();
+  }
+}
+
+new App()
+  .routes([['when', '/', HomeCtrl]])
+  .listen();</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== TUTORIAL CHAPTERS OVERVIEW ========== -->
+<section class="py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="section-label">The book</div>
+      <h2 class="section-title">Tutorial Chapters</h2>
+      <p class="section-lead mx-auto">A complete guide from first principles to real-world apps, written step-by-step.</p>
+    </div>
+    <div class="row g-3">
+      <div class="col-md-6 col-lg-4">
+        <a href="/tutorial/introduction" dd-href class="toc-card">
+          <div class="toc-num">1</div>
+          <div class="toc-info">
+            <h5>Introduction</h5>
+            <p>Philosophy, design goals, and how DoDo compares to other frameworks.</p>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <a href="/tutorial/installation" dd-href class="toc-card">
+          <div class="toc-num">2</div>
+          <div class="toc-info">
+            <h5>Installation &amp; Setup</h5>
+            <p>npm install, project structure, Vite config, SPA shell.</p>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <a href="/tutorial/app" dd-href class="toc-card">
+          <div class="toc-num">3</div>
+          <div class="toc-info">
+            <h5>App &amp; AppOne</h5>
+            <p>Creating the application, all chainable methods, debug options.</p>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <a href="/tutorial/router" dd-href class="toc-card">
+          <div class="toc-num">4</div>
+          <div class="toc-info">
+            <h5>Router &amp; Routes</h5>
+            <p>Route definitions, URL params, query strings, redirects, auth guards.</p>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <a href="/tutorial/controller" dd-href class="toc-card">
+          <div class="toc-num">5</div>
+          <div class="toc-info">
+            <h5>Controller</h5>
+            <p>Lifecycle hooks, trx object, controller helper methods.</p>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <a href="/tutorial/model" dd-href class="toc-card">
+          <div class="toc-num">6</div>
+          <div class="toc-info">
+            <h5>Model &amp; Reactivity</h5>
+            <p>Proxy-based $model, auto-render, deep nesting, $modeler helpers.</p>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <a href="/tutorial/view" dd-href class="toc-card">
+          <div class="toc-num">7</div>
+          <div class="toc-info">
+            <h5>View &amp; loadView</h5>
+            <p>Loading HTML views, insert modes, selfview, dynamic JS loading.</p>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <a href="/tutorial/directives" dd-href class="toc-card">
+          <div class="toc-num">8</div>
+          <div class="toc-info">
+            <h5>Directives Reference</h5>
+            <p>All dd-* directives: binding, conditionals, loops, events, attributes.</p>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <a href="/tutorial/corelib" dd-href class="toc-card">
+          <div class="toc-num">9</div>
+          <div class="toc-info">
+            <h5>Built-in Libraries</h5>
+            <p>Auth, HTTPClient, Form, Cookie, BrowserStorage, eventEmitter, and more.</p>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <a href="/tutorial/todo-example" dd-href class="toc-card">
+          <div class="toc-num">10</div>
+          <div class="toc-info">
+            <h5>Complete Todo Example</h5>
+            <p>A full CRUD todo app demonstrating all core framework features together.</p>
+          </div>
+        </a>
+      </div>
+    </div>
+    <div class="text-center mt-4">
+      <a href="/tutorial" dd-href class="btn btn-outline-primary px-4">View Full Table of Contents &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CTA STRIP ========== -->
+<section class="cta-strip">
+  <div class="container">
+    <h2>Ready to build your first DoDo app?</h2>
+    <p>The tutorial walks you from zero to a complete application, step by step.</p>
+    <a href="/tutorial/introduction" dd-href class="btn-cta"><i class="fa-solid fa-book-open me-2"></i>Start the Tutorial</a>
+  </div>
+</section>

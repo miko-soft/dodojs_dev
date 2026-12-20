@@ -1,0 +1,258 @@
+<div class="container-fluid py-4">
+  <div class="book-layout row">
+
+    <!-- Sidebar -->
+    <div class="book-sidebar col-12 col-md-3 col-lg-2" dd-view="#sidebar-tutorial"></div>
+
+    <!-- Content -->
+    <div class="book-content col-12 col-md-9 col-lg-10">
+      <div class="chapter-header">
+        <div class="chapter-label">Chapter 9</div>
+        <h1>Built-in Libraries (corelib)</h1>
+        <p class="chapter-intro">DoDo ships with a set of utility classes for common web app needs: HTTP, auth, forms, storage, events, and more.</p>
+      </div>
+
+      <h2>Importing corelib</h2>
+      <pre><code class="language-javascript gray-bkg">import { corelib } from '@mikosoft/dodo';
+
+const {
+  Auth,
+  HTTPClient,
+  HTTPClientFetch,
+  Form,
+  Cookie,
+  BrowserStorage,
+  eventEmitter,
+  navig,
+  Paginator,
+  util,
+} = corelib;</code></pre>
+
+      <!-- HTTPClient -->
+      <h2 id="httpclient">HTTPClient &amp; HTTPClientFetch</h2>
+      <p>Two HTTP client implementations — <code>HTTPClient</code> uses <code>XMLHttpRequest</code>, <code>HTTPClientFetch</code> uses the <code>fetch()</code> API. Both have the same interface.</p>
+
+      <h3>Setup (in app.js)</h3>
+      <pre><code class="language-javascript gray-bkg">const $httpClient = new corelib.HTTPClient({
+  timeout:    8000,         // request timeout in ms
+  retry:      3,            // number of retries on failure
+  retryDelay: 5500,         // ms between retries
+  headers: {
+    'Content-Type': 'application/json',
+  },
+});
+
+app.httpClient($httpClient);</code></pre>
+
+      <h3>askJSON — JSON requests</h3>
+      <pre><code class="language-javascript gray-bkg">// In a controller:
+const answer = await this.$httpClient.askJSON('/api/users', 'GET');
+const answer = await this.$httpClient.askJSON('/api/users', 'POST', { name: 'Ana' });
+const answer = await this.$httpClient.askJSON('/api/users/1', 'PUT', { name: 'Maja' });
+const answer = await this.$httpClient.askJSON('/api/users/1', 'DELETE');
+
+// answer structure:
+// {
+//   status:        200,
+//   statusMessage: 'OK',
+//   req: { url, method, body },
+//   res: { headers, content },   // content is parsed JSON
+//   time: { req, res, duration }
+// }</code></pre>
+
+      <h3>askOnce — Non-retrying request</h3>
+      <pre><code class="language-javascript gray-bkg">const answer = await this.$httpClient.askOnce('/api/ping', 'GET');</code></pre>
+
+      <h3>Abort</h3>
+      <pre><code class="language-javascript gray-bkg">this.$httpClient.kill(); // abort current in-flight request</code></pre>
+
+      <!-- Auth -->
+      <h2 id="auth">Auth — JWT Authentication</h2>
+      <pre><code class="language-javascript gray-bkg">const $auth = new corelib.Auth({
+  cookieKey:      'my-app',
+  apiLogin:       'https://api.example.com/auth/login',
+  apiLogout:      'https://api.example.com/auth/logout',
+  afterGoodLogin: '/dashboard',
+  afterBadLogin:  '/login',
+  afterLogout:    '/login',
+});
+
+app.auth($auth);</code></pre>
+
+      <h3>Auth Methods (in controllers)</h3>
+      <pre><code class="language-javascript gray-bkg">// Login:
+await this.$auth.login({ username: 'ana', password: 'secret123' });
+// → sends POST to apiLogin, stores JWT in cookie, redirects to afterGoodLogin
+
+// Logout:
+await this.$auth.logout();
+// → clears JWT cookie, redirects to afterLogout
+
+// Get logged-in user data (decoded from JWT):
+const user = this.$auth.getLoggedUserInfo();
+// → { id, username, email, role, exp, ... }
+
+// Get raw JWT token string:
+const token = this.$auth.getJWTtoken();
+
+// Guard methods (used in route auth guards):
+const isOk = this.$auth.isLogged();   // true/false
+const isAdmin = this.$auth.isAdmin(); // depends on JWT payload</code></pre>
+
+      <!-- Form -->
+      <h2 id="form">Form — Form Utilities</h2>
+      <pre><code class="language-javascript gray-bkg">// HTML:
+// &lt;form id="contactForm"&gt;
+//   &lt;input name="email" dd-model="$model.form.email"&gt;
+//   &lt;input name="agree" type="checkbox" dd-model="$model.form.agree"&gt;
+// &lt;/form&gt;
+
+const form = new corelib.Form('contactForm');
+
+// Set a single control value:
+form.setControl('email', 'user@example.com');
+
+// Set multiple controls at once:
+form.setControls({ email: 'user@example.com', agree: true });
+
+// Read values from form into an object:
+const values = form.getControls(['email', 'agree']);
+// → { email: 'user@example.com', agree: true }
+
+// Delete a control (clears the input):
+form.delControl('email');</code></pre>
+
+      <!-- Cookie -->
+      <h2 id="cookie">Cookie</h2>
+      <pre><code class="language-javascript gray-bkg">const cookie = new corelib.Cookie({
+  path:     '/',
+  expires:  5,       // hours until expiry
+  secure:   false,
+  httpOnly: false,
+  sameSite: 'strict',
+});
+
+// Store values:
+cookie.put('theme', 'dark');
+cookie.putObject('prefs', { lang: 'en', fontSize: 16 });
+
+// Read values:
+const theme = cookie.get('theme');              // 'dark'
+const prefs = cookie.getObject('prefs');        // { lang: 'en', fontSize: 16 }
+
+// Delete:
+cookie.remove('theme');
+cookie.removeAll();</code></pre>
+
+      <!-- BrowserStorage -->
+      <h2 id="browserstorage">BrowserStorage</h2>
+      <pre><code class="language-javascript gray-bkg">const ls = new corelib.BrowserStorage('localStorage');
+const ss = new corelib.BrowserStorage('sessionStorage');
+
+ls.put('key', 'value');
+ls.putJSON('config', { theme: 'dark', lang: 'hr' });
+
+const val    = ls.get('key');           // 'value'
+const config = ls.getJSON('config');    // { theme: 'dark', lang: 'hr' }
+
+ls.remove('key');
+ls.removeAll();</code></pre>
+
+      <!-- eventEmitter -->
+      <h2 id="eventemitter">eventEmitter — Pub/Sub Event Bus</h2>
+      <p>A singleton event bus for cross-controller communication:</p>
+      <pre><code class="language-javascript gray-bkg">import { corelib } from '@mikosoft/dodo';
+const { eventEmitter } = corelib;
+
+// In Controller A — publish an event:
+eventEmitter.emit('user:updated', { id: 1, name: 'Ana' });
+
+// In Controller B — subscribe:
+eventEmitter.on('user:updated', (userData) => {
+  console.log('User updated:', userData);
+  this.$model.currentUser = userData;
+});
+
+// Listen only once:
+eventEmitter.once('app:ready', () => { console.log('ready!'); });
+
+// Remove a specific listener:
+const handler = (data) => { ... };
+eventEmitter.on('my-event', handler);
+eventEmitter.off('my-event', handler);
+
+// Remove all listeners for an event:
+eventEmitter.offAll('user:updated');
+
+// Remove all listeners everywhere:
+eventEmitter.deaf();</code></pre>
+
+      <!-- navig -->
+      <h2 id="navig">navig — Navigation Utilities</h2>
+      <pre><code class="language-javascript gray-bkg">import { corelib } from '@mikosoft/dodo';
+const { navig } = corelib;
+
+// Or in a controller: this.navig
+
+// Navigate to a URL:
+navig.goto('/dashboard');
+navig.goto('/users?tab=active');
+
+// Get the current URI (without the hash #):
+const uri = navig.getCurrentURI();     // '/dashboard?tab=active'
+
+// Get the previous URI:
+const prev = navig.getPreviousURI();   // '/login'</code></pre>
+
+      <!-- Paginator -->
+      <h2 id="paginator">Paginator</h2>
+      <pre><code class="language-javascript gray-bkg">// new Paginator(totalItems, itemsPerPage, currentPage)
+const pager = new corelib.Paginator(100, 10, 3);
+
+pager.totalPages();    // 10
+pager.range();         // [1, 2, 3, 4, 5]  (page range around current)
+pager.isFirstPage();   // false
+pager.isLastPage();    // false
+pager.currentPage;     // 3
+
+// Use in model for a pagination component:
+this.$model.pager = {
+  total:   pager.totalPages(),
+  range:   pager.range(),
+  current: pager.currentPage,
+};</code></pre>
+
+      <!-- util -->
+      <h2 id="util">util — General Utilities</h2>
+      <pre><code class="language-javascript gray-bkg">import { corelib } from '@mikosoft/dodo';
+const { util } = corelib;
+
+// Sleep (returns a Promise):
+await util.sleep(1000); // pause for 1 second
+
+// Deep clone:
+const copy = util.clone(this.$model.users);
+
+// Check empty (null, undefined, '', [], {}):
+util.isEmpty('');       // true
+util.isEmpty([]);       // true
+util.isEmpty({});       // true
+util.isEmpty('hello');  // false
+util.isEmpty([1, 2]);   // false
+
+// Type checking:
+util.isObject({});        // true
+util.isArray([]);         // true
+util.isString('hello');   // true
+util.isNumber(42);        // true
+util.isFunction(() => {}); // true</code></pre>
+
+      <!-- Navigation -->
+      <div class="book-nav">
+        <a href="/tutorial/directives" dd-href class="btn-nav btn-nav-prev"><i class="fa-solid fa-arrow-left me-1"></i> Directives</a>
+        <a href="/tutorial/todo-example" dd-href class="btn-nav btn-nav-next">Todo Example <i class="fa-solid fa-arrow-right ms-1"></i></a>
+      </div>
+    </div>
+
+  </div>
+</div>

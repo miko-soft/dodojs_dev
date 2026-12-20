@@ -1,0 +1,160 @@
+<div class="container-fluid py-4">
+  <div class="book-layout row">
+
+    <!-- Sidebar -->
+    <div class="book-sidebar col-12 col-md-3 col-lg-2" dd-view="#sidebar-tutorial"></div>
+
+    <!-- Content -->
+    <div class="book-content col-12 col-md-9 col-lg-10">
+      <div class="chapter-header">
+        <div class="chapter-label">Chapter 3</div>
+        <h1>App &amp; AppOne</h1>
+        <p class="chapter-intro">The two application classes, their chainable configuration methods, and when to use each.</p>
+      </div>
+
+      <h2>App vs AppOne</h2>
+      <p>DoDo provides two application classes:</p>
+      <div class="table-responsive">
+        <table class="table table-bordered ref-table">
+          <thead><tr><th>Class</th><th>Use Case</th><th>Router</th></tr></thead>
+          <tbody>
+            <tr><td><code>App</code></td><td>Multi-page SPAs, dashboards, full web apps</td><td>Yes — required</td></tr>
+            <tr><td><code>AppOne</code></td><td>Single-page tools, browser extensions, simple widgets</td><td>No — single controller</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>App — Multi-page SPA</h2>
+      <p>The <code>App</code> class is for applications with multiple routes. It manages the router, injects controllers, and runs lifecycle middleware.</p>
+
+      <pre><code class="language-javascript gray-bkg">import { App, corelib } from '@mikosoft/dodo';
+import { $routes, $debugOpts } from './conf/index.js';
+
+const $httpClient = new corelib.HTTPClient({ timeout: 8000 });
+
+const $auth = new corelib.Auth({
+  cookieKey:      'my-app',
+  apiLogin:       'https://api.example.com/login',
+  afterGoodLogin: '/dashboard',
+  afterBadLogin:  '/login',
+  afterLogout:    '/login',
+});
+
+const app = new App();
+app
+  .debug($debugOpts)       // enable debug logging
+  .routes($routes)         // define routes
+  .auth($auth)             // inject auth object
+  .httpClient($httpClient) // inject HTTP client
+  .fridge({ theme: 'dark' }) // shared data across controllers
+  .preflight([checkUser])  // run before every __loader
+  .postflight([analytics]) // run after every __postrend
+  .listen();               // start listening for URL changes</code></pre>
+
+      <h3>Chainable Methods</h3>
+      <div class="table-responsive">
+        <table class="table table-bordered ref-table">
+          <thead><tr><th>Method</th><th>Argument</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr><td><code>.debug(opts)</code></td><td><code>object</code></td><td>Enable debug flags (see Ch.2)</td></tr>
+            <tr><td><code>.routes($routes)</code></td><td><code>array</code></td><td>Define the route table</td></tr>
+            <tr><td><code>.auth($auth)</code></td><td><code>Auth</code></td><td>Inject auth — available as <code>this.$auth</code> in controllers</td></tr>
+            <tr><td><code>.httpClient($httpClient)</code></td><td><code>HTTPClient</code></td><td>Inject HTTP client — <code>this.$httpClient</code></td></tr>
+            <tr><td><code>.fridge(obj)</code></td><td><code>object</code></td><td>Shared data across all controllers — <code>this.$fridge</code></td></tr>
+            <tr><td><code>.i18n($i18n)</code></td><td><code>object</code></td><td>Inject translations object — <code>this.$i18n</code></td></tr>
+            <tr><td><code>.preflight([fn1, fn2])</code></td><td><code>array of functions</code></td><td>Run before every controller's <code>__loader()</code></td></tr>
+            <tr><td><code>.postflight([fn1, fn2])</code></td><td><code>array of functions</code></td><td>Run after every controller's <code>__postrend()</code></td></tr>
+            <tr><td><code>.destroyflight(fn)</code></td><td><code>function</code></td><td>Run when navigating away from a route</td></tr>
+            <tr><td><code>.ssr()</code></td><td>—</td><td>Enable SSR mode: fires <code>ssr-ready</code> event after first render</td></tr>
+            <tr><td><code>.listen()</code></td><td>—</td><td><strong>Start the app</strong> — begins listening for hash changes</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout callout-warning">
+        <div class="callout-title"><i class="fa-solid fa-triangle-exclamation"></i> Important</div>
+        Always call <code>.listen()</code> last — it triggers the initial route match and starts the application.
+      </div>
+
+      <h3>Preflight / Postflight Middleware</h3>
+      <p>Preflight functions run before <code>__loader()</code> on every route. Useful for authentication checks, logging, or analytics.</p>
+      <pre><code class="language-javascript gray-bkg">async function checkUser(trx) {
+  // trx has: uri, params, query, body, ...
+  if (!localStorage.getItem('token') &amp;&amp; trx.uri !== '/login') {
+    window.location.hash = '/login';
+  }
+}
+
+async function logPageView(trx) {
+  console.log(`[analytics] navigated to: ${trx.uri}`);
+}
+
+app.preflight([checkUser, logPageView]);</code></pre>
+
+      <h3>Fridge — Shared Data</h3>
+      <p>The <code>fridge</code> is a plain object shared across all controllers. Unlike <code>$model</code>, it is not reactive — it's just a data bag for things like user preferences, feature flags, or cached data.</p>
+      <pre><code class="language-javascript gray-bkg">// In app.js:
+app.fridge({ currentUser: null, theme: 'light' });
+
+// In any controller:
+console.log(this.$fridge.theme); // 'light'
+this.$fridge.currentUser = { id: 1, name: 'Ana' };</code></pre>
+
+      <h2>AppOne — Single-page App</h2>
+      <p>Use <code>AppOne</code> when you have a single HTML page with one controller — no routing needed. Common for browser extensions, embedded widgets, or Electron renderer pages.</p>
+
+      <pre><code class="language-javascript gray-bkg">import { AppOne, Controller } from '@mikosoft/dodo';
+
+class MyCtrl extends Controller {
+  async __loader(trx) {
+    this.loadSelfview();  // load from dd-selfview element in HTML
+  }
+  async __init(trx) {
+    this.$model.count = 0;
+  }
+  async __rend(trx) {
+    await this.render();
+  }
+
+  increment() {
+    this.$model.count++;
+  }
+}
+
+const app = new AppOne();
+app.controller(MyCtrl);</code></pre>
+
+      <p>The corresponding HTML uses <code>dd-selfview</code> instead of <code>dd-view</code>:</p>
+      <pre><code class="language-html gray-bkg">&lt;!DOCTYPE HTML&gt;
+&lt;html&gt;
+&lt;body&gt;
+  &lt;div dd-selfview&gt;
+    &lt;h1&gt;Counter: &lt;span dd-text="$model.count"&gt;&lt;/span&gt;&lt;/h1&gt;
+    &lt;button dd-click="increment()"&gt;+1&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;script type="module" src="/app.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+      <h3>AppOne Methods</h3>
+      <div class="table-responsive">
+        <table class="table table-bordered ref-table">
+          <thead><tr><th>Method</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr><td><code>.debug(opts)</code></td><td>Enable debug flags</td></tr>
+            <tr><td><code>.httpClient($httpClient)</code></td><td>Inject HTTP client</td></tr>
+            <tr><td><code>.fridge(obj)</code></td><td>Inject shared data</td></tr>
+            <tr><td><code>.controller(Ctrl)</code></td><td>Set the single controller (starts the app)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Navigation -->
+      <div class="book-nav">
+        <a href="/tutorial/installation" dd-href class="btn-nav btn-nav-prev"><i class="fa-solid fa-arrow-left me-1"></i> Installation</a>
+        <a href="/tutorial/router" dd-href class="btn-nav btn-nav-next">Router &amp; Routes <i class="fa-solid fa-arrow-right ms-1"></i></a>
+      </div>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,225 @@
+<div class="container-fluid py-4">
+  <div class="book-layout row">
+
+    <!-- Sidebar -->
+    <div class="book-sidebar col-12 col-md-3 col-lg-2" dd-view="#sidebar-tutorial"></div>
+
+    <!-- Content -->
+    <div class="book-content col-12 col-md-9 col-lg-10">
+      <div class="chapter-header">
+        <div class="chapter-label">Chapter 8</div>
+        <h1>Directives Reference</h1>
+        <p class="chapter-intro">All <code>dd-*</code> directives grouped by category, with syntax and examples for each.</p>
+      </div>
+
+      <p>Directives are HTML attributes prefixed with <code>dd-</code>. They declaratively bind the DOM to the <code>$model</code> and handle events without manual DOM manipulation. DoDo processes them when <code>await this.render()</code> is called.</p>
+
+      <!-- DATA BINDING -->
+      <h2 id="data-binding">Data Binding</h2>
+
+      <h3>dd-text</h3>
+      <p>Sets the text content of an element from a model property.</p>
+      <pre><code class="language-html gray-bkg">&lt;span dd-text="$model.username"&gt;&lt;/span&gt;
+&lt;h1 dd-text="$model.pageTitle"&gt;&lt;/h1&gt;</code></pre>
+
+      <h3>dd-html</h3>
+      <p>Sets the <em>innerHTML</em> of an element. Use when the model value contains HTML markup.</p>
+      <pre><code class="language-html gray-bkg">&lt;div dd-html="$model.richContent"&gt;&lt;/div&gt;</code></pre>
+      <div class="callout callout-warning">
+        <div class="callout-title"><i class="fa-solid fa-triangle-exclamation"></i> XSS Warning</div>
+        Only use <code>dd-html</code> with trusted content. User-supplied strings should be sanitized first.
+      </div>
+
+      <h3>dd-model</h3>
+      <p>Two-way binding between an input element and a model property. When the user types, <code>$model</code> updates. When <code>$model</code> changes, the input updates.</p>
+      <pre><code class="language-html gray-bkg">&lt;input dd-model="$model.email" type="email"&gt;
+&lt;input dd-model="$model.agree" type="checkbox"&gt;
+&lt;textarea dd-model="$model.message"&gt;&lt;/textarea&gt;
+&lt;select dd-model="$model.country"&gt;...&lt;/select&gt;</code></pre>
+
+      <h3>dd-value</h3>
+      <p>One-way binding to an input's <code>value</code> attribute (read-only from model, doesn't listen for changes).</p>
+      <pre><code class="language-html gray-bkg">&lt;input dd-value="$model.defaultEmail"&gt;</code></pre>
+
+      <h3>dd-set</h3>
+      <p>Sets multiple properties on an element from a model object.</p>
+      <pre><code class="language-html gray-bkg">&lt;input dd-set="$model.inputProps"&gt;
+&lt;!-- if $model.inputProps = { placeholder: 'Enter name', maxlength: 50 } --&gt;</code></pre>
+
+      <!-- CONDITIONALS -->
+      <h2 id="conditionals">Conditionals</h2>
+
+      <h3>dd-if / dd-elseif / dd-else</h3>
+      <p>Show or hide elements by adding/removing them from the DOM:</p>
+      <pre><code class="language-html gray-bkg">&lt;div dd-if="$model.isAdmin"&gt;
+  Admin panel
+&lt;/div&gt;
+&lt;div dd-elseif="$model.isMod"&gt;
+  Moderator panel
+&lt;/div&gt;
+&lt;div dd-else&gt;
+  Regular user
+&lt;/div&gt;</code></pre>
+
+      <h3>dd-visible</h3>
+      <p>Toggle visibility with <code>display:none/block</code> — element stays in DOM (unlike <code>dd-if</code>):</p>
+      <pre><code class="language-html gray-bkg">&lt;div dd-visible="$model.showDetails"&gt;
+  Details panel content
+&lt;/div&gt;
+
+&lt;div dd-visible="$model.isLoading"&gt;
+  &lt;div class="spinner-border"&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+      <!-- LOOPS -->
+      <h2 id="loops">Loops</h2>
+
+      <h3>dd-each</h3>
+      <p>Repeats an element for each item in a <code>$model</code> array. Inside the loop, <code>$model</code> refers to the current item:</p>
+      <pre><code class="language-html gray-bkg">&lt;ul&gt;
+  &lt;li dd-each="users"&gt;
+    &lt;strong dd-text="$model.name"&gt;&lt;/strong&gt;
+    &lt;span dd-text="$model.email"&gt;&lt;/span&gt;
+    &lt;button dd-click="deleteUser($model.id)"&gt;Delete&lt;/button&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+      <div class="callout callout-info">
+        <div class="callout-title"><i class="fa-solid fa-circle-info"></i> Tip</div>
+        Note: <code>dd-each="users"</code> uses the model property name without <code>$model.</code> prefix. Inside the loop body, <code>$model</code> refers to each array item.
+      </div>
+
+      <h3>dd-each2</h3>
+      <p>Nested loops — when you need to loop inside a loop:</p>
+      <pre><code class="language-html gray-bkg">&lt;div dd-each="categories"&gt;
+  &lt;h3 dd-text="$model.name"&gt;&lt;/h3&gt;
+  &lt;ul&gt;
+    &lt;li dd-each2="$model.items"&gt;
+      &lt;span dd-text="$model.title"&gt;&lt;/span&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;</code></pre>
+
+      <h3>dd-entries</h3>
+      <p>Loop over an object's key-value pairs:</p>
+      <pre><code class="language-html gray-bkg">&lt;!-- $model.config = { theme: 'dark', lang: 'en', size: 14 } --&gt;
+&lt;dl&gt;
+  &lt;div dd-entries="config"&gt;
+    &lt;dt dd-text="$model.key"&gt;&lt;/dt&gt;
+    &lt;dd dd-text="$model.val"&gt;&lt;/dd&gt;
+  &lt;/div&gt;
+&lt;/dl&gt;</code></pre>
+
+      <h3>dd-repeat</h3>
+      <p>Repeat an element a fixed number of times:</p>
+      <pre><code class="language-html gray-bkg">&lt;!-- Render 5 stars --&gt;
+&lt;span dd-repeat="5"&gt;⭐&lt;/span&gt;
+
+&lt;!-- Repeat N times from model --&gt;
+&lt;div dd-repeat="$model.columns"&gt;...&lt;/div&gt;</code></pre>
+
+      <!-- ATTRIBUTES -->
+      <h2 id="attributes">Attribute Directives</h2>
+
+      <h3>dd-class</h3>
+      <p>Add, remove, or replace CSS classes based on model values:</p>
+      <pre><code class="language-html gray-bkg">&lt;!-- Add classes (array) --&gt;
+&lt;div dd-class="$model.cssClasses"&gt;&lt;/div&gt;
+&lt;!-- $model.cssClasses = ['active', 'highlighted'] --&gt;
+
+&lt;!-- Ternary expression --&gt;
+&lt;button dd-class="$model.isValid ? 'btn-success' : 'btn-danger'"&gt;Save&lt;/button&gt;
+
+&lt;!-- Replace all classes (--replace flag) --&gt;
+&lt;main dd-class="$model.mainClass --replace"&gt;&lt;/main&gt;
+
+&lt;!-- Toggle a single class --&gt;
+&lt;li dd-class="$model.isActive ? 'active' : ''"&gt;Item&lt;/li&gt;</code></pre>
+
+      <h3>dd-style</h3>
+      <pre><code class="language-html gray-bkg">&lt;!-- Object form --&gt;
+&lt;div dd-style="$model.boxStyle"&gt;&lt;/div&gt;
+&lt;!-- $model.boxStyle = { color: 'red', fontSize: '16px' } --&gt;
+
+&lt;!-- Replace all styles --&gt;
+&lt;div dd-style="$model.boxStyle --replace"&gt;&lt;/div&gt;</code></pre>
+
+      <h3>dd-disabled</h3>
+      <pre><code class="language-html gray-bkg">&lt;button dd-disabled="$model.isLoading"&gt;Submit&lt;/button&gt;</code></pre>
+
+      <h3>dd-readonly</h3>
+      <pre><code class="language-html gray-bkg">&lt;input dd-readonly="$model.isViewMode" dd-model="$model.name"&gt;</code></pre>
+
+      <h3>dd-checked / dd-selected</h3>
+      <pre><code class="language-html gray-bkg">&lt;input type="checkbox" dd-checked="$model.agreeTerms"&gt;
+&lt;option value="en" dd-selected="$model.lang === 'en'"&gt;English&lt;/option&gt;</code></pre>
+
+      <h3>dd-src / dd-href (attr) / dd-attr</h3>
+      <pre><code class="language-html gray-bkg">&lt;img dd-src="$model.user.avatarUrl" alt="Avatar"&gt;
+
+&lt;!-- Set any arbitrary attribute --&gt;
+&lt;input dd-attr="placeholder::$model.inputPlaceholder, maxlength::$model.maxLen"&gt;</code></pre>
+
+      <!-- EVENTS -->
+      <h2 id="events">Event Directives</h2>
+
+      <h3>dd-click</h3>
+      <pre><code class="language-html gray-bkg">&lt;button dd-click="save()"&gt;Save&lt;/button&gt;
+&lt;li dd-each="items" dd-click="selectItem($model.id)"&gt;...&lt;/li&gt;
+&lt;button dd-click="update($model.id, $model.name)"&gt;Update&lt;/button&gt;</code></pre>
+
+      <h3>dd-change</h3>
+      <pre><code class="language-html gray-bkg">&lt;select dd-change="onCountryChange()" dd-model="$model.country"&gt;...&lt;/select&gt;</code></pre>
+
+      <h3>dd-keyup</h3>
+      <pre><code class="language-html gray-bkg">&lt;input dd-keyup="onSearch()" dd-model="$model.query"&gt;</code></pre>
+
+      <h3>dd-enter</h3>
+      <p>Fires only when the Enter key is pressed (useful for search inputs):</p>
+      <pre><code class="language-html gray-bkg">&lt;input dd-enter="submitSearch()" dd-model="$model.searchQuery"&gt;</code></pre>
+
+      <h3>dd-outclick</h3>
+      <p>Fires when the user clicks <em>outside</em> the element — perfect for closing dropdowns or modals:</p>
+      <pre><code class="language-html gray-bkg">&lt;div class="dropdown" dd-outclick="closeMenu()"&gt;
+  &lt;!-- dropdown content --&gt;
+&lt;/div&gt;</code></pre>
+
+      <h3>dd-swipe</h3>
+      <p>Detect swipe gestures (left, right, up, down) on touch screens:</p>
+      <pre><code class="language-html gray-bkg">&lt;div dd-swipe="onSwipe($model.direction)"&gt;Swipe me&lt;/div&gt;</code></pre>
+
+      <h3>dd-intersect</h3>
+      <p>Fires when the element enters or leaves the viewport (Intersection Observer):</p>
+      <pre><code class="language-html gray-bkg">&lt;div dd-intersect="onVisible()"&gt;Lazy-load trigger&lt;/div&gt;</code></pre>
+
+      <h3>dd-evt</h3>
+      <p>Listen to any native DOM event:</p>
+      <pre><code class="language-html gray-bkg">&lt;input dd-evt--focus="onFocus()" dd-evt--blur="onBlur()"&gt;
+&lt;video dd-evt--ended="onVideoEnd()"&gt;&lt;/video&gt;</code></pre>
+
+      <!-- NAVIGATION -->
+      <h2 id="navigation">Navigation &amp; DOM Directives</h2>
+
+      <h3>dd-href</h3>
+      <p>Client-side navigation — intercepts the click and updates the hash without page reload:</p>
+      <pre><code class="language-html gray-bkg">&lt;a href="/about" dd-href&gt;About&lt;/a&gt;
+&lt;a href="/users/42" dd-href&gt;Profile&lt;/a&gt;</code></pre>
+
+      <h3>dd-elem</h3>
+      <p>Expose a DOM element as a property on the controller for direct access:</p>
+      <pre><code class="language-html gray-bkg">&lt;canvas dd-elem="myCanvas"&gt;&lt;/canvas&gt;
+&lt;input dd-elem="searchInput" dd-model="$model.query"&gt;</code></pre>
+      <pre><code class="language-javascript gray-bkg">// In controller:
+async __postrend() {
+  const canvas = this.myCanvas; // direct DOM reference
+  const ctx = canvas.getContext('2d');
+}</code></pre>
+
+      <!-- Navigation -->
+      <div class="book-nav">
+        <a href="/tutorial/view" dd-href class="btn-nav btn-nav-prev"><i class="fa-solid fa-arrow-left me-1"></i> View</a>
+        <a href="/tutorial/corelib" dd-href class="btn-nav btn-nav-next">corelib <i class="fa-solid fa-arrow-right ms-1"></i></a>
+      </div>
+    </div>
+
+  </div>
+</div>
