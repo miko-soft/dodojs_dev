@@ -1,15 +1,23 @@
 import { HTTPServer } from '@mikosoft/spa-server';
-import { fileURLToPath } from 'url';
-import { dirname, resolve } from 'path';
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
-
-const server = new HTTPServer({
-  port: process.env.PORT || 5053,
-  staticDir: resolve(__dirname, '../dist'),
+const httpOpts = {
+  staticDir: 'dist',
   indexFile: 'index.html',
-  ssr: 'all',
+  urlRewrite: {},
+  port: process.env.PORT || 3122,
+  timeout: 30 * 1000, // 30 seconds (if 0 never timeout)
+  acceptEncoding: 'gzip',
+  responseHeaders: {
+    'Access-Control-Allow-Origin': '*',
+    'Access-Control-Allow-Headers': 'Origin, Content-Type, Accept, Authorization',
+    'Access-Control-Allow-Methods': 'OPTIONS, GET',
+    'Access-Control-Max-Age': '3600'
+  },
+  ssr: 'all', // none, all, botsonly - SPA must dispatch 'ssr-ready' event when DOM is ready
   ssrConsole: false,
-});
-
-server.start();
+  ssrModifier: null,
+  debug: false,
+  debugHTML: false
+};
+const httpServer = new HTTPServer(httpOpts);
+httpServer.start();

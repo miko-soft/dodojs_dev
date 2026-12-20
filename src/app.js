@@ -12,6 +12,6 @@ const app = new App();
 app
   .debug($debugOpts)
   .postflight([initBootstrapDropdowns])
-  .routes($routes)
   .ssr()
+  .routes($routes)
   .listen();
