@@ -1,0 +1,27 @@
+<div class="container-fluid py-4">
+  <div class="book-layout row">
+    <div class="book-sidebar col-12 col-md-3 col-lg-2" dd-view="#sidebar-examples"></div>
+    <div class="book-content col-12 col-md-9 col-lg-10">
+      <h1>dd-attr</h1>
+Sets any element attribute from a controller property value. The property must be a string.
+
+<br><br>
+<h3>Controller property</h3>
+<i>Example 1: change the link</i>
+<button dd-click="runATTR1()">run ATTR 1</button> &nbsp;
+<button dd-click="runATTR2()">run ATTR 2</button>
+<br><a dd-attr="$model.someURL --href" dd-text="$model.someURL" target="_blank"></a>
+<br>
+<br>
+<i>Example 2: Change the placeholder attribute.</i>
+<br><input type="text" dd-attr="$model.placeHolder --placeholder">
+<button type="button" dd-click="changePlaceholder()">change placeholder</button>
+
+
+<br><br><br>
+<h3>Controller method</h3>
+dd-attr="setLink('url') --href" dd-text="setLink('title')" &rarr;
+<a dd-attr="setLink('url') --href" dd-text="setLink('title')" target="_blank"></a>
+    </div>
+  </div>
+</div>

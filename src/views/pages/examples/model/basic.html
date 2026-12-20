@@ -1,0 +1,24 @@
+<div class="container-fluid py-4">
+  <div class="book-layout row">
+    <div class="book-sidebar col-12 col-md-3 col-lg-2" dd-view="#sidebar-examples"></div>
+    <div class="book-content col-12 col-md-9 col-lg-10">
+      <h1>Model - Basic</h1>
+      Tests the $model with string, object, and array values.
+      <br>Also exercises <b>this.$modeler</b> methods: setValue, getValue, mpush, mpop, mshift, and munshift.
+      <br>
+      <br>
+      <button dd-click="str()">str</button> - test model as string
+      <br>$model.first_name: <b dd-text="$model.first_name"></b>
+      <br>
+      <br>
+      <button dd-click="obj()">obj</button> - test model as object
+      <br>$model.user.name: <b dd-text="$model.user.name"></b>
+      <br>$model.user.age: <b dd-text="$model.user.age"></b>
+      <br>$model.user.isActive: <b dd-text="$model.user.isActive"></b>
+      <br>
+      <br>
+      <button dd-click="arr()">arr</button> - test model as array
+      <br>$model.pets: <b dd-text="$model.pets"></b>
+    </div>
+  </div>
+</div>

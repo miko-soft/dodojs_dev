@@ -1,0 +1,27 @@
+<div class="container-fluid py-4">
+  <div class="book-layout row">
+    <div class="book-sidebar col-12 col-md-3 col-lg-2" dd-view="#sidebar-examples"></div>
+    <div class="book-content col-12 col-md-9 col-lg-10">
+      <h1>dd-lazyjs</h1>
+      The dd-lazyjs attribute defers JavaScript loading. Add <i>dd-lazyjs</i> to a SCRIPT tag to enable it.
+      <br>Three options control when the script is loaded: <b>dd-lazyjs="--after__loader"</b>, <b>dd-lazyjs="--after__rend"</b>, or <b>dd-lazyjs="--after__postrend"</b>.
+
+      <br><br>
+      <p>To observe when lazy loading occurs, enable debugging by setting: <code>this.$debugOpts.ddLazyjs = true;</code>. This will provide detailed logs about the lazy loading process.</p>
+
+      <br>
+      NOTICE:
+      <br>will work &rarr; <i>&lt;script src="/assets/js/jq-test.js" dd-lazyjs="--after__rend"&gt;&lt;/script&gt;</i>
+      <br>will also work &rarr; <i>&lt;script src="/assets/js/jq-test-module.js" <b style="color:red">type="module"</b> dd-lazyjs="--after__rend"&gt;&lt;/script&gt;</i>
+
+      <br><br><br>
+      <hr>
+      <b style="color:green" id="msgplace">MESSAGE PLACEHOLDER</b>
+
+
+      <script src="/js/jq-test-module.js" type="module" dd-lazyjs="--after__loader"></script>
+      <!-- <script src="/public/js/jq-test.js" dd-lazyjs="--after__rend"></script> -->
+      <!-- <script src="/public/js/jq-test.js" dd-lazyjs="--after__postrend"></script> -->
+    </div>
+  </div>
+</div>

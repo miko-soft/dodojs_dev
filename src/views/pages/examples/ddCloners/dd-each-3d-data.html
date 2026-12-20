@@ -1,0 +1,30 @@
+<div class="container-fluid py-4">
+  <div class="book-layout row">
+    <div class="book-sidebar col-12 col-md-3 col-lg-2" dd-view="#sidebar-examples"></div>
+    <div class="book-content col-12 col-md-9 col-lg-10">
+      <h1>dd-each 3D Data</h1>
+      Demonstrates how to display three-dimensional data using dd-each and dd-html.
+
+      <br><br>
+      <button dd-click="changeRows()">change model value</button>
+
+      <table>
+        <tr dd-each="$model.rows --row,rowKey" dd-html="ddhtml({{rowKey}})"></tr>
+      </table>
+
+
+      <style scoped>
+        table {
+          width: 340px;
+          margin-top: 21px;
+        }
+
+        table td,
+        th {
+          border: 1px solid gray;
+          padding: 5px 3px;
+        }
+      </style>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,76 @@
+<div class="container-fluid py-4">
+  <div class="book-layout row">
+    <div class="book-sidebar col-12 col-md-3 col-lg-2" dd-view="#sidebar-examples"></div>
+    <div class="book-content col-12 col-md-9 col-lg-10">
+      <h1>dd-text</h1>
+Using dd-text in combination with dd-each.
+
+<h3>dd-text and dd-each in the same element</h3>
+
+<br><br>
+
+In most cases, use the double-dollar prefix <code>$$</code> to access the current iteration value inside dd-each.
+<br>
+<code>dd-each="animals --val,key" dd-text="$$val"</code>
+<ul>
+  <li dd-each="animals --val,key" dd-text="$$val"></li>
+</ul>
+
+<br><br><br><br>
+You can also access the current value inside dd-each in other ways:
+<br>
+<code>dd-each="animals --val,key" dd-text="animals[{{key}}]"</code>
+<ul>
+  <li dd-each="animals --val,key" dd-text="animals[{{key}}]"></li>
+</ul>
+
+<br><br>
+
+<code>dd-each="animals --val,key" dd-text="animals.{{key}}"</code>
+<ul>
+  <li dd-each="animals --val,key" dd-text="animals.{{key}}"></li>
+</ul>
+
+<br><br>
+
+<code>dd-each="animals --val,key" dd-text="printAnimal({{key}})"</code>
+<ul>
+  <li dd-each="animals --val,key" dd-text="printAnimal({{key}})"></li>
+</ul>
+
+<br><br>
+
+<code>dd-each="animals --val,key" dd-text="printAnimal2(animals[{{key}}], {{key}})"</code>
+<ul>
+  <li dd-each="animals --val,key" dd-text="printAnimal2(animals[{{key}}], {{key}})"></li>
+</ul>
+
+<br><br>
+
+<code>dd-each="animals --val,key" dd-text="printAnimal2(animals.{{key}}, {{key}})"</code>
+<ul>
+  <li dd-each="animals --val,key" dd-text="printAnimal2(animals.{{key}}, {{key}})"></li>
+</ul>
+
+<br><br>
+
+
+<br><br>
+<h3>dd-text element inside dd-each element</h3>
+
+<code>dd-each="animals --val,key"  > dd-text="printAnimal($$val, {{key}})"</code>
+<ul>
+  <li dd-each="animals --val,key">
+    <i dd-text="printAnimal({{key}})"></i>
+  </li>
+</ul>
+
+
+
+<br><br>
+<h3>dd-each with template placeholders {{ ... }}</h3>
+<i>In this example the mustaches are used instead of dd-text:</i> <code>&lt;p dd-each="animals --val,key"&gt;{{key}}. {{val}}&lt;/p&gt;</code>
+<p dd-each="animals --val,key" style="margin:0;padding:0;">{{key}}. {{val}}</p>
+    </div>
+  </div>
+</div>

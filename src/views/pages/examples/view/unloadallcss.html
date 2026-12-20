@@ -1,0 +1,24 @@
+<div class="container-fluid py-4">
+  <div class="book-layout row">
+    <div class="book-sidebar col-12 col-md-3 col-lg-2" dd-view="#sidebar-examples"></div>
+    <div class="book-content col-12 col-md-9 col-lg-10">
+      <h1>unloadAllCSS()</h1>
+      <p>
+        <br>unloadAllCSS() removes all &lt;link rel="stylesheet"&gt; tags from &lt;head&gt; at once.
+        <br>This example loads <a href="https://www.w3schools.com/w3css/default.asp" target="_blank">W3.CSS</a> and a Google Font on page load.
+        <br>Click the button to unload all stylesheets and observe the style changes. Open DevTools &rarr; Elements to watch the &lt;head&gt;.
+        <br>Navigate away to restore — the __destroy() hook unloads only the CSS loaded by this example.
+      </p>
+      <br>
+      <br>
+      <button dd-click="unloadAllCSS_test()">UNLOAD ALL CSS</button>
+      <br><br>
+      <button class="w3-button w3-black">W3 Black</button>
+      <button class="w3-button w3-blue">W3 Blue</button>
+      <button class="w3-button w3-red">W3 Red</button>
+      <button class="w3-button w3-green">W3 Green</button>
+      <br><br>
+      <p style="font-family: 'Roboto', sans-serif; font-weight: 700;">This text uses the Roboto Bold font loaded via Google Fonts.</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,58 @@
+<div class="container-fluid py-4">
+  <div class="book-layout row">
+    <div class="book-sidebar col-12 col-md-3 col-lg-2" dd-view="#sidebar-examples"></div>
+    <div class="book-content col-12 col-md-9 col-lg-10">
+      <h1>dd-if (nested)</h1>
+This example shows an if-group nested inside a parent if element.
+
+
+<br><br>
+change varA:
+<select dd-model="$model.varA --convertType">
+  <option value="true">true</option>
+  <option value="false">false</option>
+</select>
+<span dd-text="$model.varA"></span>
+
+<br><br>
+change varB:
+<select dd-model="$model.varB --convertType">
+  <option value="3">3</option>
+  <option value="5">5</option>
+  <option value="8">8</option>
+</select>
+<span dd-text="$model.varB"></span>
+
+
+<br><br>
+<p dd-if="$model.varA">
+  varA is true<br>
+  <b dd-if="check_varB('if')"> varB &lt; 5</b>
+  <b dd-elseif="check_varB('elseif')"> varB === 5</b>
+  <b dd-else> varB &gt; 5</b>
+</p>
+<p dd-else>
+  varA is false<br>
+  <i dd-if="check_varB('if')"> varB &lt; 5</i>
+  <i dd-elseif="check_varB('elseif')"> varB === 5</i>
+  <i dd-else> varB &gt; 5</i>
+</p>
+
+
+
+<style scoped>
+  p {
+    font: 17px Times;
+  }
+
+  p>b {
+    color: green;
+  }
+
+  p>i {
+    color: tomato;
+  }
+</style>
+    </div>
+  </div>
+</div>

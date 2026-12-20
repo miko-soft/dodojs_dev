@@ -1,0 +1,18 @@
+<div class="container-fluid py-4">
+  <div class="book-layout row">
+    <div class="book-sidebar col-12 col-md-3 col-lg-2" dd-view="#sidebar-examples"></div>
+    <div class="book-content col-12 col-md-9 col-lg-10">
+      <h1>dd-each select option simple</h1>
+      A simple dd-each example using a SELECT element.
+      <br>
+      <br>
+      <select style="width: 200px;" dd-set="$model.selected_country">
+        <option dd-each="countries --country,key --selected:0" value="{{country}}">{{country}}</option>
+      </select>
+      <br>
+      <br>
+      <br>
+      Selected country: <span style="color: red; font-weight: bold;" dd-text="$model.selected_country"></span>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,18 @@
+<div class="container-fluid py-4">
+  <div class="book-layout row">
+    <div class="book-sidebar col-12 col-md-3 col-lg-2" dd-view="#sidebar-examples"></div>
+    <div class="book-content col-12 col-md-9 col-lg-10">
+      <h1>dd-each Doubledollar Example</h1>
+      Demonstrates the double-dollar <b>$$val</b> syntax in the outerHTML of a dd-each directive.
+      <br>
+      <br>
+      <p dd-each="companies --company,key">
+        {{key}} <b>{{company.name}}</b> <button dd-click="selectCompany($$company, {{key}})">select</button>
+      </p>
+
+      <br>
+      <hr>
+      Selected company: <p dd-text="$model.selectedCompany"></p>
+    </div>
+  </div>
+</div>

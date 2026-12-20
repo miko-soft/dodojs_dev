@@ -1,0 +1,43 @@
+<div class="container-fluid py-4">
+  <div class="book-layout row">
+    <div class="book-sidebar col-12 col-md-3 col-lg-2" dd-view="#sidebar-examples"></div>
+    <div class="book-content col-12 col-md-9 col-lg-10">
+      <h1>dd-evt</h1>
+      Chains multiple event listeners on a single element.
+
+
+      <br><br>
+      <h4>Example 1</h4>
+      Multiple event listeners chained on one element.
+
+      <br><br>
+      dd-evt="
+      runEVT($element, $event, 'red') --mouseenter &&
+      runEVT($element, $event, 'green') --mouseleave &&
+      runEVT($element, $event, 'blue') --click
+      "
+      &rarr;
+      <br><span style="font-weight:bold" dd-evt="
+          runEVT($element, $event, 'red') --mouseenter &&
+          runEVT($element, $event, 'green') --mouseleave &&
+          runEVT($element, $event, 'blue') --click
+        ">mouseenter, mouseleave and click this text</span>
+
+      <br><br>
+      <h4>Example 2</h4>
+      Clicking a U element assigns a controller value to the model.
+      <i>dd-evt="onKlik(1) --click"</i>
+      <br><u type="text" dd-evt="onKlik(1) --click">CLICK ME</u> &rarr; <b dd-text="$model.changed_text2"></b>
+      <br><u type="text" dd-evt="onKlik(2) --click">CLICK ME</u> &rarr; <b dd-text="$model.changed_text3"></b>
+      <br><u type="text" dd-evt="onKlik(3) --click">CLICK ME</u> &rarr; <b dd-text="$model.changed_text4"></b>
+
+
+
+      <style scoped>
+        u {
+          cursor: pointer;
+        }
+      </style>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,38 @@
+<div class="container-fluid py-4">
+  <div class="book-layout row">
+    <div class="book-sidebar col-12 col-md-3 col-lg-2" dd-view="#sidebar-examples"></div>
+    <div class="book-content col-12 col-md-9 col-lg-10">
+      <h1>dd-change</h1>
+      Attaches a change event listener.
+
+
+      <br><br><br><br>
+      Executes a controller method when the element's change event fires.
+      <br>
+      <br>1) Type a value and press Enter: <input type="text" dd-change="runCHANGE(1, $value)"> <b dd-text="$model.change1"></b>
+      <br>
+      <br>
+
+      <br>2) Change the SELECT value:
+      <select dd-change="runCHANGE(2, $value)" dd-setinitial="$model.change2">
+        <option value="one">one</option>
+        <option value="two" selected>two</option>
+        <option value="three">three</option>
+      </select>
+      <ol>
+        <li dd-if="(this.$model.change2 === 'one')">ONE</li>
+        <li dd-elseif="(this.$model.change2 === 'two')">TWO</li>
+        <li dd-elseif="(this.$model.change2 === 'three')">THREE</li>
+      </ol>
+      <div>
+        Selected value is: <b dd-text="$model.change2"></b>
+        <p dd-visible="(this.$model.change2 === 'three')" style="color:blueviolet">The selected value is <b dd-text="$model.change2"></b>. The dd-if is used here.</p>
+      </div>
+
+      <br>3) This example shows how changing the INPUT value assigns it to the model.
+      <br><code>dd-elem="myProdElem" dd-change="onChange()"</code>
+      <br>
+      <br><input type="text" dd-elem="myProdElem" dd-change="onChange()"> <b dd-text="$model.changed_text"></b>
+    </div>
+  </div>
+</div>

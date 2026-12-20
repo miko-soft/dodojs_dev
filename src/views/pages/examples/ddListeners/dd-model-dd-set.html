@@ -1,0 +1,27 @@
+<div class="container-fluid py-4">
+  <div class="book-layout row">
+    <div class="book-sidebar col-12 col-md-3 col-lg-2" dd-view="#sidebar-examples"></div>
+    <div class="book-content col-12 col-md-9 col-lg-10">
+      <h1>dd-model &amp; dd-set, dd-value</h1>
+      Binds a model value in both directions:
+      <br>a) from controller to dd-model element
+      <br>b) from dd-model element to controller
+
+
+      <br><br><br><br>
+      <input type="text" dd-model="$model.myMDL"> --- dd-model="$model.myMDL"
+      <br>
+      <br><input type="text" dd-value="$model.myMDL" dd-set="$model.myMDL"> ---- dd-value="$model.myMDL" dd-set="$model.myMDL"
+      <br>
+      <br><button dd-click="runMODEL()">Change controller value</button>
+      <br>
+      <br>Value is: <b dd-text="$model.myMDL"></b>
+      <br>
+      <br>
+
+      <br><br><br><br>
+      Go to <a href="/" dd-href>home</a> and press Back browser button to return on this page.
+      If working correctly, the $model should be reset and the INPUT field should be empty.
+    </div>
+  </div>
+</div>

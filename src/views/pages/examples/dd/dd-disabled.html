@@ -1,0 +1,57 @@
+<div class="container-fluid py-4">
+  <div class="book-layout row">
+    <div class="book-sidebar col-12 col-md-3 col-lg-2" dd-view="#sidebar-examples"></div>
+    <div class="book-content col-12 col-md-9 col-lg-10">
+      <h1>dd-disabled</h1>
+Disables elements by setting the <b>disabled</b> attribute.
+
+<h3>Controller property</h3>
+<i>Example using a controller property directly as the attribute value.</i>
+<br>dd-disabled="myBool" &rarr; <button dd-disabled="myBool" dd-click="myAlert()">BUTTON 1</button>
+
+<br><br>
+<h3>Model</h3>
+<i>Example using a model property as the attribute value.
+  <br>The initial model value is undefined, so the element is disabled.
+  <br>Using the <b>this.</b> prefix will not cause an error.</i>
+<br>dd-disabled="$model.my.bool" &rarr; <input type="text" dd-disabled="$model.my.bool">
+<br>dd-disabled="this.$model.my.bool" &rarr; <input type="text" dd-disabled="this.$model.my.bool">
+<br><button dd-click="dis1()">change model value</button>
+
+<br>
+<br><button dd-click="toggleDIS()">toggle DISABLED</button>
+<input type="text" dd-disabled="$model.disX">
+
+<br><br>
+<h3>Controller method</h3>
+<i>This example demonstrates a controller method call.</i>
+<br>dd-disabled="isDisabled()" &rarr; <button dd-disabled="isDisabled()">BUTTON 2</button>
+
+<br><br>
+<h3>Controller method with model</h3>
+dd-disabled="isDisabled2()" &rarr; <input type="text" dd-disabled="isDisabled2()">
+<br><button dd-click="dis2()">change model value</button>
+
+
+<br><br>
+<h3>Expression/condition</h3>
+<button dd-click="changeNumber(3)">set $model.a=3 [DISABLE]</button> &nbsp; <button dd-click="changeNumber(30)">set $model.a=30 [ENABLE]</button>
+<input type="text" dd-disabled="($model.a <= 10)">
+
+
+<style scoped>
+  input {
+    height: 25px;
+    width: 210px;
+    margin-left: 13px;
+    font: 15px Verdana;
+  }
+
+  button[disabled] {
+    background: silver;
+    cursor: not-allowed;
+  }
+</style>
+    </div>
+  </div>
+</div>

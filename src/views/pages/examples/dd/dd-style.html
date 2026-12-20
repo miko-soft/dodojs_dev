@@ -1,0 +1,22 @@
+<div class="container-fluid py-4">
+  <div class="book-layout row">
+    <div class="book-sidebar col-12 col-md-3 col-lg-2" dd-view="#sidebar-examples"></div>
+    <div class="book-content col-12 col-md-9 col-lg-10">
+      <h1>dd-style</h1>
+Modifies the style attribute using a controller property value. The property must be an object or null.
+
+<br><br>
+<h3>Controller property</h3>
+<button dd-click="toggleSTYLE()">Toggle Style</button>
+<br>
+<br>dd-style="$model.myStajl" &rarr; <span style="font-weight:bold" dd-style="$model.myStajl">"font-weight:bold" will remain</span>
+<br>dd-style="$model.myStajl --replace" &rarr; <span style="font-weight:bold" dd-style="$model.myStajl --replace">"font-weight:bold" will be removed</span>
+
+
+<br><br><br>
+<h3>Controller method</h3>
+style="font-style: italic;" dd-style="setStyle() --replace" &rarr;
+<p style="font-style: italic;" dd-style="setStyle() --replace">font: '13px Verdana', color: 'orangered' (font-style: italic is removed due to --replace)</p>
+    </div>
+  </div>
+</div>

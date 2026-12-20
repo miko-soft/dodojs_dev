@@ -1,0 +1,65 @@
+<div class="container-fluid py-4">
+  <div class="book-layout row">
+    <div class="book-sidebar col-12 col-md-3 col-lg-2" dd-view="#sidebar-examples"></div>
+    <div class="book-content col-12 col-md-9 col-lg-10">
+      <h1>dd-each Doubledollar with subproperty</h1>
+      Shows how to assign a sub-property of a double-dollar value using <b>dd-set</b>.
+      <br><code>dd-each="companies --company,key"     dd-set="$$company.note"</code>
+      <br>
+      <br>
+      <table>
+        <tr>
+          <th>name</th>
+          <th>size</th>
+          <th>note</th>
+          <th></th>
+        </tr>
+        <tr dd-each="companies --company,key">
+          <td>{{company.name}}</td>
+          <td>{{company.size}}</td>
+          <td><input type="text" dd-set="$$company.note"></td>
+          <td><button dd-click="selectCompany($$company)">select</button></td>
+        </tr>
+      </table>
+
+      <br><br><br>
+      <br><b>dd-model</b> can also be used.
+      <br><code>dd-each="$model.companies --company,key"     dd-model="$$company.note"</code>
+      <br>
+      <br>
+      <table>
+        <tr>
+          <th>name</th>
+          <th>size</th>
+          <th>note</th>
+          <th></th>
+        </tr>
+        <tr dd-each="$model.companies --company,key">
+          <td>{{company.name}}</td>
+          <td>{{company.size}}</td>
+          <td><input type="text" dd-model="$$company.note"></td>
+          <td><button dd-click="selectCompany($$company)">select</button></td>
+        </tr>
+      </table>
+
+      <br>
+      <hr>
+      Selected company:
+      <br><small>Observe the note sub-property.</small>
+      <p dd-text="$model.selectedCompany"></p>
+
+
+      <style scoped>
+        th,
+        td {
+          width: 210px;
+          text-align: center;
+        }
+
+        th {
+          border-bottom: 1px solid gray;
+        }
+      </style>
+    </div>
+  </div>
+</div>

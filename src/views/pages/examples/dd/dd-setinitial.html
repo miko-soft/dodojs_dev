@@ -1,0 +1,34 @@
+<div class="container-fluid py-4">
+  <div class="book-layout row">
+    <div class="book-sidebar col-12 col-md-3 col-lg-2" dd-view="#sidebar-examples"></div>
+    <div class="book-content col-12 col-md-9 col-lg-10">
+      <h1>dd-setinitial</h1>
+Reads the element's value and sets the initial controller property when the controller is first executed. Applies to input, textarea, and select elements.
+
+<br><br>
+
+<button dd-click="showInputValue()">show data types</button> — open the browser console to see the results.
+<br>
+<br>
+<h3>INPUT</h3>
+<input type="text" value="55" dd-setinitial="years_old"> --- dd-setinitial="years_old" [ NOTICE:incremented in __init() ] &rarr; <b dd-text="years_old"></b>
+<br><input type="text" value="true" dd-setinitial="$model.isValid --convertType"> --- dd-setinitial="$model.isValid --convertType" &rarr; <b dd-text="$model.isValid"></b>
+
+
+<br><br>
+<h3>TEXTAREA</h3>
+<textarea name="" id="" cols="30" rows="10" dd-setinitial="my_text">Lorem ipsum ...</textarea> --- dd-setinitial="my_text" &rarr; <b dd-text="my_text"></b>
+<br><textarea name="" id="" cols="30" rows="10" dd-setinitial="$model.my_num --convertType">157</textarea> --- dd-setinitial="$model.my_num --convertType" &rarr; <b dd-text="$model.my_num"></b>
+
+
+<br><br>
+<h3>SELECT</h3>
+<select dd-setinitial="my_select">
+  <option value="one">one</option>
+  <option value="two" selected>two</option>
+  <option value="three">three</option>
+</select>
+--- dd-setinitial="my_select" &rarr; <b dd-text="my_select"></b>
+    </div>
+  </div>
+</div>

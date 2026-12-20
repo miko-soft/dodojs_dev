@@ -1,0 +1,65 @@
+<div class="container-fluid py-4">
+  <div class="book-layout row">
+    <div class="book-sidebar col-12 col-md-3 col-lg-2" dd-view="#sidebar-examples"></div>
+    <div class="book-content col-12 col-md-9 col-lg-10">
+      <h1>dd-if, dd-elseif, dd-else</h1>
+Renders an element when the condition is truthy.
+
+<h3>Controller property</h3>
+<i>Example using a controller property directly as the attribute value.</i>
+<br>dd-if="myBool" ; dd-else &rarr;
+<span>
+  <b dd-if="myBool">OK</b>
+  <b dd-else>NOT OK</b>
+</span>
+
+
+<br><br>
+<h3>Model</h3>
+<i>Example using a model property as the attribute value. The initial model value is undefined, so the dd-else branch is shown. Using the <b>this.</b> prefix will not cause an error.</i>
+<br>Note: each if-group is wrapped in a SPAN tag to isolate it from other if-groups.
+<br>dd-if="$model.my.bool" ; else &rarr;
+<span>
+  <b dd-if="$model.my.bool">OK</b>
+  <b dd-else>NOT OK</b>
+</span>
+<br><button dd-click="toggle()">toggle model value</button>
+
+
+<br><br>
+<h3>Controller method</h3>
+<i>The controller method should return a boolean or other truthy/falsy value.</i>
+<br>dd-if="x_equal(2)" ; dd-elseif="x_equal(5)" ; dd-else &rarr;
+<span>
+  <b dd-if="x_equal(2)" style="color:green">2</b>
+  <b dd-elseif="x_equal(5)" style="color:maroon">5</b>
+  <b dd-else style="color:silver">not 2, not 5</b>
+</span>
+
+
+<br><br>
+<h3>Expression with model</h3>
+<i>More complex examples using a model property in the expression.</i>
+<br>dd-if="check_numbers('A')" | dd-elseif="check_numbers('B')" | dd-elseif="check_numbers('C')" | else &rarr;
+<span>
+  <b dd-if="check_numbers('A')">n1 &gt; 6 and n2 &gt; 10</b>
+  <b dd-elseif="check_numbers('B')">n1 &lt; 6</b>
+  <b dd-elseif="check_numbers('C')">n2 &lt; 10</b>
+  <b dd-else>ELSE</b>
+</span>
+<br><button dd-click="if2A()">n1=8 n2=11</button>
+<button dd-click="if2B()">n1=5 n2=undef</button>
+<button dd-click="if2C()">n1=undef n2=9</button>
+<button dd-click="if2D()">n1=undef n2=undef</button>
+
+
+<br><br>
+<h4>dd-if toggle</h4>
+<button dd-click="toggleIF()">toggle IF</button>
+<br>PREFIX
+<span dd-if="$model.showX" style="color:green">My Text</span>
+<span dd-else style="color:orange">Alternative Text</span>
+SUFIX
+    </div>
+  </div>
+</div>

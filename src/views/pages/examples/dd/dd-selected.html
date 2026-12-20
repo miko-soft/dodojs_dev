@@ -1,0 +1,59 @@
+<div class="container-fluid py-4">
+  <div class="book-layout row">
+    <div class="book-sidebar col-12 col-md-3 col-lg-2" dd-view="#sidebar-examples"></div>
+    <div class="book-content col-12 col-md-9 col-lg-10">
+      <h1>dd-selected</h1>
+Sets the selected attribute using a controller property value.
+<br>SELECT-MULTIPLE: the controller value must be an array of strings.
+<br>SELECT-ONE: the controller value must be a string.
+
+
+<br><br>
+<h3>Controller property (select-multiple)</h3>
+<button dd-click="setUserNames()">Set User Names</button>
+<br>dd-selected="$model.user_names --multiple" &rarr;
+<br>
+<select dd-selected="$model.user_names --multiple" multiple>
+  <option value="Pin">Pin</option>
+  <option value="Rin">Rin</option>
+  <option value="Tin">Tin</option>
+</select>
+
+
+<br><br><br>
+<h3>Controller property (select-one)</h3>
+<button dd-click="setPositions()">Set Positions</button>
+<br>dd-selected="$model.positions" &rarr;
+<br>
+<select dd-selected="$model.positions">
+  <option value="engineer">engineer</option>
+  <option value="cto">cto</option>
+  <option value="ceo">ceo</option>
+</select>
+
+
+<br><br><br>
+<h3>Controller method (select-one)</h3>
+<br>dd-selected="setAnimal('dog')" &rarr;
+<br>
+<select dd-selected="setAnimal('dog')">
+  <option value="cat">cat</option>
+  <option value="dog">dog</option>
+  <option value="rabbit">rabbit</option>
+</select>
+
+
+
+<style scoped>
+  select {
+    width: 400px;
+  }
+
+  select[multiple] {
+    height: 200px;
+    font-size: 17px;
+  }
+</style>
+    </div>
+  </div>
+</div>

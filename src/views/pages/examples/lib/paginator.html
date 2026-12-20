@@ -1,0 +1,39 @@
+<div class="container-fluid py-4">
+  <div class="book-layout row">
+    <div class="book-sidebar col-12 col-md-3 col-lg-2" dd-view="#sidebar-examples"></div>
+    <div class="book-content col-12 col-md-9 col-lg-10">
+      <h1>Paginator</h1>
+
+
+      <!-- results -->
+      <div class="w3-container w3-margin">
+        <div dd-if="$model.itemsTotal">
+          <h3>Results: <small><span dd-text="$model.results.length"></span> of <span dd-text="$model.itemsTotal"></span></small></h3>
+        </div>
+        <div dd-each="$model.results --val,key">
+          <span class="w3-text-green w3-margin-right" dd-text="ddtextOrderNumber({{key}})"></span>
+          <span class="w3-margin-right">{{val.name}}</span> &middot;
+          <span style="color:gray">age: {{val.age}}</span>
+        </div>
+      </div>
+
+
+      <!-- pagination links -->
+      <div class="w3-container w3-margin" dd-visible="$model.pageLinks --visibility">
+        <div class="w3-row">
+          <div class="w3-third">&nbsp;</div>
+          <div class="w3-third">
+            <div class="w3-center">
+              <div class="w3-bar">
+                <a href="" class="w3-button" dd-click="openPage(1, $element) --preventDefault">&laquo;</a>
+                <a href="" class="w3-button" dd-each="$model.pageLinks --pageLink,key" dd-class="ddclassSetActive({{key}})" dd-click="openPage({{pageLink.i}}) --preventDefault">{{pageLink.i}}</a>
+                <a href="" class="w3-button" dd-click="openPage(this.pagesTotal, $element) --preventDefault">&raquo;</a>
+              </div>
+            </div>
+          </div>
+          <div class="w3-third">&nbsp;</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

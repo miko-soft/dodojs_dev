@@ -1,0 +1,32 @@
+<div class="container-fluid py-4">
+  <div class="book-layout row">
+    <div class="book-sidebar col-12 col-md-3 col-lg-2" dd-view="#sidebar-examples"></div>
+    <div class="book-content col-12 col-md-9 col-lg-10">
+      <h1>dd-checked (checkboxes)</h1>
+Sets the checked attribute using a controller property (an array of strings).
+
+<br><br>
+<h3>Controller property</h3>
+<button dd-click="setUserNames()">Set User Names</button>
+<br>dd-checked="$model.user_names" &rarr;
+<input type="checkbox" name="usernames" value="Pin" dd-checked="$model.user_names">Pin &nbsp;&nbsp;
+<input type="checkbox" name="usernames" value="Rin" dd-checked="$model.user_names"> Rin &nbsp;&nbsp;
+<input type="checkbox" name="usernames" value="Tin" dd-checked="$model.user_names"> Tin
+
+<br><br>
+<br><button dd-click="setPositions()">Set Positions</button>
+<br>dd-checked="$model.positions" &rarr;
+<input type="checkbox" name="positions" value="engineer" dd-checked="$model.positions">engineer &nbsp;&nbsp;
+<input type="checkbox" name="positions" value="cto" dd-checked="$model.positions"> cto &nbsp;&nbsp;
+<input type="checkbox" name="positions" value="ceo" dd-checked="$model.positions"> ceo
+
+
+<br><br><br>
+<h3>Controller method</h3>
+dd-checked="checkUsers('Pin', 'Rin')" &rarr;
+<input type="checkbox" name="usernames" value="Pin" dd-checked="checkUsers('Pin', 'Rin')">Pin &nbsp;&nbsp;
+<input type="checkbox" name="usernames" value="Rin" dd-checked="checkUsers('Pin', 'Rin')"> Rin &nbsp;&nbsp;
+<input type="checkbox" name="usernames" value="Tin" dd-checked="checkUsers('Pin', 'Rin')"> Tin
+    </div>
+  </div>
+</div>

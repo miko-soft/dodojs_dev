@@ -1,0 +1,19 @@
+<div class="container-fluid py-4">
+  <div class="book-layout row">
+    <div class="book-sidebar col-12 col-md-3 col-lg-2" dd-view="#sidebar-examples"></div>
+    <div class="book-content col-12 col-md-9 col-lg-10">
+      <h1>setFavicon()</h1>
+      <p>
+        <br>setFavicon() creates or replaces the &lt;link rel="icon"&gt; tag in &lt;head&gt;.
+        <br>Click the buttons to switch the favicon and watch the browser tab icon change.
+        <br>Navigating away restores the original favicon via the __destroy() hook.
+      </p>
+      <br>
+      <br>
+      <button dd-click="setFaviconRed()">&#128308; Red</button>
+      <button dd-click="setFaviconBlue()">&#128309; Blue</button>
+      <button dd-click="setFaviconGreen()">&#128994; Green</button>
+      <button dd-click="setFaviconDefault()">&#9744; Default (/favicon.png)</button>
+    </div>
+  </div>
+</div>

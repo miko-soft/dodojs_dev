@@ -1,0 +1,46 @@
+<div class="container-fluid py-4">
+  <div class="book-layout row">
+    <div class="book-sidebar col-12 col-md-3 col-lg-2" dd-view="#sidebar-examples"></div>
+    <div class="book-content col-12 col-md-9 col-lg-10">
+      <h1>dd-visible</h1>
+<b>dd-visible="ctrlProp | ctrlMeth()"</b> — Shows or hides elements by setting the CSS <b>visibility</b> property to <code>visible</code> or <code>hidden</code>.
+
+
+<br><br>
+<h3>Controller property</h3>
+<i>Example using a controller property directly as the attribute value.</i>
+<br>dd-visible="myBool" &rarr; <b dd-visible="myBool">OK</b>
+<br>dd-visible="this.myBool" &rarr; <b dd-visible="this.myBool">OK</b>
+
+
+<br><br>
+<h3>Model</h3>
+<i>Example using a model property as the attribute value.
+  The initial model value is undefined, so the element is not visible.
+  Using the <b>this.</b> prefix will not cause an error.</i>
+<br>dd-visible="$model.my.bool" <b dd-visible="$model.my.bool">OK</b>
+<br>dd-visible="this.$model.my.bool" <b dd-visible="this.$model.my.bool">OK</b>
+<br><button dd-click="show1()">change model value</button>
+
+
+<br><br>
+<h3>Controller method</h3>
+dd-visible="isVisible()" <b dd-visible="isVisible()">OK</b>
+
+
+<br><br>
+<h3>Expression/condition</h3>
+<button dd-click="changeNumber(3)">set $model.a=3</button> &nbsp; <button dd-click="changeNumber(30)">set $model.a=30</button>
+<b dd-visible="($model.a <= 10)">$model.a &lt;= 10</b>
+<b dd-visible="($model.a > 10)">$model.a > 10</b>
+
+
+<br><br>
+<h3>Toggle</h3>
+<i>Toggles visibility with the button.</i>
+<br>dd-visible="$model.visX"
+<br><button dd-click="toggleVisible()">toggle Visible</button>
+<br>PREFIX <span dd-visible="$model.visX" style="color:green">My Text</span> SUFIX
+    </div>
+  </div>
+</div>

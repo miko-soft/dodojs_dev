@@ -1,0 +1,68 @@
+<div class="container-fluid py-4">
+  <div class="book-layout row">
+    <div class="book-sidebar col-12 col-md-3 col-lg-2" dd-view="#sidebar-examples"></div>
+    <div class="book-content col-12 col-md-9 col-lg-10">
+      <h1>dd-each</h1>
+      Generates multiple HTML elements from an array stored in a controller property.
+
+
+      <h3>Controller property</h3>
+      <i>Example using a controller property directly as the attribute value:</i>
+      <br><code>dd-each="names --val,key" AND dd-text="printKey({{key}})"</code>
+      <br>
+      <p dd-each="names --val,key">
+        <span dd-text="printKey({{key}})"></span> <b>{{val}}</b>
+      </p>
+
+
+      <br>
+      <h4>Model</h4>
+      <i>
+        Example using a model property as the attribute value.
+        <br>The initial model value is undefined, so no elements are rendered.
+        <br>Using the <b>this.</b> prefix will not cause an error.
+      </i>
+      <br><code>dd-each="$model.companies --company,ind"</code>
+      <br>
+      <br><button dd-click="setCompanies()">set companies</button>
+      <p dd-each="$model.companies --company,ind">
+        <span dd-text="printKey2({{ind}})"></span> <b>{{company.name}}</b> - <span>{{company.size}}</span>
+      </p>
+
+
+      <br><br><br>
+      <h3>Controller method</h3>
+      <i>Example 1: List all cars</i>
+      <p dd-each="getCars() --car,ind">{{ind}}. <b>{{car.name}}</b> - {{car.year}}</p>
+
+      <br><br>
+      <i>Example 2: Print car names only.</i>
+      <button dd-each="cars --car" dd-click="popupCarName('{{car.name}}')">{{car.name}} </button>
+
+
+
+      <br><br><br>
+      <h3>dd-each and dd-html</h3>
+      <i>Creates a table using dd-each and dd-html.</i>
+      <table>
+        <tr dd-each="cars --car,key" dd-html="tableCells({{key}})"></tr>
+      </table>
+
+
+      <br><br><br>
+      <h3>dd-each and dd-if</h3>
+      <i>dd-if is nested inside dd-each.</i>
+      <br>
+      <br><button dd-click="changeCompanies()">change companies</button> - <small>Click this button multiple times.</small>
+      <br>
+      <table>
+        <tr dd-each="$model.companies --val1,key1">
+          <td><b>{{val1.name}}</b></td>
+
+          <td dd-if="compareSize({{val1.size}})">{{val1.size}}</td>
+          <td dd-else>Less than 50</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</div>

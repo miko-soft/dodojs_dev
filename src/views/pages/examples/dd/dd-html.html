@@ -1,0 +1,36 @@
+<div class="container-fluid py-4">
+  <div class="book-layout row">
+    <div class="book-sidebar col-12 col-md-3 col-lg-2" dd-view="#sidebar-examples"></div>
+    <div class="book-content col-12 col-md-9 col-lg-10">
+      <h1>dd-html</h1>
+Renders HTML markup directly into the DOM.
+
+<h3>Overwrite innerHTML</h3>
+<i>Open Chrome DevTools &rarr; Elements</i>
+<br>dd-html="product.name" &rarr; <span dd-html="product.name">PLACEHOLDER</span>
+
+<br><br><br>
+<h3>Controller Method</h3>
+<i>The controller method returns an HTML string.</i>
+<br>dd-html="showHTML('I m the author.')" &rarr; <span dd-html="showHTML('I m the author.')">PLACEHOLDER</span>
+
+<br><br><br>
+<h3>Initial value is undefined</h3>
+<i>If the controller value is initially undefined or null, the content is set to an empty string.</i>
+<br><button type="button" dd-click="changeJob()">change job country</button>
+<br>dd-html="$model.job.country" &rarr; Start<em dd-html="$model.job.country">INNER TEXT</em>End
+
+
+<br><br><br>
+<h3>Model</h3>
+dd-html="$model.myHTML" &rarr; <em dd-html="$model.myHTML"></em> <button type="button" dd-click="changeMyHtml()">change</button>
+
+
+
+<br><br><br>
+<h3>dd-html with dd- elements</h3>
+<i>HTML content containing Dodo dd- directives:</i> <code>&lt;div dd-html="htmlWithDD"&gt;&lt;/div&gt;</code>
+<div dd-html="htmlWithDD"></div>
+    </div>
+  </div>
+</div>

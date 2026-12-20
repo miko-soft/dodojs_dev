@@ -1,0 +1,102 @@
+<div class="container-fluid py-4">
+  <div class="book-layout row">
+    <div class="book-sidebar col-12 col-md-3 col-lg-2" dd-view="#sidebar-examples"></div>
+    <div class="book-content col-12 col-md-9 col-lg-10">
+      <h1>dd-model</h1>
+      Two-way data binding using dd-model.
+      <br>Note: Use dd-setinitial to set the initial model value when the page loads.
+
+
+      <br><br>
+      <h3>INPUT TEXT</h3>
+      The <i>this</i> and <i>$model</i> prefixes can be omitted in dd-model, since it always refers to this.$model.
+      <br><input type="text" value="Saša" dd-model="this.$model.myMdl_100" dd-setinitial="this.$model.myMdl_100"> &nbsp;&nbsp; dd-model="this.$model.myMdl_100" dd-setinitial="this.$model.myMdl_100"&rarr; <b dd-text="$model.myMdl_100"></b>
+      <br><input type="text" value="Saša" dd-model="$model.myMdl_101"> &nbsp;&nbsp; dd-model="$model.myMdl_101" &rarr; <b dd-text="$model.myMdl_101"></b>
+      <br><input type="text" value="Saša" dd-model="myMdl_102"> &nbsp;&nbsp; dd-model="myMdl_102" &rarr; <b dd-text="$model.myMdl_102"></b>
+      <br><button type="button" dd-click="setInputText()">set input-text</button> &nbsp; <button type="button" dd-click="resetInputText()">reset input-text</button>
+
+
+      <br><br>
+      <h3>INPUT NUMBER</h3>
+      <input type="number" value="88.21" dd-model="myMdlNum"> &nbsp;&nbsp; <b dd-text="$model.myMdlNum"></b>
+      <br><button type="button" dd-click="setInputNumber(52)">set input-number</button> &nbsp; <button type="button" dd-click="resetInputNumber()">reset input-number</button>
+
+
+      <br><br>
+      <h3>INPUT TEXT (--convertType)</h3>
+      Type a number, JSON object, or boolean value. Open the browser console to inspect the results.
+      <br> The <i>--convertType</i> option corrects the data type, e.g. converts "5" to 5.
+      <br>
+      <input type="text" dd-model="myMdl_orig">
+      <input type="text" dd-model="myMdl_converted --convertType" placeholder="--convertType">
+      <button type="button" dd-click="seeConsole_convertType()">See in console</button>
+
+
+      <br><br>
+      <h3>INPUT RADIO</h3>
+      <input type="radio" name="my_mdlRadio" dd-model="mdlRadio" value="YES"> YES &nbsp;&nbsp;
+      <input type="radio" name="my_mdlRadio" dd-model="mdlRadio" value="NO" checked> NO
+      &nbsp;&nbsp; <b dd-text="$model.mdlRadio"></b>
+      <br><button type="button" dd-click="setRadio()">set radio</button> &nbsp; <button type="button" dd-click="resetRadio()">reset radio</button>
+
+
+      <br><br>
+      <h3>INPUT CHECKBOX</h3>
+      Updates the controller value on every input event.
+      <br>
+      <input type="checkbox" name="my_checkbox1" dd-model="myCheckbox" value="125"> 125 &nbsp;&nbsp;
+      <input type="checkbox" name="my_checkbox1" dd-model="myCheckbox" value="sasa" checked> sasa &nbsp;&nbsp;
+      <input type="checkbox" name="my_checkbox1" dd-model="myCheckbox" value="true"> true
+      &nbsp;&nbsp; <b dd-text="$model.myCheckbox"></b>
+      <br><button type="button" dd-click="setCheckboxes('125','true')">set checkboxes</button> &nbsp; <button type="button" dd-click="resetCheckboxes()">reset checkboxes</button>
+
+
+      <br><br>
+      <h3>SELECT with dd-setinitial</h3>
+      <i>Note: "Dara" is the default value because of dd-setinitial.</i>
+      <br><select dd-model="$model.mySelect" dd-setinitial="$model.mySelect">
+        <option value="Lara">Lara</option>
+        <option value="Dara" selected>Dara</option>
+        <option value="Mara">Mara</option>
+      </select>
+      &nbsp;&nbsp; <b dd-text="$model.mySelect"></b>
+      <br><button type="button" dd-click="setSelect()">set select</button> &nbsp; <button type="button" dd-click="resetSelect()">reset select</button>
+
+
+      <br><br>
+      <h3>SELECT (multiple)</h3>
+      <select dd-model="$model.mySelectMultiple" multiple>
+        <option value="225" selected>225</option>
+        <option value="18.923">18.923</option>
+        <option value="false" selected>false</option>
+        <option value='{"x": 22, "y":"something", "z": true}'>{"x": 22, "y":"something", "z": true}</option>
+        <option value="Tom">Tom</option>
+      </select>
+      &nbsp;&nbsp; <b dd-text="$model.mySelectMultiple"></b>
+      <br><button type="button" dd-click="setSelectMultiple()">set select-multiple</button> &nbsp; <button type="button" dd-click="resetSelectMultiple()">reset select-multiple</button>
+
+
+      <br><br>
+      <h3>TEXTAREA</h3>
+      <textarea dd-model="myTextarea"></textarea>
+      &nbsp;&nbsp; <b dd-text="$model.myTextarea"></b>
+      <br><button type="button" dd-click="setTextarea()">set textarea</button> &nbsp; <button type="button" dd-click="resetTextarea()">reset textarea</button>
+
+      <style scoped>
+        select {
+          width: 400px;
+        }
+
+        select[multiple] {
+          height: 400px;
+          font-size: 17px;
+        }
+
+        textarea {
+          width: 500px;
+          height: 300px;
+        }
+      </style>
+    </div>
+  </div>
+</div>

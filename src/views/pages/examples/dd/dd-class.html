@@ -1,0 +1,52 @@
+<div class="container-fluid py-4">
+  <div class="book-layout row">
+    <div class="book-sidebar col-12 col-md-3 col-lg-2" dd-view="#sidebar-examples"></div>
+    <div class="book-content col-12 col-md-9 col-lg-10">
+      <h1>dd-class</h1>
+Modifies the class attribute using a controller property value.
+
+
+<br><br>
+<h3>Controller property</h3>
+<button dd-click="runCLASS()">runCLASS</button>
+<small>Open browser developer tools to observe the effect after clicking the button.</small>
+<p class="my-italic" dd-class="$model.myKlases">Class my-italic will remain</p>
+<p class="my-italic" dd-class="$model.myKlases --replace">Class my-italic will be removed due to --replace</p>
+<p class="my-green my-font-size" dd-class="$model.myKlases_empty --replace">The "class" attribute will be removed because <b>$model.myKlases_empty</b> is empty array.</p>
+
+
+<br><br><br>
+<h3>Controller method</h3>
+class="my-italic" dd-class="setClass()" &rarr;
+<p class="my-italic" dd-class="setClass()">Class my-italic will not be removed</p>
+<br><br>
+class="my-italic" dd-class="setClass() --replace" &rarr;
+<p class="my-italic" dd-class="setClass() --replace">Class my-italic will be removed due to --replace</p>
+
+
+
+
+<style scope>
+  .my-red {
+    color: red;
+  }
+
+  .my-font-size {
+    font-size: 21px;
+  }
+
+  .my-font-size-small {
+    font-size: 13px;
+  }
+
+  .my-italic {
+    font-style: italic;
+  }
+
+  .my-green {
+    color: green;
+  }
+</style>
+    </div>
+  </div>
+</div>

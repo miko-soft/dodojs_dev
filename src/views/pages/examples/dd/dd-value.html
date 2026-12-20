@@ -1,0 +1,77 @@
+<div class="container-fluid py-4">
+  <div class="book-layout row">
+    <div class="book-sidebar col-12 col-md-3 col-lg-2" dd-view="#sidebar-examples"></div>
+    <div class="book-content col-12 col-md-9 col-lg-10">
+      <h1>dd-value</h1>
+Sets an element's value from a controller property or a value returned by a controller method.
+
+
+<br><br><br>
+<h3>INPUT, TEXTAREA</h3>
+<button dd-click="setValues()">Set Values</button>
+<br><i>undefined in input (text type)</i> -- dd-value="$model.input_text_undefined" &rarr; <input type="text" style="width:210px" dd-value="$model.input_text_undefined">
+<br><i>string in input (text type)</i> -- dd-value="$model.input_text01" &rarr; <input type="text" style="width:210px" dd-value="$model.input_text01">
+<br><i>string in input (number type)</i> -- dd-value="$model.input_numberAsString" &rarr; <input type="number" style="width:210px" dd-value="$model.input_numberAsString">
+<br><i>object in input</i> -- dd-value="$model.input_text_obj" &rarr; <input type="text" style="width:210px" dd-value="$model.input_text_obj">
+<br><i>object in textarea</i> -- dd-value="$model.input_text_obj" &rarr; <br><textarea dd-value="$model.input_text_obj" style="width:210px;height:130px;"></textarea>
+
+
+<br><br>
+<h3>SELECT</h3>
+<button dd-click="setCar()">Set Select</button>
+<br><select name="cars" id="cars" dd-value="$model.car" style="width: 210px">
+  <option value="BMW">BMW</option>
+  <option value="Audi">Audi</option>
+  <option value="WV">WV</option>
+  <option value="Toyota">Toyota</option>
+</select>
+
+
+<br><br>
+<h3>CHECKBOX</h3>
+<button dd-click="setUser()">Set Checkbox</button>
+<br><span>Selected users: <b dd-text="$model.usersSelected"></b></span>
+<br>
+<input type="checkbox" name="users" dd-value="users[0]" dd-checked="$model.usersSelected"> Pin &nbsp;&nbsp;
+<input type="checkbox" name="users" dd-value="users[1]" dd-checked="$model.usersSelected"> Rin &nbsp;&nbsp;
+<input type="checkbox" name="users" dd-value="users[2]" dd-checked="$model.usersSelected"> Tin
+
+
+<br><br>
+<h3>RADIO</h3>
+dd-each is used to iterate the list of countries.
+<br><br>
+<button dd-click="setCountry()">Set Radio</button>
+<br><span>Selected country: <b dd-text="$model.countrySelected"></b></span>
+
+
+<br><br>
+
+dd-value="$$country" dd-checked="$model.countrySelected" &rarr;
+<p dd-each="countries --country,key">
+  <input type="radio" name="country" dd-value="$$country" dd-checked="$model.countrySelected"> {{country}} &nbsp;&nbsp;
+</p>
+
+<br><br>
+
+value="{{country}}" dd-checked="$model.countrySelected" &rarr;
+<p dd-each="countries --country">
+  <input type="radio" name="country2" value="{{country}}" dd-checked="$model.countrySelected"> {{country}} &nbsp;&nbsp;
+</p>
+
+
+<br><br>
+<h3>Controller method</h3>
+dd-value="valueNumber(155)" &rarr; <input type="number" dd-value="valueNumber(155)">
+<br>dd-value="valueText(this.users[1], ' - user')" &rarr; <input type="text" dd-value="valueText(this.users[1], 'is an user')">
+
+
+<br><br>
+<h3>dd-each with controller method</h3>
+The mustache placeholder {{ctrlField}} is resolved first, then the result is passed to the function in dd-value="valueUser({{ctrlField}})" &rarr;
+<p dd-each="controllerFields --ctrlField">
+  <input type="text" dd-value="valueUser({{ctrlField}})">
+</p>
+    </div>
+  </div>
+</div>

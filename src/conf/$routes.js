@@ -1,6 +1,7 @@
 import HomeCtrl from '../controllers/HomeCtrl.js';
 import NotfoundCtrl from '../controllers/NotfoundCtrl.js';
 import $routes_api_v1_5 from './$routes_api_v1_5.js';
+import { $routes_examples } from './$routes_examples.js';
 import TutorialIndexCtrl from '../controllers/tutorial/TutorialIndexCtrl.js';
 import TutorialCh01Ctrl from '../controllers/tutorial/TutorialCh01Ctrl.js';
 import TutorialCh02Ctrl from '../controllers/tutorial/TutorialCh02Ctrl.js';
@@ -29,6 +30,7 @@ const $routes = [
   ['notfound', NotfoundCtrl],
 
   ...$routes_api_v1_5,
+  ...$routes_examples,
 ];
 
 export { $routes };

@@ -1,0 +1,60 @@
+<div class="container-fluid py-4">
+  <div class="book-layout row">
+    <div class="book-sidebar col-12 col-md-3 col-lg-2" dd-view="#sidebar-examples"></div>
+    <div class="book-content col-12 col-md-9 col-lg-10">
+      <h1>dd-if groups</h1>
+The best practice is to wrap each if-group in a container tag (as shown in previous examples <a href="/dd/dd-if" dd-href>/dd/dd-if</a>).
+<br>However, it also works when two or more groups share the same parent element, as shown here.
+
+<br><br><br>
+<button dd-click="setVars()">change model values</button>
+<br>
+
+<span style="font-size:smaller;color:Gray;">
+  <p>&raquo; First if group</p>
+  <b dd-if="check_varX('if')">varX is 5</b>
+  <b dd-elseif="check_varX('elseif1')">varX is undefined</b>
+  <b dd-elseif="('elseif2')">varX is &gt;5</b>
+  <b dd-else>something else X</b>
+  <br>
+  <br>
+  <br>
+  &raquo; Second if group (has same parent tag &lt;span&gt; as the first if group)
+  <br>
+  <i dd-if="check_varY('if')">varY is undefined</i>
+  <i dd-elseif="check_varY('elseif')"">varY is Peter</i>
+  <i dd-else>something else Y</i>
+</span>
+
+
+<br><br>
+<hr>
+<br><br>
+
+<span style=" font-size:smaller;">
+    varZ = <span dd-text="$model.varZ"></span>
+    <p>&raquo; First if group</p>
+    <b dd-if="check_varZ('if1')">varZ is 10</b>
+    <br>
+    <br>
+    <br>
+    &raquo; Second if group (has same parent tag &lt;span&gt; as the first if group)
+    <br>
+    <i dd-if="check_varZ('if2')">varZ is greater than 5</i>
+    <i dd-else>varZ is undefined</i>
+    <br>
+</span>
+
+
+<style scoped>
+  span>b {
+    color: green;
+  }
+
+  span>i {
+    color: mediumseagreen;
+  }
+</style>
+    </div>
+  </div>
+</div>

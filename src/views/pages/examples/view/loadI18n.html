@@ -1,0 +1,28 @@
+<div class="container-fluid py-4">
+  <div class="book-layout row">
+    <div class="book-sidebar col-12 col-md-3 col-lg-2" dd-view="#sidebar-examples"></div>
+    <div class="book-content col-12 col-md-9 col-lg-10">
+      <h1>loadI18n(langCode)</h1>
+      Change the language and load text from the language file using:
+      <br>- <b>App.i18n()</b> method
+      <br>- <b>View.loadI18n()</b> method
+
+      <br><br><br>
+      <span style="color:maroon">select language:</span> <select id="lang" dd-model="$model.lang">
+        <option value="en" selected>en</option>
+        <option value="hr">hr</option>
+        <option value="de">de</option>
+        <option value="ru">ru</option>
+      </select>
+
+      <br><br><br>
+
+      <h4 dd-text="$model.$i18n.page.PRODUCT_NAME"></h4>
+      <small dd-text="$model.$i18n.page.PRODUCT_DESCRIPTION"></small>
+      <ol>
+        <li dd-each="$model.$i18n.page.PRODUCT_COUNTRIES --val,key">{{val}}</li>
+      </ol>
+      <br><i dd-text="$model.$i18n.common.USERNAME"></i>: &nbsp; <input type="text" dd-attr="$model.$i18n.common.USERNAME --placeholder">
+    </div>
+  </div>
+</div>
