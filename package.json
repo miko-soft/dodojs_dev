@@ -9,7 +9,7 @@
     "dev": "vite --config vite.config.js",
     "build": "vite build",
     "prod": "vite --config vite.config.js --mode production",
-    "server": "export PORT=5053 && node server/index.js",
+    "server": "export PORT=3122 && pm2 start server/index.js --name dodojs_dev",
     "inst": "rm -rf node_modules && rm -f package-lock.json && npm install --prefer-online"
   },
   "dependencies": {
