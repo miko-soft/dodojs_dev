@@ -13,4 +13,5 @@ app
   .debug($debugOpts)
   .postflight([initBootstrapDropdowns])
   .routes($routes)
+  .ssr()
   .listen();
