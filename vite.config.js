@@ -18,6 +18,9 @@ export default defineConfig({
     open: false,
     hmr: true,
   },
+  resolve: {
+    preserveSymlinks: true,
+  },
   build: {
     outDir: '../dist',
     assetsDir: 'dodo',

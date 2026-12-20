@@ -1,0 +1,254 @@
+<div class="row mt-5" id="api-reference">
+
+  <!-- API Content -->
+  <div class="col-12 col-sm-9">
+    <div>
+      <h2 style="color:maroon;float:right;">v1.5</h2>
+      <h1>DoDo Cheatsheet</h1>
+
+      <!-- App.js -->
+      <h3>App</h3>
+      <ul>
+        <li><a href="/api-reference/v1_5/app#fridge" dd-href>fridge($fridge)</a> - Set the controller's $fridge property which can be accessed in all controllers. It can be called with <code>this.$fridge</code> in the controller.</li>
+        <li><a href="/api-reference/v1_5/app#httpClient" dd-href>httpClient($httpClient)</a> - Set the $httpClient property in all controllers. It can be called with <code>this.$httpClient</code> in the controller.</li>
+        <li><a href="/api-reference/v1_5/app#auth" dd-href>auth($auth)</a> - Inject the auth library into all controllers and use it as <code>this.$auth</code> in the controller.</li>
+        <li><a href="/api-reference/v1_5/app#debug" dd-href>debug($debugOpts)</a> - Set the debug options.</li>
+        <li><a href="/api-reference/v1_5/app#i18n" dd-href>i18n()</a> - Set the global, window i18n property.</li>
+        <li><a href="/api-reference/v1_5/app#preflight" dd-href>preflight($preflight)</a> - Define functions executed before every controller's __loader().</li>
+        <li><a href="/api-reference/v1_5/app#postflight" dd-href>postflight($postflight)</a> - Define functions executed after every controller's __postrend().</li>
+        <li><a href="/api-reference/v1_5/app#destroyflight" dd-href>destroyflight($destroyflight)</a> - Define function executed when controller is destroyed.</li>
+        <li><a href="/api-reference/v1_5/app#routes" dd-href>routes($routes)</a> - Define app routes i.e. which controller will be executed when app URL is changed.</li>
+        <li><a href="/api-reference/v1_5/app#listen" dd-href>listen()</a> - Listen for the route changes. Should be used after routes() method.</li>
+      </ul>
+
+      <!-- Controller.js -->
+      <br>
+      <h3>Controller</h3>
+      <ul>
+        <li><small>async</small> <a href="/api-reference/v1_5/controller#__loader" dd-href>__loader(trx)</a> - A hook to load the HTML (views) and other resources (CSS, JS, ...). Set the title, description, keywords, lang ...</li>
+        <li><small>async</small> <a href="/api-reference/v1_5/controller#__init" dd-href>__init(trx)</a> - A hook to initialise the controller properties with the initial values. This is the right place for the API calls.</li>
+        <li><small>async</small> <a href="/api-reference/v1_5/controller#__postrend" dd-href>__postrend(trx)</a> - Execute the controller code immediately after the __rend() method i.e. when the complete HTML is generated</li>
+        <li><small>async</small> <a href="/api-reference/v1_5/controller#__destroy" dd-href>__destroy()</a> - Executes the controller code when the current controller is destroyed, i.e. the route is changed.</li>
+        <li><a href="/api-reference/v1_5/controller#render" dd-href>render(modelName?, renderDelay?)</a> - Render all dd- elements.</li>
+      </ul>
+
+      <!-- Model.js -->
+      <br>
+      <h3>Model</h3>
+      <ul>
+        <li><a href="/api-reference/v1_5/model#use" dd-href>use(modelName)</a> - Take the specific model name ($model property) for further methods like: setValue(), getValue(), ...</li>
+        <li><a href="/api-reference/v1_5/model#setValue" dd-href>setValue(val, path)</a> - Set the $model property value and render the HTML.</li>
+        <li><a href="/api-reference/v1_5/model#delValue" dd-href>delValue(path)</a> - Delete the $model property at a certain path and render the HTML.</li>
+        <li><a href="/api-reference/v1_5/model#getValue" dd-href>getValue(path)</a> - Get the $model property value at a given path. This method will not render the HTML.</li>
+        <li><a href="/api-reference/v1_5/model#mpush" dd-href>mpush(arrElem)</a> - Add the element at the end of the model's array and render the HTML.</li>
+        <li><a href="/api-reference/v1_5/model#mpop" dd-href>mpop()</a> - Remove the last element from the model's array and render the HTML.</li>
+        <li><a href="/api-reference/v1_5/model#munshift" dd-href>munshift(arrElem)</a> - Add element to the beginning of the model's array and render the HTML.</li>
+        <li><a href="/api-reference/v1_5/model#mshift" dd-href>mshift()</a> - Remove the first element from the model's array and render the HTML.</li>
+        <li><a href="/api-reference/v1_5/model#mreverse" dd-href>mreverse()</a> - Reverse elements of an array and render the HTML.</li>
+        <li><a href="/api-reference/v1_5/model#mrender" dd-href>mrender()</a> - Just render dd- elements in the HTML.</li>
+      </ul>
+
+      <!-- View.js -->
+      <br>
+      <h3>View</h3>
+      <ul>
+        <li><a href="/api-reference/v1_5/view#loadView" dd-href>loadView(viewName, viewContent = '', dest = 'inner', cssSel = '')</a> - Load view content in the element with the dd-view="viewName" attribute. </li>
+        <li><a href="/api-reference/v1_5/view#emptyView" dd-href>emptyView(viewName, dest = 'inner')</a> - Empty element with dd-view attribute. </li>
+        <li>&nbsp;</li>
+        <li><a href="/api-reference/v1_5/view#loadJS" dd-href>loadJS(url, opts = {})</a> - Load JS file from the URL by creating &lt;script&gt; tag at the end of body tag.</li>
+        <li><a href="/api-reference/v1_5/view#unloadJS" dd-href>unloadJS(url)</a> - Remove &lt;script&gt; tag with specific URL.</li>
+        <li><a href="/api-reference/v1_5/view#unloadAllJS" dd-href>unloadAllJS(opts)</a> - Remove all &lt;script&gt; tags.</li>
+        <li><a href="/api-reference/v1_5/view#exeJS" dd-href>exeJS(jsContent = '')</a> - Wrap JS content in the async function and execute it.</li>
+        <li>&nbsp;</li>
+        <li><a href="/api-reference/v1_5/view#loadCSS" dd-href>loadCSS(url)</a> - Create &lt;link rel="stylesheet"&gt; tag and load CSS.</li>
+        <li><a href="/api-reference/v1_5/view#unloadCSS" dd-href>unloadCSS(url)</a> - Remove &lt;link rel="stylesheet"&gt; tag with specific URL in the src attribute.</li>
+        <li><a href="/api-reference/v1_5/view#unloadAllCSS" dd-href><b>unloadAllCSS()</b> ★</a> - Remove all &lt;link rel="stylesheet"&gt; tags from &lt;head&gt;.</li>
+        <li><a href="/api-reference/v1_5/view#plugCSS" dd-href>plugCSS(cssRules, ref)</a> - Create &lt;style dd-ref="#reference"&gt;&lt;/style&gt; tag in the &lt;head&gt; and add CSS rules into it.</li>
+        <li><a href="/api-reference/v1_5/view#unplugCSS" dd-href>unplugCSS(ref)</a> - Remove &lt;style dd-ref="#reference"&gt;&lt;/style&gt; tag.</li>
+        <li><a href="/api-reference/v1_5/view#setCSSVar" dd-href><b>setCSSVar(varName, value, scope = ':root')</b> ★</a> - Set a CSS custom property (variable).</li>
+        <li><a href="/api-reference/v1_5/view#classCSS" dd-href>classCSS(cssSelector, classNames, operation, unique)</a> - Add, remove or toggle CSS classes.</li>
+        <li>&nbsp;</li>
+        <li><a href="/api-reference/v1_5/view#setTitle" dd-href>setTitle(title)</a> - Set the text in the &lt;title&gt; tag.</li>
+        <li><a href="/api-reference/v1_5/view#setDescription" dd-href>setDescription(desc)</a> - Set the page description.</li>
+        <li><a href="/api-reference/v1_5/view#setKeywords" dd-href>setKeywords(kys)</a> - Set the page keywords.</li>
+        <li><a href="/api-reference/v1_5/view#setLang" dd-href>setLang(langCode)</a> - Set the page language i.e. &lt;html lang="en"&gt; attribute.</li>
+        <li><a href="/api-reference/v1_5/view#setFavicon" dd-href><b>setFavicon(url)</b> ★</a> - Set the favicon.</li>
+        <li><a href="/api-reference/v1_5/view#setMetaTag" dd-href><b>setMetaTag(nameOrProperty, content)</b> ★</a> - Add or update a &lt;meta&gt; tag (supports Open Graph).</li>
+        <li><a href="/api-reference/v1_5/view#removeMetaTag" dd-href><b>removeMetaTag(nameOrProperty)</b> ★</a> - Remove a &lt;meta&gt; tag from &lt;head&gt;.</li>
+        <li><a href="/api-reference/v1_5/view#scrollTo" dd-href><b>scrollTo(cssSelector, opts)</b> ★</a> - Scroll to element.</li>
+        <li><a href="/api-reference/v1_5/view#preloadLink" dd-href><b>preloadLink(url, type)</b> ★</a> - Add &lt;link rel="preload"&gt; resource hint.</li>
+        <li>&nbsp;</li>
+        <li><small>async</small> <a href="/api-reference/v1_5/view#grabFileContent" dd-href>grabFileContent(contentUrl = '')</a> - Fetch HTML, CSS or JS content by sending a HTTP request to the server.</li>
+        <li><a href="/api-reference/v1_5/view#loadI18n" dd-href>loadI18n()</a> - Change the language text by setting this.$model.$i18n</li>
+        <li>&nbsp;</li>
+        <li><a href="/api-reference/v1_5/view#dd-view" dd-href>dd-view="viewName"</a> - The placeholder to load HTML content with View.loadView() method.</li>
+        <li><a href="/api-reference/v1_5/view#dd-lazyjs" dd-href>dd-lazyjs</a> - Mark the JS which needs to be lazy loaded i.e. after the all HTML is rendered.</li>
+      </ul>
+
+      <!-- Dd.js -->
+      <br>
+      <h3>Dd</h3>
+      <ul>
+        <li><a href="/api-reference/v1_5/dd#dd-setinitial" dd-href>dd-setinitial="controllerProperty [--convertType]"</a> - Get the element value and set the controller property value when route is opened i.e. when controller is executed.</li>
+        <li><a href="/api-reference/v1_5/dd#dd-elem" dd-href>dd-elem="$elemProp"</a> - Transfer the DOM element to the controller property this.$elem.</li>
+        <li>&nbsp;</li>
+        <li><a href="/api-reference/v1_5/dd#dd-text" dd-href>dd-text="controllerProperty | controllerMethod()"</a> - Print pure text in the dd-text element. The HTML tags will not be interpreted.</li>
+        <li><a href="/api-reference/v1_5/dd#dd-html" dd-href>dd-html="controllerProperty | controllerMethod()"</a> - Embed HTML node in the DOM at a place marked with dd-html attribute.</li>
+        <li>&nbsp;</li>
+        <li><a href="/api-reference/v1_5/dd#dd-value" dd-href>dd-value="controllerProperty | controllerMethod()"</a> - Take controller property and set the element attribute and DOM property value. It's usually used to set the HTML form element value.</li>
+        <li><a href="/api-reference/v1_5/dd#dd-disabled" dd-href>dd-disabled="controllerProperty | controllerMethod()"</a> - Disable the HTML element by setting disabled attribute.</li>
+        <li><a href="/api-reference/v1_5/dd#dd-checked" dd-href>dd-checked="controllerProperty | controllerMethod()"</a> - Set the "checked" attribute with the controller property value. Use it for checkbox or radio input elements only.</li>
+        <li><a href="/api-reference/v1_5/dd#dd-selected" dd-href>dd-selected="controllerProperty | controllerMethod() [--multiple]"</a> - Sets the "selected" attribute with the controller property value. Use it for select input element.</li>
+        <li><a href="/api-reference/v1_5/dd#dd-class" dd-href>dd-class="controllerProperty | controllerMethod() [--replace]"</a> - Sets the "class" attribute with the controller property value.</li>
+        <li><a href="/api-reference/v1_5/dd#dd-style" dd-href>dd-style="controllerProperty | controllerMethod() [--replace]"</a> - Sets the "style" attribute with the controller property value.</li>
+        <li><a href="/api-reference/v1_5/dd#dd-src" dd-href>dd-src="controllerProperty | controllerMethod() [--&lt;defaultSrc&gt;]"</a> - Set the element src attribute.</li>
+        <li><a href="/api-reference/v1_5/dd#dd-attr" dd-href>dd-attr="controllerProperty | controllerMethod() [--&lt;attributeName&gt;]"</a> - Sets any attribute with the controller property value.</li>
+        <li>&nbsp;</li>
+        <li><a href="/api-reference/v1_5/dd#dd-if" dd-href>dd-if="controllerProperty | controllerMethod()"</a> - Hide element on falsy value by setting style="display: none" or show it by removing it.</li>
+        <li><a href="/api-reference/v1_5/dd#dd-visible" dd-href>dd-visible="controllerProperty | controllerMethod()"</a> - Show or hide the HTML element by setting style="visibility:'visible' | 'hidden'".</li>
+      </ul>
+
+      <!-- DdCloners.js -->
+      <br>
+      <h3>DdCloners</h3>
+      <ul>
+        <li><a href="/api-reference/v1_5/ddcloners#dd-each" dd-href>dd-each="controllerProperty | controllerMethod() --val,key"</a> - Multiply element based on controllerProperty (or method) which is an array.</li>
+        <li><a href="/api-reference/v1_5/ddcloners#dd-each2" dd-href><b>dd-each2="item.subProperty --val,key"</b> ★</a> - Nested iteration over sub-arrays within a dd-each loop.</li>
+        <li><a href="/api-reference/v1_5/ddcloners#dd-entries" dd-href><b>dd-entries="controllerProperty --key,val"</b> ★</a> - Iterate over an object's key-value pairs.</li>
+        <li><a href="/api-reference/v1_5/ddcloners#dd-repeat" dd-href>dd-repeat="controllerProperty | controllerMethod()"</a> - Multiply element based on controllerProperty, on number or expression.</li>
+      </ul>
+
+      <!-- DdListeners.js -->
+      <br>
+      <h3>DdListeners</h3>
+      <ul>
+        <li><a href="/api-reference/v1_5/ddlisteners#dd-href" dd-href>dd-href | dd-href="controllerProperty"</a> - Href listener which changes the URL (browser history states).</li>
+        <li><a href="/api-reference/v1_5/ddlisteners#dd-set" dd-href>dd-set="controllerProperty [--convertType]"</a> - Get the value from HTML form elements and when value is changed set the controller property.</li>
+        <li><a href="/api-reference/v1_5/ddlisteners#dd-model" dd-href>dd-model="controllerProperty [--convertType]"</a> - When view is updated the controller property will be updated and when controller property is updated the view will be updated.</li>
+        <li><a href="/api-reference/v1_5/ddlisteners#dd-click" dd-href>dd-click="controllerMethod() [--preventDefault]"</a> - Listen for click and execute the function i.e. controller method.</li>
+        <li><a href="/api-reference/v1_5/ddlisteners#dd-enter" dd-href>dd-enter="controllerMethod() [--preventDefault]"</a> - Listen for Enter keypress and execute the controller method.</li>
+        <li><a href="/api-reference/v1_5/ddlisteners#dd-keyup" dd-href>dd-keyup="controllerMethod() [--&lt;keyCode&gt;]"</a> - Listen for the keyup event and execute the controller method.</li>
+        <li><a href="/api-reference/v1_5/ddlisteners#dd-change" dd-href>dd-change="controllerMethod()"</a> - Listen for element value change and execute the controller method.</li>
+        <li><a href="/api-reference/v1_5/ddlisteners#dd-evt" dd-href>dd-evt="controllerMethod1() --eventName1 && controllerMethod2() --eventName2 && ..."</a> - Make complex event executions.</li>
+        <li><a href="/api-reference/v1_5/ddlisteners#dd-outclick" dd-href><b>dd-outclick="controllerMethod()"</b> ★</a> - Fire method when user clicks outside the element (dropdowns, modals).</li>
+        <li><a href="/api-reference/v1_5/ddlisteners#dd-intersect" dd-href><b>dd-intersect="controllerMethod()"</b> ★</a> - Fire method when element enters the viewport (lazy-load, animations).</li>
+        <li><a href="/api-reference/v1_5/ddlisteners#dd-swipe" dd-href><b>dd-swipe="controllerMethod() [--left|--right|--up|--down]"</b> ★</a> - Fire method on touch swipe gesture.</li>
+      </ul>
+
+      <br>
+      <small style="color:green">★ New in v1.5</small>
+
+    </div>
+  </div>
+
+</div>
+
+
+<div class="row mt-5">
+  <div class="col-md-12">
+    <h3>CODE</h3>
+
+    <div class="example">
+      <b>src/index.html</b>
+      <pre><code class="language-html hljs gray-bkg">&lt;!DOCTYPE HTML&gt;
+&lt;html lang="en"&gt;
+
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;DoDo Framework&lt;/title&gt;
+  &lt;meta name="description" content=""&gt;
+  &lt;meta name="keywords" content=""&gt;
+  &lt;meta name="author" content=""&gt;
+  &lt;meta name="robots" content="index,follow"&gt;
+  &lt;meta name="googlebot" content="index,follow"&gt;
+  &lt;link rel="icon" href="/favicon.png" type="image/png"&gt;
+  &lt;link rel="stylesheet" type="text/css" href="/styles.scss"&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+  &lt;nav dd-view="#navbar"&gt;&lt;/nav&gt;
+  &lt;main dd-view="#main"&gt;&lt;/main&gt;
+  &lt;footer dd-view="#footer"&gt;&lt;/footer&gt;
+
+  &lt;script type="module" src="app.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+
+&lt;/html&gt;</code></pre>
+    </div>
+
+
+    <div class="example">
+      <b>src/app.js</b>
+      <pre><code class="language-javascript hljs gray-bkg">import { App } from '@mikosoft/dodo';
+
+// conf
+import { $auth, $httpClient, $debugOpts } from './conf/index.js';
+
+// controllers
+import HomeCtrl from './controllers/HomeCtrl.js';
+import Page1Ctrl from './controllers/Page1Ctrl.js';
+import NotfoundCtrl from './controllers/NotfoundCtrl.js';
+
+const $routes = [
+  ['when', '/', HomeCtrl],
+  ['when', '/page1', Page1Ctrl],
+  ['notfound', NotfoundCtrl]
+];
+
+// app
+const app = new App('myDodoApp');
+app
+  .auth($auth)
+  .httpClient($httpClient)
+  .debug($debugOpts)
+  .routes($routes)
+  .listen();</code></pre>
+    </div>
+
+
+    <div class="example">
+      <pre><code class="language-javascript hljs gray-bkg">import { Controller, corelib } from '@mikosoft/dodo';
+import navbar from '../views/inc/navbar.html?raw';
+import homeMain from '../views/pages/home/main.html?raw';
+import footer from '../views/inc/footer.html?raw';
+
+
+export default class HomeCtrl extends Controller {
+
+  constructor(app) {
+    super();
+  }
+
+  async __loader(trx) {
+    this.setTitle('DoDo - Single Page App Framework');
+    this.setDescription('DoDo is JS framework for single page applications.');
+    this.setKeywords('dodo, framework, javascript, js, single page app, spa');
+    this.setLang('en');
+    this.setFavicon('/public/img/favicon.png');
+    this.loadView('#navbar', navbar);
+    this.loadView('#main', homeMain);
+    this.loadView('#footer', footer);
+  }
+
+  async __init(trx) {
+    console.log('init() -- trx::', trx);
+    console.log('init() -- navig::', corelib.navig);
+    console.log('init() -- ctrl::', this);
+    this.something = 'smthng';
+  }
+
+  async __postrend(trx) {
+    console.log('postrend() -- trx::', trx);
+  }
+
+  async __destroy() {
+    console.log('destroy() -- navig::', corelib.navig);
+    console.log('destroy() -- ctrl::', this);
+    this.unloadCSS('https://example.com/theme.css');
+  }
+
+}</code></pre>
+    </div>
+  </div>
+</div>

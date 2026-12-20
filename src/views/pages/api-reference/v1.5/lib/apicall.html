@@ -1,0 +1,239 @@
+<div class="row mt-5" id="api-reference">
+
+  <!-- API Content -->
+  <div class="col-12 col-sm-9">
+    <div id="api-content">
+      <h2 style="color:maroon;float:right;">v1.5</h2>
+      <h1>ApiCall</h1>
+      <i class="desc">class ApiCall &rarr; file: <a href="https://github.com/miko-soft/dodo/blob/master/core/lib/ApiCall.js" target="_blank"><b>core/lib/ApiCall.js</b></a></i>
+
+      <p class="mt-3">
+        <code>ApiCall</code> is a high-level HTTP client built on top of <a href="/api-reference/v1_5/lib/httpclient" dd-href>HTTPClient</a>.
+        It is designed to be used as a singleton in your application and is <b>safe for concurrent use</b> —
+        you can call it inside <code>Promise.all()</code>, <code>Promise.race()</code>, or any other concurrent pattern without requests aborting each other.
+      </p>
+      <p>
+        The reason a shared <a href="/api-reference/v1_5/lib/httpclient" dd-href>HTTPClient</a> is not safe for concurrent use is that it holds a single <code>XMLHttpRequest</code> object.
+        Calling <code>.open()</code> on it while a request is in flight silently aborts the previous request.
+        <code>ApiCall</code> solves this by creating a fresh <code>HTTPClient</code> instance (and therefore a fresh XHR) for every request.
+      </p>
+
+      <h2 id="instance" class="mt-5">Instance</h2>
+      <p>Instance created with <code>new ApiCall(opts)</code></p>
+
+      <pre><code class="language-javascript hljs gray-bkg">import { corelib } from '@mikosoft/dodo';
+
+const apiCall = new corelib.ApiCall({
+  encodeURI: true,
+  timeout: 30000,
+  headers: {
+    'accept': 'application/json',
+    'content-type': 'application/json; charset=utf-8'
+  },
+  interceptor: async function () {
+    // 'this' is the HTTPClient instance — use it to set per-request headers
+    this.setReqHeader('authorization', myApp.getToken());
+  },
+  onError: (answer, err, url) => {
+    const msg = err?.message || answer?.statusMessage || 'API error';
+    console.error(`[ApiCall] ${msg} | ${url}`);
+  }
+});</code></pre>
+
+      <h2 id="opts" class="mt-5">opts</h2>
+      <div class="table-responsive">
+        <table id="proptable" class="table">
+          <tr>
+            <th>Property</th>
+            <th>Description</th>
+            <th>Type</th>
+            <th>Default</th>
+          </tr>
+          <tr>
+            <td>encodeURI</td>
+            <td>encode URI special characters in the URL, e.g. spaces → <code>%20</code></td>
+            <td>boolean</td>
+            <td>false</td>
+          </tr>
+          <tr>
+            <td>timeout</td>
+            <td>request timeout in milliseconds; 0 means never timeout</td>
+            <td>number</td>
+            <td>8000</td>
+          </tr>
+          <tr>
+            <td>headers</td>
+            <td>default request headers sent with every request</td>
+            <td>object</td>
+            <td>{}</td>
+          </tr>
+          <tr>
+            <td>interceptor</td>
+            <td>
+              async function executed before every request; <code>this</code> is bound to the <code>HTTPClient</code> instance.
+              Use <code>this.setReqHeader(name, value)</code> inside to inject auth tokens or other dynamic headers.
+            </td>
+            <td>Function</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>onError</td>
+            <td>
+              function called on non-200 responses or thrown errors.
+              Signature: <code>(answer, err, url) =&gt; void</code>.
+              If omitted, errors are only logged to <code>console.error</code>.
+            </td>
+            <td>Function</td>
+            <td></td>
+          </tr>
+        </table>
+      </div>
+
+
+      <h2 id="concurrent" class="mt-5">Concurrent requests</h2>
+      <p>
+        Because each method call creates its own <code>HTTPClient</code> instance, you can safely run requests in parallel:
+      </p>
+
+      <pre><code class="language-javascript hljs gray-bkg">// Both run at the same time — neither aborts the other
+const [balance, allowances] = await Promise.all([
+  apiCall.get('/api/wallet/balance'),
+  apiCall.get('/api/allowances')
+]);
+
+// First response wins
+const result = await Promise.race([
+  apiCall.get('/api/primary'),
+  apiCall.get('/api/fallback')
+]);</code></pre>
+
+
+      <h2 id="methods" class="mt-5">Methods</h2>
+
+      <h4 id="get">get(<i>url</i>) <small>:Promise&lt;any&gt;</small></h4>
+      Send a GET request. Returns the parsed response body (the <code>res.content</code> field of the answer object) on HTTP 200, or <code>undefined</code> on error.
+      <ul>
+        ARGUMENTS:
+        <li><b>url <small>:string</small></b> - the request URL</li>
+      </ul>
+      <pre><code class="language-javascript hljs gray-bkg">const users = await apiCall.get('https://api.example.com/users');</code></pre>
+
+      <h4 id="post">post(<i>url, body</i>) <small>:Promise&lt;any&gt;</small></h4>
+      Send a POST request with a JSON body.
+      <ul>
+        ARGUMENTS:
+        <li><b>url <small>:string</small></b> - the request URL</li>
+        <li><b>body <small>:object</small></b> - request body, serialised to JSON automatically</li>
+      </ul>
+      <pre><code class="language-javascript hljs gray-bkg">const result = await apiCall.post('https://api.example.com/users', { name: 'Ana', age: 30 });</code></pre>
+
+      <h4 id="put">put(<i>url, body</i>) <small>:Promise&lt;any&gt;</small></h4>
+      Send a PUT request with a JSON body.
+      <ul>
+        ARGUMENTS:
+        <li><b>url <small>:string</small></b> - the request URL</li>
+        <li><b>body <small>:object</small></b> - request body</li>
+      </ul>
+
+      <h4 id="delete">delete(<i>url, body</i>) <small>:Promise&lt;any&gt;</small></h4>
+      Send a DELETE request.
+      <ul>
+        ARGUMENTS:
+        <li><b>url <small>:string</small></b> - the request URL</li>
+        <li><b>body <small>:object</small></b> - optional request body</li>
+      </ul>
+
+      <h4 id="post_form">post_form(<i>url, formObj</i>) <small>:Promise&lt;any&gt;</small></h4>
+      Send a POST request as <code>multipart/form-data</code>. The plain object is converted to <code>FormData</code> automatically. Useful for file uploads.
+      <ul>
+        ARGUMENTS:
+        <li><b>url <small>:string</small></b> - the request URL</li>
+        <li><b>formObj <small>:object</small></b> - plain object; values that are <code>File</code>, <code>FileList</code>, or arrays are handled correctly</li>
+      </ul>
+      <pre><code class="language-javascript hljs gray-bkg">const result = await apiCall.post_form('/api/upload', {
+  title: 'My document',
+  file: fileInputElement.files[0]
+});</code></pre>
+
+      <h4 id="download"><span>async</span> download(<i>url, method, body</i>) <small>:Promise&lt;Blob&gt;</small></h4>
+      Fetch a file as a <code>Blob</code>. Sets <code>responseType = 'blob'</code> on the internal HTTPClient instance. The blob is isolated per call so it does not affect concurrent JSON requests.
+      <ul>
+        ARGUMENTS:
+        <li><b>url <small>:string</small></b> - the request URL</li>
+        <li><b>method <small>:string</small></b> - HTTP method, default <code>'GET'</code></li>
+        <li><b>body <small>:any</small></b> - optional request body</li>
+      </ul>
+      <pre><code class="language-javascript hljs gray-bkg">const blob = await apiCall.download('/api/report.pdf');
+const objectUrl = URL.createObjectURL(blob);
+window.open(objectUrl);</code></pre>
+
+
+      <h2 id="usage" class="mt-5">Typical application setup</h2>
+      <p>
+        Create one configured instance and import it everywhere — the singleton is safe for concurrent use.
+      </p>
+      <pre><code class="language-javascript hljs gray-bkg">// src/lib/apiCall.js
+import { corelib } from '@mikosoft/dodo';
+import $auth from '../conf/$auth.js';
+import { popups } from './popups.js';
+
+export default new corelib.ApiCall({
+  encodeURI: true,
+  timeout: 300000,
+  headers: {
+    'accept': 'application/json',
+    'content-type': 'application/json; charset=utf-8'
+  },
+  interceptor: async function () {
+    this.setReqHeader('authorization', $auth.getJWTtoken());
+  },
+  onError: (answer, err, url) => {
+    const msg = err?.message || answer?.res?.content?.errDoc?.message || answer?.statusMessage || 'API error';
+    const suffix = (answer?.status ?? err?.status) === 404 ? ` | URL: ${url}` : '';
+    console.error(`[ApiCall Error]: ${msg}${suffix}`);
+    popups.notify('ERROR', `${msg}${suffix}`, 'danger');
+  }
+});</code></pre>
+
+      <pre><code class="language-javascript hljs gray-bkg">// In any controller
+import apiCall from '/lib/apiCall.js';
+
+async loadData() {
+  // Sequential
+  const user = await apiCall.get('/api/user/123');
+
+  // Parallel — both requests run at the same time, neither aborts the other
+  const [balance, allowances] = await Promise.all([
+    apiCall.get('/api/wallet/balance'),
+    apiCall.get('/api/allowances')
+  ]);
+}</code></pre>
+
+    </div>
+  </div>
+
+
+  <!-- menu -->
+  <div class="col-3">
+    <div id="api-menu" class="d-none d-sm-block">
+      <ul>
+        <li><a href="#instance">Instance</a></li>
+        <li><a href="#opts">opts</a></li>
+        <li><a href="#concurrent">Concurrent requests</a></li>
+        <li>
+          Methods
+          <ul>
+            <li><a href="#get">get()</a></li>
+            <li><a href="#post">post()</a></li>
+            <li><a href="#put">put()</a></li>
+            <li><a href="#delete">delete()</a></li>
+            <li><a href="#post_form">post_form()</a></li>
+            <li><a href="#download">download()</a></li>
+          </ul>
+        </li>
+        <li><a href="#usage">Typical setup</a></li>
+      </ul>
+    </div>
+  </div>
+
+</div>

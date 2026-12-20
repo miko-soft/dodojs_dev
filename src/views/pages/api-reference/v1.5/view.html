@@ -1,0 +1,567 @@
+<div class="row mt-5" id="api-reference">
+
+  <!-- API Content -->
+  <div class="col-12 col-sm-9">
+    <div id="api-content">
+      <h2 style="color:maroon;float:right;">v1.5</h2>
+      <h1>View</h1>
+      <i class="desc">class View extends Dd &rarr; file: <a href="https://github.com/miko-soft/dodo/blob/master/core/mvc/View.js" target="_blank"><b>mvc/View.js</b></a></i>
+
+      <p class="mt-3">
+        The View class has a bunch of methods to manipulate with the web page HTML.
+        <br>
+        <br>The most important is to load HTML content in the <b>dd-view</b> elements.
+        Views are the HTML files located in the /src/views/ directory and loaded only when it is called by the controller.
+        Which controller i.e. view will be taken depends on the current URL.
+        The views are loaded in the element with dd-view attribute.
+        The possible load destinations are: inner, sibling, prepend and append.
+      </p>
+
+      <h2 id="instance" class="mt-5">Instance</h2>
+      The view instance is created in App.routes() method when controller is instantiated.
+
+      <h2 id="properties" class="mt-5">Properties</h2>
+      <i>No properties defined in this class.</i>
+
+
+
+      <h2 id="methods" class="mt-5">Methods</h2>
+
+      <h4 id="loadView">loadView(<i>viewName, viewContent = '', dest = 'inner', cssSel = '', skipHideDirectives = []</i>) <small>:void</small></h4>
+      Load view content in the element with the <b>dd-view="viewName"</b> attribute. Use this method in the __loader() controller hook.
+      Recommendation: When 'sibling' dest is used the viewContent should be wrapped in some tag.
+      For example do not use view like this: <code>&lt;p&gt;enclosed text&lt;/p&gt; text out of tags</code>.
+      <br>
+      <ul>
+        ARGUMENTS:
+        <li><b>viewName <small>:string</small></b> - the view name and the dd-view value, for example '#home'</li>
+        <li><b>viewContent <small>:string</small></b> - a string with HTML tags. Can be fetched with <a href="https://vitejs.dev/guide/assets.html" target="_blank">Vite ?raw suffix</a> or with <i>View.grabFileContent()</i>.</li>
+        <li><b>dest <small>:inner|sibling|prepend|append</small></b> - the destination (position) where view content will be placed</li>
+        <li><b>cssSel <small>:string</small></b> - CSS selector to load a part of the view content, for example: 'div > p.bolded:nth-child(2)'</li>
+        <li><b>skipHideDirectives <small>:string[]</small></b> - list of dd-* directive names to skip the hide-until-render mechanism, for example: <code>['dd-class', 'dd-href']</code>.
+          Elements matching these directives are inserted visible and their processors are called immediately after inject — before <code>__init()</code> runs.
+          Only safe for expressions that do not depend on <code>$model</code> data (e.g. <code>$fridge</code>-based expressions or static values).
+          Useful to eliminate flicker in static views like sidebars and navbars where active-link highlighting (<code>dd-class</code>) and navigation (<code>dd-href</code>) are determined from the URL, not API data.
+        </li>
+      </ul>
+      <div class="example">
+        EXAMPLE:
+        <br>Load home.html in the dd-view="#home" element.
+        <pre><code class="language-javascript hljs gray-bkg">import { Controller } from '@mikosoft/dodo';
+import home from '/views/pages/home.html?raw';
+
+export default class HomeCtrl extends Controller {
+
+  constructor(app) {
+    super();
+  }
+
+  async __loader(trx) {
+    this.setTitle('DoDo API Reference: View');
+    this.setDescription('Lightweight, easy to learn, Javascript, frontend framework for reactive apps');
+    this.setKeywords('dodo, framework, javascript, js, single page app, spa, reactive');
+    this.setLang('en');
+
+    this.loadView('#home', home);
+  }
+
+}</code></pre>
+        <br>Use <b>skipHideDirectives</b> to prevent sidebar link flicker — links appear immediately with correct active-link state instead of waiting for API calls in __init() to complete:
+        <pre><code class="language-javascript hljs gray-bkg">import sidebar from '/views/inc/sidebar.html?raw';
+
+async __loader(trx) {
+  // sidebar links use dd-class="$fridge.isActiveLink('/path') --arrange" and dd-href
+  // both depend only on window.location (no $model data needed) → safe to prerender
+  this.loadView('#sidebar', sidebar, 'inner', '', ['dd-class', 'dd-href']);
+}</code></pre>
+        <pre><code class="language-html hljs gray-bkg">&lt;!DOCTYPE HTML&gt;
+&lt;html lang="en"&gt;
+
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;DoDo Framework&lt;/title&gt;
+  &lt;meta name="description" content=""&gt;
+  &lt;meta name="keywords" content=""&gt;
+  &lt;meta name="author" content=""&gt;
+  &lt;meta name="robots" content="index,follow"&gt;
+  &lt;meta name="googlebot" content="index,follow"&gt;
+  &lt;link rel="shortcut icon" href="/favicon.png" type="image/png"&gt;
+  &lt;link rel="stylesheet" type="text/css" href="/styles.scss"&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+  &lt;main dd-view="#home"&gt;&lt;/main&gt;
+
+  &lt;script type="module" src="/app.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+
+&lt;/html></code></pre>
+      </div>
+
+
+
+      <h4 id="loadSelfview" class="mt-4">loadSelfview() <small>:void</small></h4>
+      Load the view marked with the dd-selfview attribute. This process hides all elements with with dd-... attributes.
+      <br>Mostly used in AppOne applications.
+      <br>This method should be used in the controller's __loader() hook.
+      <br>
+      <ul>
+        ARGUMENTS: - no arguments
+      </ul>
+      <div class="example">
+        <pre><code class="language-javascript hljs gray-bkg">// app.js
+import { Controller } from '@mikosoft/dodo';
+
+  class HomeCtrl extends Controller {
+
+  constructor(app) {
+    super();
+  }
+
+  async __loader(trx) {
+    this.setTitle('DoDo AppOne Example');
+    this.loadSelfview(); // hide all dd- elements
+  }
+}
+
+// app
+const appOne = new AppOne('DodoAppOne');
+appOne.controller(HomeCtrl);</code></pre>
+
+        <pre><code class="language-html hljs gray-bkg">// index.html
+&lt;!DOCTYPE HTML&gt;
+  &lt;html lang="en"&gt;
+
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;title&gt;DoDo Framework&lt;/title&gt;
+    &lt;meta name="description" content=""&gt;
+    &lt;meta name="keywords" content=""&gt;
+  &lt;/head&gt;
+
+  &lt;body&gt;
+    &lt;main dd-selfview&gt;
+      ...
+    &lt;/main&gt;
+
+    &lt;script type="module" src="/app.js"&gt;&lt;/script&gt;
+  &lt;/body&gt;
+
+  &lt;/html></code></pre>
+      </div>
+
+
+
+      <h4 id="emptyView" class="mt-4">emptyView(<i>viewName, dest = 'inner'</i>) <small>:void</small></h4>
+      Empty element with <b>dd-view</b> attribute. Usually used to remove the view content which was loaded with loadView() method.
+      <br>
+      <ul>
+        ARGUMENTS:
+        <li><b>viewName <small>:string</small></b> - the view name and the dd-view value, for example '#home'</li>
+        <li><b>dest <small>:inner|sibling|prepend|append</small></b> - the destination (position) where view content was placed with loadView()</li>
+      </ul>
+
+
+      <br>
+      <hr>
+      <br>
+
+      <h4 id="loadJS" class="mt-4">loadJS(<i>url, opts = {}</i>) <small>:void</small></h4>
+      Load JS file from the URL by creating &lt;script&gt; tag at the end of body tag.
+      <br>
+      <ul>
+        ARGUMENTS:
+        <li><b>url <small>:string</small></b> - JS script URL, 'https://code.jquery.com/jquery-3.7.0.min.js'</li>
+        <li>
+          <b>opts <small>:object</small></b> - options <b>{isModule:boolean, isDefer:boolean, isLazy:boolean, ddLazyjs: string}</b>
+          <ul>
+            <li><b>isModule</b> - add <i>type="module"</i> attribute when true</li>
+            <li><b>isDefer</b> - add <i>defer</i> attribute when true</li>
+            <li><b>isLazy</b> - add <i>dd-lazyjs</i> attribute when true</li>
+            <li><b>ddLazyjs</b> - the dd-lazyjs value e.g. '--after__rend'</li>
+          </ul>
+        </li>
+      </ul>
+
+
+      <h4 id="unloadJS" class="mt-4">unloadJS(<i>url</i>) <small>:void</small></h4>
+      Remove &lt;script&gt; tag with specific URL.
+      <br>NOTICE: This method will remove a script tag but will not remove it from browser memory so it will stay active.
+      <br>
+      <ul>
+        ARGUMENTS:
+        <li><b>url <small>:string</small></b> - JS script URL</li>
+      </ul>
+
+
+      <h4 id="unloadAllJS" class="mt-4">unloadAllJS(<i>opts</i>) <small>:void</small></h4>
+      Remove all &lt;script&gt; tags.
+      <br>NOTICE: This method will remove script tags but will not remove them from browser memory so they will stay active.
+      <br>
+      <ul>
+        ARGUMENTS:
+        <li>
+          <b>opts <small>:object</small></b> - options <b>{isModule:boolean, isDefer:boolean, isLazy:boolean}</b>
+          <ul>
+            <li><b>isModule</b> - remove script tags with <i>type="module"</i></li>
+            <li><b>isDefer</b> - remove script tags with <i>defer</i></li>
+            <li><b>isLazy</b> - remove script tags with <i>dd-lazyjs</i></li>
+          </ul>
+        </li>
+      </ul>
+
+
+      <h4 id="exeJS" class="mt-4"><span>async</span> exeJS(<i>jsContent = ''</i>) <small>:void</small></h4>
+      Wrap JS content in the async function and execute it. The &lt;script&gt; tag will not be created like it is in loadJS().
+      <br>NOTICE: The content can be fetched from local files (usually from <i>/public/</i> folder) due to CORS.
+      <br>
+      <ul>
+        ARGUMENTS:
+        <li><b>jsContent <small>:string</small></b> - a string with Javascript code. The <i>await</i> can be used. JS content can be fetched from external files with <a href="https://vitejs.dev/guide/assets.html" target="_blank">Vite ?raw suffix</a> or with <i>View.grabFileContent()</i>.</li>
+      </ul>
+
+      <br>
+      <hr>
+      <br>
+
+      <h4 id="loadCSS" class="mt-4">loadCSS(<i>url</i>) <small>:void</small></h4>
+      Create &lt;link rel="stylesheet"&gt; tag and load CSS.
+      <br>
+      <ul>
+        ARGUMENTS:
+        <li><b>url <small>:string</small></b> - CSS file URL</li>
+      </ul>
+
+
+      <h4 id="unloadCSS" class="mt-4">unloadCSS(<i>url</i>) <small>:void</small></h4>
+      Remove &lt;link rel="stylesheet"&gt; tag with specific URL in the src attribute.
+      <br>
+      <ul>
+        ARGUMENTS:
+        <li><b>url <small>:string</small></b> - CSS file URL</li>
+      </ul>
+
+
+      <h4 id="unloadAllCSS" class="mt-4">unloadAllCSS() <small>:void</small> <span class="badge bg-success ms-2" style="font-size:0.6em">NEW in v1.5</span></h4>
+      Remove all &lt;link rel="stylesheet"&gt; tags from &lt;head&gt;.
+      <br>Useful during route transitions to clean up all dynamically loaded stylesheets at once.
+      <br>
+      <ul>
+        ARGUMENTS:
+        <li>- no arguments</li>
+      </ul>
+      <div class="example">
+        EXAMPLE:
+        <pre><code class="language-javascript hljs gray-bkg">async __destroy() {
+  this.unloadAllCSS(); // remove all stylesheets on route change
+}</code></pre>
+      </div>
+
+
+      <h4 id="plugCSS" class="mt-4">plugCSS(<i>cssRules, ref</i>) <small>:void</small></h4>
+      Create &lt;style dd-ref="#reference"&gt;&lt;/style&gt; tag in the &lt;head&gt; and add CSS rules into it.
+      <br>
+      <ul>
+        ARGUMENTS:
+        <li><b>cssRules <small>:string</small></b> - CSS rules, for example: 'div {font-weight: bold; color:red;}'</li>
+        <li><b>ref <small>:string</small></b> - reference which will be used in unplugCSS(ref) method</li>
+      </ul>
+
+
+      <h4 id="unplugCSS" class="mt-4">unplugCSS(<i>ref</i>) <small>:void</small></h4>
+      Remove &lt;style dd-ref="#reference"&gt;&lt;/style&gt; tag. Usually use it in the __destroy() controller hook.
+      <br>
+      <ul>
+        ARGUMENTS:
+        <li><b>ref <small>:string</small></b> - HTML element reference</li>
+      </ul>
+
+
+      <h4 id="setCSSVar" class="mt-4">setCSSVar(<i>varName, value, scope = ':root'</i>) <small>:void</small> <span class="badge bg-success ms-2" style="font-size:0.6em">NEW in v1.5</span></h4>
+      Set a CSS custom property (variable) on <code>:root</code> or a specific element.
+      <br>
+      <ul>
+        ARGUMENTS:
+        <li><b>varName <small>:string</small></b> - CSS variable name, e.g. '--primary-color'</li>
+        <li><b>value <small>:string</small></b> - value to set, e.g. '#3498db'</li>
+        <li><b>scope <small>:string</small></b> - CSS selector of the scoped element; defaults to ':root'</li>
+      </ul>
+      <div class="example">
+        EXAMPLE:
+        <pre><code class="language-javascript hljs gray-bkg">this.setCSSVar('--primary-color', '#3498db');         // sets :root --primary-color
+this.setCSSVar('--font-size', '16px', '#main');       // scoped to #main element</code></pre>
+      </div>
+
+
+      <h4 id="classCSS" class="mt-4">classCSS(<i>cssSelector, classNames = [], operation = 'add', unique = true</i>) <small>:void</small></h4>
+      Add, remove or toggle CSS classes on elements matched by the CSS selector.
+      <br>
+      <ul>
+        ARGUMENTS:
+        <li><b>cssSelector <small>:string</small></b> - CSS selector of the element</li>
+        <li><b>classNames <small>:string[]</small></b> - Array of class names to add, remove or toggle</li>
+        <li><b>operation <small>:string</small></b> - 'add' | 'remove' | 'toggle'</li>
+        <li><b>unique <small>:boolean</small></b> - If true, only the first matched element will be processed</li>
+      </ul>
+      <div class="example">
+        EXAMPLE:
+        <pre><code class="language-javascript hljs gray-bkg">
+this.classCSS('.menu-item', ['active', 'highlight'], 'add', true); // add classes to first element
+this.classCSS('#sidebar', ['collapsed'], 'remove', false); // remove class from all matching elements
+this.classCSS('button.toggle', ['visible'], 'toggle', true); // toggle class
+        </code></pre>
+      </div>
+
+
+      <br>
+      <hr>
+      <br>
+
+
+      <h4 id="setTitle" class="mt-4">setTitle(<i>title</i>) <small>:void</small></h4>
+      Set the text in the &lt;title&gt; tag.
+      <br>
+      <ul>
+        ARGUMENTS:
+        <li><b>title <small>:string</small></b> - the title text</li>
+      </ul>
+
+
+      <h4 id="setDescription" class="mt-4">setDescription(<i>desc</i>) <small>:void</small></h4>
+      Set the page description <code>&lt;meta name="description" content="..."&gt;</code>.
+      <br>
+      <ul>
+        ARGUMENTS:
+        <li><b>desc <small>:string</small></b> - the description text</li>
+      </ul>
+
+
+      <h4 id="setKeywords" class="mt-4">setKeywords(<i>kys</i>) <small>:void</small></h4>
+      Set the page keywords <code>&lt;meta name="keywords" content="..."&gt;</code>.
+      <br>
+      <ul>
+        ARGUMENTS:
+        <li><b>kys <small>:string</small></b> - the comma separated keywords, for example 'dodo, app, framework'</li>
+      </ul>
+
+
+      <h4 id="setLang" class="mt-4">setLang(<i>langCode</i>) <small>:void</small></h4>
+      Set the page language i.e. <code>&lt;html lang="en"&gt;</code> attribute.
+      <br>
+      <ul>
+        ARGUMENTS:
+        <li><b>langCode <small>:string</small></b> - the language code, for example: 'en'</li>
+      </ul>
+
+
+      <h4 id="setFavicon" class="mt-4">setFavicon(<i>url</i>) <small>:void</small> <span class="badge bg-success ms-2" style="font-size:0.6em">NEW in v1.5</span></h4>
+      Set the favicon by removing all existing favicon tags and adding a new <code>&lt;link rel="icon"&gt;</code>.
+      <br>Removes: rel="icon", rel="shortcut icon", rel="apple-touch-icon", rel="apple-touch-icon-precomposed".
+      <br>
+      <ul>
+        ARGUMENTS:
+        <li><b>url <small>:string</small></b> - favicon URL, e.g. '/public/img/favicon.png'</li>
+      </ul>
+      <div class="example">
+        EXAMPLE:
+        <pre><code class="language-javascript hljs gray-bkg">async __loader(trx) {
+  this.setFavicon('/public/img/favicon-dashboard.png');
+}</code></pre>
+      </div>
+
+
+      <h4 id="setMetaTag" class="mt-4">setMetaTag(<i>nameOrProperty, content</i>) <small>:void</small> <span class="badge bg-success ms-2" style="font-size:0.6em">NEW in v1.5</span></h4>
+      Add or update a &lt;meta&gt; tag in &lt;head&gt;. Supports both <code>name=</code> and <code>property=</code> attributes (e.g. Open Graph).
+      <br>
+      <ul>
+        ARGUMENTS:
+        <li><b>nameOrProperty <small>:string</small></b> - meta name or property, e.g. 'robots' or 'og:image'</li>
+        <li><b>content <small>:string</small></b> - meta content value</li>
+      </ul>
+      <div class="example">
+        EXAMPLE:
+        <pre><code class="language-javascript hljs gray-bkg">this.setMetaTag('robots', 'noindex,nofollow');
+this.setMetaTag('og:image', 'https://example.com/img/share.png');
+this.setMetaTag('og:title', 'My Page Title');</code></pre>
+      </div>
+
+
+      <h4 id="removeMetaTag" class="mt-4">removeMetaTag(<i>nameOrProperty</i>) <small>:void</small> <span class="badge bg-success ms-2" style="font-size:0.6em">NEW in v1.5</span></h4>
+      Remove a &lt;meta&gt; tag from &lt;head&gt; by name or property.
+      <br>
+      <ul>
+        ARGUMENTS:
+        <li><b>nameOrProperty <small>:string</small></b> - meta name or property, e.g. 'robots' or 'og:image'</li>
+      </ul>
+      <div class="example">
+        EXAMPLE:
+        <pre><code class="language-javascript hljs gray-bkg">async __destroy() {
+  this.removeMetaTag('og:image');
+}</code></pre>
+      </div>
+
+      <br>
+      <hr>
+      <br>
+
+      <h4 id="scrollTo" class="mt-4">scrollTo(<i>cssSelector, opts = { behavior: 'smooth', block: 'start' }</i>) <small>:void</small> <span class="badge bg-success ms-2" style="font-size:0.6em">NEW in v1.5</span></h4>
+      Scroll the window or a scrollable container to the element matched by cssSelector.
+      <br>
+      <ul>
+        ARGUMENTS:
+        <li><b>cssSelector <small>:string</small></b> - CSS selector of the target element</li>
+        <li><b>opts <small>:object</small></b> - <a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollIntoView" target="_blank">ScrollIntoViewOptions</a>, e.g. <code>{ behavior: 'smooth', block: 'start' }</code></li>
+      </ul>
+      <div class="example">
+        EXAMPLE:
+        <pre><code class="language-javascript hljs gray-bkg">async __postrend() {
+  this.scrollTo('#section-features');                           // smooth scroll to element
+  this.scrollTo('.error-message', { behavior: 'instant' });   // instant scroll
+}</code></pre>
+      </div>
+
+
+      <h4 id="preloadLink" class="mt-4">preloadLink(<i>url, type</i>) <small>:void</small> <span class="badge bg-success ms-2" style="font-size:0.6em">NEW in v1.5</span></h4>
+      Add a <code>&lt;link rel="preload"&gt;</code> resource hint to &lt;head&gt; for performance optimisation.
+      <br>
+      <ul>
+        ARGUMENTS:
+        <li><b>url <small>:string</small></b> - resource URL, e.g. '/fonts/app.woff2'</li>
+        <li><b>type <small>:string</small></b> - resource type: 'font' | 'image' | 'style' | 'script' | 'fetch' | ...</li>
+      </ul>
+      <div class="example">
+        EXAMPLE:
+        <pre><code class="language-javascript hljs gray-bkg">async __loader(trx) {
+  this.preloadLink('/fonts/app.woff2', 'font');
+  this.preloadLink('/public/img/hero.webp', 'image');
+}</code></pre>
+      </div>
+
+      <br>
+      <hr>
+      <br>
+
+      <h4 id="grabFileContent" class="mt-4"><span>async</span> grabFileContent(<i>contentUrl = ''</i>) <small>:string</small></h4>
+      Fetch HTML, CSS or JS content by sending a HTTP request to the server.
+      <br> Use it in combination with loadView() or exeJS() methods.
+      <br>
+      <ul>
+        ARGUMENTS:
+        <li><b>contentUrl <small>:string</small></b> - URL of the content, for example: http://localhost:4400/views/pages/home/main.html</li>
+      </ul>
+
+
+      <h4 id="loadI18n" class="mt-4">loadI18n(<i>langCode</i>) <small>:void</small></h4>
+      Fetch text from language file and set the <b>this.$model.$i18n</b> variable. Thereby the HTML will be rendered.
+      <br>The language file is in the /i18n/ folder and its object is transferred to <i>window[this.$appName].i18n</i> variable with <i>App.i18n()</i> method.
+      <br>
+      <ul>
+        ARGUMENTS:
+        <li><b>langCode <small>:string</small></b> - the language code, for example 'en'</li>
+      </ul>
+
+
+
+      <br><br>
+      <h2 id="directives" class="mt-5">Directives</h2>
+
+      <h4 id="dd-view">dd-view="<i>viewName</i>"</h4>
+      The placeholder to load HTML content with <b>View.loadView()</b> method.
+
+
+      <h4 id="dd-lazyjs" class="mt-4">dd-lazyjs="<i>--after__loader | --after__rend | --after__postrend</i>"</h4>
+      This directive marks JavaScript files for lazy loading at specific stages of the application lifecycle. The available options are:
+      <ul>
+        <li><b>--after__loader</b> - Loads the JavaScript after the <code>__loader()</code> hook, i.e., after all views are loaded but before rendering <code>dd-</code> elements.</li>
+        <li><b>--after__rend</b> - Loads the JavaScript after the <code>__rend()</code> hook, i.e., after all views are loaded and all <code>dd-</code> elements are rendered.</li>
+        <li><b>--after__postrend</b> - Loads the JavaScript after the <code>__postrend()</code> hook, i.e., after all views are loaded and all <code>dd-</code> elements are rendered (even those in postrend hook).</li>
+      </ul>
+      <p><b>Note:</b> If no option is specified, an error will occur. In addition to <code>dd-lazyjs</code>, you can also use the <code>defer</code> attribute and <code>type="module"</code> for further script loading control.</p>
+      <div class="example">
+        EXAMPLE:
+        <br>Lazy load the Syntax Highlight JS library.
+        <pre><code class="language-html hljs gray-bkg">&lt;script src="//cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.7.0/build/highlight.min.js" dd-lazyjs="--after__loader"&gt;&lt;/script&gt;
+&lt;script src="..." dd-lazyjs="--after__rend"&gt;&lt;/script&gt;
+&lt;script src="..." dd-lazyjs="--after__postrend"&gt;&lt;/script&gt;
+
+&lt;script src="..." dd-lazyjs="--after__postrend" defer type="module"&gt;&lt;/script&gt;  -- with defer and type attributes
+        </code></pre>
+      </div>
+
+
+      <br><br>
+      <h2 id="stackblitz-examples" class="mt-5">Stackblitz Examples</h2>
+      <ul>
+        <li><a href="https://stackblitz.com/edit/dodo-examples?file=src%2Fviews%2Fpages%2Fview%2Fddview.html,src%2Fviews%2Fpages%2Fview%2Ftest%2Fpart.html,src%2Fcontrollers%2Fview%2FViewDdViewInnerCtrl.js" target="_blank">dd-view 'inner'</a> - test the loadView() method with 'inner' option</li>
+        <li><a href="https://stackblitz.com/edit/dodo-examples?file=src%2Fviews%2Fpages%2Fview%2Fddview.html,src%2Fviews%2Fpages%2Fview%2Ftest%2Fpart.html,src%2Fcontrollers%2Fview%2FViewDdViewSiblingCtrl.js" target="_blank">dd-view 'sibling'</a> - test the loadView() method with 'sibling' option</li>
+        <li><a href="https://stackblitz.com/edit/dodo-examples?file=src%2Fviews%2Fpages%2Fview%2Fddview.html,src%2Fviews%2Fpages%2Fview%2Ftest%2Fpart.html,src%2Fcontrollers%2Fview%2FViewDdViewPrependCtrl.js" target="_blank">dd-view 'prepend'</a> - test the loadView() method with 'prepend' option</li>
+        <li><a href="https://stackblitz.com/edit/dodo-examples?file=src%2Fviews%2Fpages%2Fview%2Fddview.html,src%2Fviews%2Fpages%2Fview%2Ftest%2Fpart.html,src%2Fcontrollers%2Fview%2FViewDdViewAppendCtrl.js" target="_blank">dd-view 'append'</a> - test the loadView() method with 'append' option</li>
+        <li>&nbsp;</li>
+        <li><a href="https://stackblitz.com/edit/dodo-examples?file=src%2Fviews%2Fpages%2Fview%2FloadJS.html,src%2Fcontrollers%2Fview%2FViewLoadJSCtrl.js" target="_blank">loadJS(), unloadJS(), unloadAllJS()</a> - JS file loader</li>
+        <li><a href="https://stackblitz.com/edit/dodo-examples?file=src%2Fviews%2Fpages%2Fview%2Fddlazyjs.html,src%2Fcontrollers%2Fview%2FViewDdLazyjsCtrl.js,src%2Findex.html" target="_blank">dd-lazyjs | ddLazyjs()</a> - test dd-lazyjs directive</li>
+        <li><a href="https://stackblitz.com/edit/dodo-examples?file=src%2Fviews%2Fpages%2Fview%2Fexejs.html,src%2Fcontrollers%2Fview%2FViewExeJSCtrl.js" target="_blank">exeJS()</a> - fetch js content and execute it</li>
+        <li><a href="https://stackblitz.com/edit/dodo-examples?file=src%2Fviews%2Fpages%2Fview%2Floadcss.html,src%2Fcontrollers%2Fview%2FViewLoadCSSCtrl.js" target="_blank">loadCSS(), unloadCSS()</a> - create &lt;link rel="stylesheet"&gt; tag and load CSS</li>
+        <li><a href="https://stackblitz.com/edit/dodo-examples?file=src%2Fviews%2Fpages%2Fview%2Fplugcss.html,src%2Fcontrollers%2Fview%2FViewPlugCSSCtrl.js" target="_blank">plugCSS(), unplugCSS()</a> - create &lt;style dd-ref="#reference"&gt;&lt;/style&gt; tag in the &lt;head&gt;.</li>
+        <li>&nbsp;</li>
+        <li><a href="https://stackblitz.com/edit/dodo-examples?file=src%2Fviews%2Fpages%2Fview%2FloadI18n.html,src%2Fcontrollers%2Fview%2FViewLoadI18nCtrl.js" target="_blank">loadI18n()</a> - load the specific language in the page</li>
+        <li>&nbsp;</li>
+        <li><a href="https://stackblitz.com/edit/dodo-examples?file=src%2Fviews%2Fpages%2Fview%2Fheadsetters.html,src%2Fcontrollers%2Fview%2FViewHeadSettersCtrl.js" target="_blank">HEAD setters</a> - setTitle(), setDescription(), setKeywords(), setLang(), setFavicon(), setMetaTag()</li>
+      </ul>
+
+    </div>
+  </div>
+
+
+  <!-- menu -->
+  <div class="col-3">
+    <div id="api-menu" class="d-none d-sm-block">
+      <ul>
+        <li><a href="#instance">Instance</a></li>
+        <li><a href="#properties">Properties</a></li>
+        <li>
+          Methods
+          <ul>
+            <li><a href="#loadView">loadView() ★</a></li>
+            <li><a href="#loadSelfview">loadSelfview()</a></li>
+            <li><a href="#emptyView">emptyView()</a></li>
+            <li><a href="#loadJS">loadJS()</a></li>
+            <li><a href="#unloadJS">unloadJS()</a></li>
+            <li><a href="#unloadAllJS">unloadAllJS()</a></li>
+            <li><a href="#exeJS">exeJS()</a></li>
+            <li><a href="#loadCSS">loadCSS()</a></li>
+            <li><a href="#unloadCSS">unloadCSS()</a></li>
+            <li><a href="#unloadAllCSS">unloadAllCSS() ★</a></li>
+            <li><a href="#plugCSS">plugCSS()</a></li>
+            <li><a href="#unplugCSS">unplugCSS()</a></li>
+            <li><a href="#setCSSVar">setCSSVar() ★</a></li>
+            <li><a href="#classCSS">classCSS()</a></li>
+            <li><a href="#setTitle">setTitle()</a></li>
+            <li><a href="#setDescription">setDescription()</a></li>
+            <li><a href="#setKeywords">setKeywords()</a></li>
+            <li><a href="#setLang">setLang()</a></li>
+            <li><a href="#setFavicon">setFavicon() ★</a></li>
+            <li><a href="#setMetaTag">setMetaTag() ★</a></li>
+            <li><a href="#removeMetaTag">removeMetaTag() ★</a></li>
+            <li><a href="#scrollTo">scrollTo() ★</a></li>
+            <li><a href="#preloadLink">preloadLink() ★</a></li>
+            <li><a href="#grabFileContent">grabFileContent()</a></li>
+            <li><a href="#loadI18n">loadI18n()</a></li>
+          </ul>
+        </li>
+        <li>
+          Directives
+          <ul>
+            <li><a href="#dd-view">dd-view</a></li>
+            <li><a href="#dd-lazyjs">dd-lazyjs</a></li>
+          </ul>
+        </li>
+        <li><a href="#stackblitz-examples">Stackblitz Examples</a></li>
+      </ul>
+      <br>
+      <small style="color:green">★ New in v1.5</small>
+    </div>
+  </div>
+
+</div>

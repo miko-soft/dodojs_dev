@@ -1,0 +1,305 @@
+<div class="row mt-5" id="api-reference">
+
+  <!-- API Content -->
+  <div class="col-12 col-sm-9">
+    <div id="api-content">
+      <h2 style="color:maroon;float:right;">v1.5</h2>
+      <h1>Auth</h1>
+      <i class="desc">class Auth &rarr; file: <a href="https://github.com/miko-soft/dodo/blob/master/core/lib/Auth.js" target="_blank"><b>core/lib/Auth.js</b></a></i>
+
+      <p class="mt-3">
+        Authentication with the JWT token and cookie.
+      </p>
+
+      <h2 id="instance" class="mt-5">Instance</h2>
+      The auth instance is created by <code>new Auth(authOpts)</code>.
+
+      <h2 id="properties" class="mt-5">Auth Properties</h2>
+      <div class="table-responsive">
+        <table id="proptable" class="table">
+          <tr>
+            <th>Property</th>
+            <th>Description</th>
+            <th>Type</th>
+            <th>Default</th>
+          </tr>
+          <tr>
+            <td>authOpts</td>
+            <td>The auth options (see table below).</td>
+            <td>object</td>
+            <td>{...}</td>
+          </tr>
+          <tr>
+            <td>cookie</td>
+            <td>The lib/Cookie class instance.</td>
+            <td>object</td>
+            <td>{...}</td>
+          </tr>
+          <tr>
+            <td>httpClient</td>
+            <td>The HTTPClient class instance.</td>
+            <td>object</td>
+            <td>{...}</td>
+          </tr>
+          <tr>
+            <td>jwtToken</td>
+            <td>JWT token received after succesful login, for example: 'JWT aWqwada...'</td>
+            <td>string</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>loggedUser</td>
+            <td>The user object. Required fields: <code>{username:string, password:string, role:string}.</code> The role can be 'admin' for example.</td>
+            <td>object</td>
+            <td>{}</td>
+          </tr>
+        </table>
+      </div>
+
+
+      <h3 id="properties" class="mt-5">authOpts</h3>
+      <div class="table-responsive">
+        <table id="proptable" class="table">
+          <tr style="color:black">
+            <th>Property</th>
+            <th>Description</th>
+            <th>Type</th>
+            <th>Default</th>
+          </tr>
+          <tr style="color:black">
+            <td>apiLogin</td>
+            <td>API login url, for example: http://127.0.0.1:8001/users/login</td>
+            <td>string</td>
+            <td></td>
+          </tr>
+          <tr style="color:black">
+            <td>afterGoodLogin</td>
+            <td>redirect after succesful login, for example '/{loggedUserRole}/dashboard'</td>
+            <td>string</td>
+            <td></td>
+          </tr>
+          <tr style="color:black">
+            <td>afterBadLogin</td>
+            <td>redirect after unsuccesful login, for example '/login'</td>
+            <td>string</td>
+            <td></td>
+          </tr>
+          <tr style="color:black">
+            <td>afterLogout</td>
+            <td>URL after logout() method is used, for example '/login'</td>
+            <td>string</td>
+            <td></td>
+          </tr>
+        </table>
+      </div>
+
+      <p>NOTICE: The parameter <b>afterGoodLogin</b> can contain <code>{loggedUserRole}</code> which will be replaced with the user role.
+        For example <i>/{loggedUserRole}/dashboard</i> will be resolved to <i>/admin/dashboard</i> if the user's role is 'admin'.</p>
+
+
+
+      <h2 id="methods" class="mt-5">Methods</h2>
+
+      <p>
+        Use this methods for the authentication and to guard specific routes from unauthorised access.
+        <br>Use <code>app.auth($auth)</code> to inject $auth in the controller property <b style="color:maroon">this.$auth</b>, where $auth is Auth class instance.
+      </p>
+
+      <h4 id="login"><span>async</span> login(<i>creds, ms</i>) <small>:Promise&lt;object&gt;</small></h4>
+      Call API's URL defined by <i>authOpts.apiLogin</i> parameter.
+      <br>The returned value is the API response i.e. JS object. The API response must contain three properties: "success", "jwtToken" and "loggedUser".
+      For example: <code>{success:true, message:string, jwtToken:'JWT ...', loggedUser:object}</code>
+      <br>On succesful login two cookies are created:
+      <br>a) auth_jwtToken with value for example: 'JWT aWqra...'
+      <br>b) auth_loggedUser with value of the user object which is returned by the API
+      <br>
+      <ul>
+        ARGUMENTS:
+        <li><b>creds <small>:object</small></b> - credentials object sent as body to the API: <code>{username :string, password :string}</code></li>
+        <li><b>ms <small>:number</small></b> - time delay to redirect to <i>afterGoodLogin</i> URL</li>
+      </ul>
+
+
+      <h4 id="logout" class="mt-4"><span>async</span> logout(<i>ms</i>) <small>:Promise&lt;void&gt;</small></h4>
+      Logout by deleting auth_jwtToken and auth_loggedUser cookies and redirect to <i>afterLogout</i> URL.
+      <br>
+      <ul>
+        ARGUMENTS:
+        <li><b>ms <small>:number</small></b> - time delay to redirect to afterLogoutURL</li>
+      </ul>
+
+      <h4 id="getLoggedUserInfo" class="mt-4">getLoggedUserInfo() <small>:object</small></h4>
+      Get logged user info which was returned from the API and saved in the <code>auth_loggedUser</code> cookie.
+
+      <h4 id="setLoggedUserInfo" class="mt-4">setLoggedUserInfo(<i>user_obj</i>) <small>:object</small></h4>
+      Set <i>Auth.loggedUser</i> property and set <i>auth_loggedUser</i> cookie.
+
+      <h4 id="getJWTtoken" class="mt-4">getJWTtoken() <small>:string</small></h4>
+      Get JWT token which was returned from the API and saved in the <code>auth_jwtToken</code> cookie.
+
+
+      <br><br><br><br>
+      <h2>Auth Guards</h2>
+      <p>There are also other methods which shouldn't be used in the controller but as the route guard options (route middleware functions).
+        <br>
+        <br>- <b>autoLogin()</b> --Checks if user is logged and if yes do auto login e.g. redirect to <i>afterGoodLogin</i> URL.
+        <br>Use route guard option: <small>['when', '/login', LoginCtrl, {<b>autoLogin: true</b>}]</small>
+        <br>
+        <br>- <b>isLogged()</b> --Checks if user is logged and if not redirect to <i>afterBadLogin</i> URL.
+        <br>Use route guard option: <small>['when', '/admin/product/:id', AdminProductCtrl, {<b>isLogged: true</b>, hasRole: true}]</small>
+        <br>
+        <br>- <b>hasRole()</b> --Checks if logged user has required role: 'admin', 'customer'...etc which corresponds to the URL. For example role "admin" must have URL starts with /admin/.
+        <br>Use route guard option: <small>['when', '/admin/product/:id', AdminProductCtrl, {isLogged: true, <b>hasRole: true</b>}]</small>
+      </p>
+
+      <br><br><br>
+      <div class="example">
+        EXAMPLE:
+        <br>First define lib/auth.js
+        <pre><code class="language-javascript hljs gray-bkg">import { corelib } from '@mikosoft/dodo';
+const env = import .meta.env;
+
+const baseURL = env.DODO_API_baseURL;
+const authOpts = {
+  apiLogin: `${baseURL}/panel/users/login`,
+  afterGoodLogin: '/{loggedUserRole}/dashboard', // redirect after succesful login:
+  afterBadLogin: '/',  // redirect after unsuccesful login
+  afterLogout: '/'     // URL after logout
+};
+const auth = new corelib.Auth(authOpts);
+
+export default auth;</code></pre>
+
+        <br>After that edit app.js and inject auth.
+        <pre><code class="language-javascript hljs gray-bkg">import auth from '/lib/auth.js';
+import $routes from '/routes.js';
+
+const app = new App('myApp');
+app
+  .auth(auth)
+  .httpClient($httpClient)
+  .fridge('wsLib', wsLib)
+  .preflight($preflight)
+  .postflight($postflight)
+  .debug($debugOpts);
+
+app
+  .routes($routes)
+  .listen();</code></pre>
+
+
+        <br>And finally add login() method in the LoginCtrl.js controller
+        <pre><code class="language-javascript hljs gray-bkg">LoginCtrl.js
+---------------------------
+export class LoginCtrl extends Controller {
+  async tryLogin() {
+    try {
+      const username = this.username;
+      const password = this.password;
+      await this.$auth.login({ username, password });
+    } catch (err) {
+      popups.notify(err.message, 'inverse');
+      console.error(err);
+    }
+  }
+}
+
+views/pages/login.html
+---------------------------
+&lt;form&gt;
+  username: &lt;input type="text" name="username" dd-set="username"&gt;
+  password: &lt;input type="text" name="password" dd-set="password"&gt;
+  &lt;button dd-click="tryLogin()"&gt;Login&lt;/button&gt;
+&lt;/form&gt;
+</code></pre>
+
+        <br>Don't forget to use auth grads in route definitions i.e. routes.js file:
+        <pre><code class="language-javascript hljs gray-bkg">import LoginCtrl from '/controllers/LoginCtrl.js';
+import DashboardCtrl from '/controllers/DashboardCtrl.js';
+import auth from '/lib/auth.js';
+
+// auth gurads
+const autoLogin = auth.autoLogin.bind(auth);
+const isLogged = auth.isLogged.bind(auth);
+const hasRole = auth.hasRole.bind(auth);
+
+const $routes = [
+  ['when', '/', LoginCtrl, { authGuards: [autoLogin] }],
+  ['when', '/developer/dashboard', DeveloperDashboardCtrl, { authGuards: [isLogged, hasRole] }],
+];
+
+export default $routes;
+</code></pre>
+
+
+        The server API response after succesful login;
+        <pre><code class="language-javascript hljs gray-bkg">{
+  "success": true,
+  "message": "Login was successful. JWT is generated and you can use it in API request header. Authorization: JWT eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjYwOWY3NGI5Y2Y0NDE5MGEyZDIzN2E2YiIsInVzZXJuYW1lIjoiZGV2YSIsImlhdCI6MTY5MDAyMDE0Mn0.uqGjSwq8Nox-BeNEm-nNi_4Ab03ThOQTlPd3-VBu3QM",
+  "jwtToken": "JWT eyJhbGciOiJIUzI1NiIsInR5cCI6IkqYVCJ9.eyJpZCI6IjYwOWY3NGI5Y2Y0NDE5MGEyZDIzN2E2YiIsInVHHXJuYW1lIjoiZGV2YSIsImlhdCI6MTY5MDAyMDE0Mn0.uqGjSwq8Nox-BeNEm-nNi_4Ab03ThOQTlPd3-VBu3QM",
+  "loggedUser": {
+      "role": "developer",
+      "is_active": true,
+      "login_counter": 52,
+      "connected": false,
+      "_id": "609f74b9cf44190a2d237a6b",
+      "first_name": "Deva",
+      "last_name": "Dev",
+      "address": "Roki street 33",
+      "city": "NY",
+      "country": "USA",
+      "email": "deva@test.com",
+      "website": "www.deva.com",
+      "phone": "+1 111222333",
+      "misc": null,
+      "username": "deva",
+      "password": "--removed--",
+      "created_at": "2021-05-15T07:14:01.280Z",
+      "updated_at": "2023-07-20T09:24:24.180Z",
+      "__v": 0,
+      "login_last": "2023-07-20T09:12:53.118Z",
+      "login_last_ip": "93.139.0.224",
+      "ip": "",
+      "port": null,
+      "socketId": ""
+  }
+}
+}</code></pre>
+
+      </div>
+
+
+
+
+      <br><br>
+      <h2 id="stackblitz-examples" class="mt-5">Stackblitz Examples</h2>
+      <ul>
+        <li><a href="https://stackblitz.com/edit/dodo-examples?file=src%2Fviews%2Fpages%2Flib%2Fauth%2Fdashboard.html,src%2Fcontrollers%2Flib%2Fauth%2FAuthDashboardCtrl.js,src%2Fviews%2Fpages%2Flib%2Fauth%2Flogin.html,src%2Fcontrollers%2Flib%2Fauth%2FAuthLoginCtrl.js" target="_blank">Auth</a> - test login, logout and route gurads: autoLogin, isLogged, hasRole</li>
+      </ul>
+
+    </div>
+  </div>
+
+
+  <!-- menu -->
+  <div class="col-3">
+    <div id="api-menu" class="d-none d-sm-block">
+      <ul>
+        <li><a href="#instance">Instance</a></li>
+        <li><a href="#properties">Properties</a></li>
+        <li>
+          Methods
+          <ul>
+            <li><a href="#login">login()</a></li>
+            <li><a href="#logout">logout()</a></li>
+            <li><a href="#getLoggedUserInfo">getLoggedUserInfo()</a></li>
+            <li><a href="#setLoggedUserInfo">setLoggedUserInfo()</a></li>
+            <li><a href="#getJWTtoken">getJWTtoken()</a></li>
+          </ul>
+        </li>
+        <li><a href="#stackblitz-examples">Stackblitz Examples</a></li>
+      </ul>
+    </div>
+  </div>
+
+</div>

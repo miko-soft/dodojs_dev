@@ -1,0 +1,191 @@
+<div class="row mt-5" id="api-reference">
+
+  <!-- API Content -->
+  <div class="col-12 col-sm-9">
+    <div id="api-content">
+      <h2 style="color:maroon;float:right;">v1.5</h2>
+      <h1>Cookie</h1>
+      <i class="desc">class Cookie &rarr; file: <a href="https://github.com/miko-soft/dodo/blob/master/core/lib/Cookie.js" target="_blank"><b>core/lib/Cookie.js</b></a></i>
+
+      <p class="mt-3">
+        Easily manipulate browser cookies by setting, getting, and deleting them programmatically.
+        This allows for storage and retrieval of user-specific information across web sessions.
+        <br>The library methods are identical to BrowserStorage.js.
+      </p>
+
+      <h2 id="instance" class="mt-5">Instance</h2>
+      Instance created with <code>new Cookie(cookieOpts)</code>.
+
+      <h2 id="properties" class="mt-5">Properties</h2>
+      <div class="table-responsive">
+        <table id="proptable" class="table">
+          <tr>
+            <th>Property</th>
+            <th>Description</th>
+            <th>Type</th>
+            <th>Default</th>
+          </tr>
+          <tr>
+            <td>cookieOpts</td>
+            <td>cookie options (see below)</td>
+            <td>object</td>
+            <td></td>
+          </tr>
+        </table>
+      </div>
+
+      <h3 id="properties" class="mt-5">cookieOpts</h3>
+      <pre><code class="language-javascript hljs gray-bkg">{
+  domain?: string;
+  path?: string;
+  expires?: number | Date; // number of hours or exact date
+  secure?: boolean;
+  httpOnly?: boolean;
+  sameSite?: string; // 'strict' for GET and POST, 'lax' only for POST
+}</code></pre>
+      More info at <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Cookies">https://developer.mozilla.org/en-US/docs/Web/HTTP/Cookies</a>.
+
+
+      <h2 id="methods" class="mt-5">Methods</h2>
+      The methods are identical to BrowseStorage methods.
+
+      <h4 id="put">put(<span>name, value</span>) <small>:void</small></h4>
+      Set cookie. The cookie value must be a non-empty string.
+      <br>
+      <ul>
+        ARGUMENTS:
+        <li><b>name <small>:string</small></b> - cookie name</li>
+        <li><b>value <small>:string</small></b> - cookie value</li>
+      </ul>
+
+
+      <h4 id="putObject">putObject(<span>name, value</span>) <small>:void</small></h4>
+      Set cookie. The cookie value must be an object.
+      <br>
+      <ul>
+        ARGUMENTS:
+        <li><b>name <small>:string</small></b> - cookie name</li>
+        <li><b>value <small>:object</small></b> - cookie value</li>
+      </ul>
+
+
+      <h4 id="get">get(<span>name</span>) <small>:string</small></h4>
+      Get cookie value. Returned value is string.
+      <br>
+      <ul>
+        ARGUMENTS:
+        <li><b>name <small>:string</small></b> - cookie name</li>
+      </ul>
+
+
+      <h4 id="getObject">getObject(<span>name</span>) <small>:object</small></h4>
+      Get cookie value. Returned value is object.
+      <br>The cookie value must be in valid JSON format: <i>%7B%22jen%22%3A1%2C%22dva%22%3A%22dvica%22%7D</i> or error will be generated.
+      <br>
+      <ul>
+        ARGUMENTS:
+        <li><b>name <small>:string</small></b> - cookie name</li>
+      </ul>
+
+      <h4 id="getAll">getAll() <small>:object[]</small></h4>
+      Get all cookies in array format: [{key1: val1}, {key2: val2},...] . The values (val1, val2, ...) are strings.
+      <br>
+
+
+      <h4 id="getObjectAll">getObjectAll(convertType = false) <small>:object</small></h4>
+      Get all cookies in object format: {key1: val1, key2: val2, ...}
+      <br>
+
+
+      <h4 id="remove">remove(<span>name</span>) <small>:void</small></h4>
+      Remove cookie by specific name.
+      <br>
+      <ul>
+        ARGUMENTS:
+        <li><b>name <small>:string</small></b> - cookie name</li>
+      </ul>
+
+
+      <h4 id="removeAll">removeAll() <small>:void</small></h4>
+      Remove all cookies.
+      <br>
+
+
+      <h4 id="exists">exists(<span>name</span>) <small>:boolean</small></h4>
+      Check if specific cookie exists.
+      <br>
+      <ul>
+        ARGUMENTS:
+        <li><b>name <small>:string</small></b> - cookie name</li>
+      </ul>
+
+
+
+      <br><br><br>
+      <h2 id="example">Example</h2>
+      <pre><code class="language-js">const { Controller, corelib } = require('@mikosoft/dodo');
+
+class MyCtrl extends Controller {
+  __init(trx) {
+    const cookieOpts = {
+      domain: 'localhost',
+      path: '/',
+      expires: 5, // number of days or exact date
+      secure: false,
+      httpOnly: false,
+      sameSite: 'strict' // 'strict' for GET and POST, 'lax' only for POST
+    };
+    this.cookie = new corelib.Cookie(cookieOpts);
+  }
+
+  test() {
+    this.cookie.put(cookieName, cookieValue);
+    this.cookie.putObject('someObj', {x:22,y:'str'});
+    console.log(this.cookie.getAll());
+    console.log(this.cookie.get(cookieName));
+    console.log(this.cookie.getObject('someObj'));
+    this.cookie.remove(cookieName);
+    this.cookie.removeAll();
+    console.log(this.cookie.exists(cookieName));
+  }
+
+}</code></pre>
+
+
+      <h2 id="stackblitz-examples" class="mt-5">Stackblitz Examples</h2>
+      <ul>
+        <li><a href="https://stackblitz.com/edit/dodo-examples?file=src%2Fviews%2Fpages%2Flib%2Fcookie.html,src%2Fcontrollers%2Flib%2FCookieCtrl.js" target="_blank">Cookie</a> - test Cookie library methods</li>
+      </ul>
+
+
+    </div>
+  </div>
+
+
+  <!-- menu -->
+  <div class="col-3">
+    <div id="api-menu" class="d-none d-sm-block">
+      <ul>
+        <li><a href="#instance">Instance</a></li>
+        <li><a href="#properties">Properties</a></li>
+        <li>
+          Methods
+          <ul>
+            <li><a href="#put">put()</a></li>
+            <li><a href="#putObject">putObject()</a></li>
+            <li><a href="#get">get()</a></li>
+            <li><a href="#getObject">getObject()</a></li>
+            <li><a href="#getAll">getAll()</a></li>
+            <li><a href="#getObjectAll">getObjectAll()</a></li>
+            <li><a href="#remove">remove()</a></li>
+            <li><a href="#removeAll">removeAll()</a></li>
+            <li><a href="#exists">exists()</a></li>
+          </ul>
+        </li>
+        <li><a href="#example">Example</a></li>
+        <li><a href="#stackblitz-examples">Stackblitz Examples</a></li>
+      </ul>
+    </div>
+  </div>
+
+</div>

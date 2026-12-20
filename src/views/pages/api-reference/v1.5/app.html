@@ -1,0 +1,356 @@
+<div class="row mt-5" id="api-reference">
+  <!-- API Content -->
+  <div class="col-12 col-sm-9">
+    <div id="api-content">
+      <h2 style="color:maroon;float:right;">v1.5</h2>
+      <h1>App</h1>
+      <i class="desc">class App extends Router &rarr; <a href="https://github.com/miko-soft/dodo/blob/master/core/App.js" target="_blank"><b>App.js</b></a></i>
+
+      <h2 id="instance" class="mt-5">Instance</h2>
+      To start the app create an object instance.
+      <pre><code class="hljs language-js">const app = new App(appName);</code></pre>
+
+      <h2 id="properties" class="mt-5">Properties</h2>
+      The <b>app</b> instance properties are:
+      <div class="table-responsive">
+        <table id="proptable" class="table">
+          <tr>
+            <th>Property</th>
+            <th>Description</th>
+            <th>Type</th>
+            <th>Default</th>
+          </tr>
+          <tr>
+            <td>$appName</td>
+            <td>The application name. It defines the window property. For example if $appName='myApp' then <b style="color:orangered">window.myApp</b></td>
+            <td>string</td>
+            <td>dodoApp</td>
+          </tr>
+          <tr>
+            <td>$debugOpts</td>
+            <td>Debugger options. Set specific option to <code>true</code> if you want to see the debugging messages.
+              <a href="https://github.com/miko-soft/dodo/blob/master/core/conf/%24debugOpts.js" target="_blank">See all options.</a>
+            </td>
+            <td>object</td>
+            <td>{...}</td>
+          </tr>
+          <tr>
+            <td>$postflight</td>
+            <td>array of postflight functions, will be executed on every route after the controller's __postrend()</td>
+            <td>Function[]</td>
+            <td>[]</td>
+          </tr>
+          <tr>
+            <td>$preflight</td>
+            <td>array of preflight functions, will be executed on every route before the controller's __loader()</td>
+            <td>Function[]</td>
+            <td>[]</td>
+          </tr>
+          <tr>
+            <td>ctrlConstants</td>
+            <td>
+              A controller constants which will not be deleted when one controller is replaced by another controller (when route is changed).
+              <br><code>{$appName, $fridge, $httpClient, $auth, $debugOpts, $destroyflight,   $model, $modeler,   $dd}</code>
+            </td>
+            <td>object</td>
+            <td>{...}</td>
+          </tr>
+          <tr>
+            <td>ctrls</td>
+            <td>A collection of all controllers. This makes possible to use a controller's methods inside another controller.</td>
+            <td>object</td>
+            <td>{}</td>
+          </tr>
+          <tr>
+            <td>routeDefs</td>
+            <td>route definitions</td>
+            <td>object[]</td>
+            <td></td>
+          </tr>
+        </table>
+      </div>
+
+
+      <h2 id="methods" class="mt-5">Methods</h2>
+
+      <h4 id="fridge">fridge($fridge) <small>:App</small></h4>
+      Establish a <b>$fridge</b> property that remains accessible and unchanged across all controllers.
+      <br>The $fridge object will persist even when the app route changes and controllers are replaced.
+      Conversely, other controller properties will be deleted.
+      <br>This approach is useful for defining values that need to be shared among all controllers.
+      <br>The $fridge can contain properties and functions.
+      <br>
+      <ul>
+        ARGUMENTS:
+        <li><b>$fridge <small>:object</small></b> - $fridge object, for example {'api_url': 'http://dex8.com'} then the frozen constant will be <code>this.$fridge.api_url</code> and it can be used in every controller</li>
+      </ul>
+      <div class="example">
+        EXAMPLE:
+        <br>Let's define a constant that will be needed in all or most of the controllers, such as an API URL.
+        <pre><code class="language-javascript hljs gray-bkg">const app = new App('myApp');
+const $fridge = {
+ api_baseurl: 'http://api.example.com',
+ func: (key) => {
+   const ctrl = corelib.navig.current.ctrl; // current controller
+   const skript = ctrl.skripts[key];
+   return ctrl.$model.loggedUser.username !== skript?.user_id.username ? { color: 'green' } : {};
+}
+}
+app.fridge($fridge); // put the object in the fridge</code></pre>
+        Now we can fetch the api_baseurl in every controller with <code>this.$fridge.api_baseurl</code>
+      </div>
+
+
+      <h4 id="httpClient" class="mt-4">httpClient(<i>$httpClient</i>) <small>:App</small></h4>
+      Set the $httpClient property in all controllers. It can be called with <code>this.$httpClient</code> in the controller.
+      <br>The HTTP client is used for specific API calls.
+      <br>
+      <ul>
+        ARGUMENTS:
+        <li><b>$httpClient <small>:object</small></b> - the http client object</li>
+      </ul>
+      <div class="example">
+        EXAMPLE:
+        <br>An app needs HTTP client in the controllers to fetch the JSON from API.
+        <pre><code class="language-js hljs gray-bkg">
+// src/const/$httpClient.js
+=========================
+import { corelib } from '@mikosoft/dodo';
+
+// default HTTP client
+const opts = {
+  encodeURI: true,
+  timeout: 21000,
+  responseType: '', // 'blob' for file download (https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest/responseType)
+  retry: 0,
+  retryDelay: 1300,
+  maxRedirects: 0,
+  headers: {}
+};
+const $httpClient = new corelib.HTTPClient(opts);
+
+export { $httpClient };
+
+
+// src/app.js
+=========================
+import { $httpClient } from './conf/httpClient.js';
+const app = new App('myApp');
+app.httpClient($httpClient);</code></pre>
+
+        Now <code>this.$httpClient</code> is injected in every controller and can be used to call the API.
+
+        <pre><code class="language-js hljs gray-bkg">// src/controllers/SomeCtrl.js
+=============================
+import { Controller } from '@mikosoft/dodo';
+
+class SomeCtrl extends Controller {
+  async __init() {
+    const answer = await this.$httpClient.askJSON('https://jsonplaceholder.typicode.com/posts/1');
+  }
+}</code></pre>
+
+      </div>
+
+
+      <h4 id="auth" class="mt-4">auth(<i>$auth</i>) <small>:App</small></h4>
+      Inject the auth library into all controllers and access it using <code>this.$auth</code> within the controller.
+      <br>This is particularly useful for applications that require authentication guards on all routes, such as web panels where users need to log in.
+      <br>
+      <ul>
+        ARGUMENTS:
+        <li><b>$auth <small>:object</small></b> - instance of the Auth class</li>
+      </ul>
+      <div class="example">
+        EXAMPLE:
+        <br>Create an app which has login and dashboard page. After successful login the user is redirected to dashboard.
+        <br><a href="https://stackblitz.com/edit/dodo-examples?file=src%2Fapp.js,src%2Fviews%2Fpages%2Flib%2Fauth%2Fdashboard.html,src%2Fviews%2Fpages%2Flib%2Fauth%2Flogin.html,src%2Fcontrollers%2Flib%2Fauth%2FAuthLoginCtrl.js,src%2Fcontrollers%2Flib%2Fauth%2FAuthDashboardCtrl.js" target="_blank">Study the Stackblitz example</a>
+      </div>
+
+
+      <h4 id="debug" class="mt-4">debug(<i>$debugOpts</i>) <small>:App</small></h4>
+      Set the debug options.
+      <br>
+      <ul>
+        ARGUMENTS:
+        <li><b>$debugOpts <small>:object</small></b> - debugger options - <a href="https://github.com/miko-soft/dodo/blob/master/core/conf/%24debugOpts.js" target="_blank">see all options</a></li>
+      </ul>
+      <div class="example">
+        EXAMPLE:
+        <pre><code class="language-javascript hljs gray-bkg">import { $httpClient, $debugOpts } from './conf/index.js';
+const app = new App('myApp');
+app
+  .httpClient($httpClient)
+  .debug($debugOpts);</code></pre>
+      </div>
+
+
+      <h4 id="preflight" class="mt-4">preflight(<i>$preflight</i>) <small>:App</small></h4>
+      Define preflight functions which will be executed on every route before controller __loader() hook.
+      <br>
+      <ul>
+        ARGUMENTS:
+        <li><b>$preflight <small>:Function[]</small></b> - array of functions (some or all functions can be async, with <b style="color:maroon">trx</b> argument)</li>
+      </ul>
+      <div class="example">
+        EXAMPLE:
+        <br>Define and export preflight functions in the lib/$preflight.js
+        <pre><code class="language-javascript hljs gray-bkg">// lib/$preflight.js
+const rend_loggedUser = (trx) => {
+  const ctrl = corelib.navig.current.ctrl; // fetch current page controller from navig
+  ctrl.$model.loggedUser = ctrl.$auth.loggedUser; // update loggedUser in the views/inc/.../header.html
+};
+export default [rend_loggedUser];
+
+
+// app.js
+const app = new App('webPanel');
+app
+  .auth(auth)
+  .fridge('wsLib', wsLib)
+  .preflight($preflight)
+  .postflight($postflight)
+  .debug($debugOpts);
+</code></pre>
+      </div>
+
+
+      <h4 id="postflight" class="mt-4">postflight(<i>$postflight</i>) <small>:App</small></h4>
+      Define postflight functions which will be executed on every route after controller __postrend() hook.
+      <br>
+      <ul>
+        ARGUMENTS:
+        <li><b>$postflight <small>:Function[]</small></b> - array of functions (some or all functions can be async, with <b style="color:maroon">trx</b> argument)</li>
+      </ul>
+
+
+      <h4 id="ssr" class="mt-4">ssr() <small>:App</small></h4>
+      Enable Server-Side Rendering (SSR) mode. When called, the app sets an internal <code>$ssr</code> flag which causes a <b style="color:maroon">ssr-ready</b> event to be dispatched on the <code>window</code> object once the initial route has been fully rendered.
+      <br>This is useful for pre-rendering tools and crawlers that need to know when the first page render is complete.
+      <br>
+      <ul>
+        ARGUMENTS:
+        <li>- no arguments</li>
+      </ul>
+      <div class="example">
+        EXAMPLE:
+        <br>Enable SSR mode so the server-side renderer knows when the initial view is ready.
+        <pre><code class="language-javascript hljs gray-bkg">const app = new App('myApp');
+app
+  .httpClient($httpClient)
+  .ssr()            // enable SSR mode — dispatches 'ssr-ready' event after first route render
+  .routes($routes)
+  .listen();
+
+// in the SSR / prerender environment listen for 'ssr-ready':
+window.addEventListener('ssr-ready', () => {
+  // page is fully rendered — safe to take a snapshot
+});</code></pre>
+      </div>
+
+
+      <h4 id="destroyflight" class="mt-4">destroyflight(<i>$destroyflight</i>) <small>:App</small></h4>
+      Define destroyflight function which will be executed when controller is destroyed i.e. when route is changed.
+      <br>It's useful for example when you want to off() some event listeners.
+      <br>
+      <ul>
+        ARGUMENTS:
+        <li><b>$destroyflight <small>:Function</small></b> - a single function (This function doesn't have arguments)</li>
+      </ul>
+
+
+      <h4 id="i18n" class="mt-4">i18n(<i>$i18n</i>) <small>:App</small></h4>
+      Set the global <b style="color:maroon">window.&lt;appName&gt;.i18n</b> property, which is used in the <i>View.loadI18n(langCode)</i> method.
+      <br>The language object $i18n can be loaded from various sources such as databases, files, browser storage, etc.
+      <br>It is not saved in the controller object to keep it as small as possible. The language $i18n object can be large and significantly increase the size of the controller object.
+      <br>
+      <ul>
+        ARGUMENTS:
+        <li><b>$i18n <small>:object</small></b> - object with language translations, for example {de: {common: {USERNAME: 'Nutzername'}, home: {TITLE: 'Startseite', LOGIN: 'Anmeldung'}}}</li>
+      </ul>
+      <div class="example">
+        EXAMPLE:
+        <br>As the i18n() is async function it must be wrapped in async function so await can be used. Call i18n() before routes() and listen() because language json files must be read before controller execution.
+        <pre><code class="language-javascript hljs gray-bkg">const initApp = async () => {
+  const app = new App('dodoApp');
+  app
+    .auth($auth)
+    .httpClient($httpClient)
+    .debug($debugOpts)
+    .i18n($i18n); // load language JSON files in the window.dodoApp.i18n
+    .routes($routes)
+    .listen();</code></pre>
+      </div>
+
+
+      <h4 id="routes" class="mt-4">routes(<i>$routes</i>) <small>:object</small></h4>
+      Define app routes i.e. which controller will be executed when app URL is changed.
+      <br>
+      <ul>
+        ARGUMENTS:
+        <li><b>$routes <small>:Array[]</small></b> - the routes array. Each entry is an array: <code>['when' | 'notfound' | 'do' | 'redirect', ...]</code></li>
+      </ul>
+      <div class="example">
+        EXAMPLE:
+        <br>Create HomeCtrl controller and inject it in the $routes.
+        <pre><code class="language-javascript hljs gray-bkg">const $routes = [
+  ['when', '/', HomeCtrl],
+  ['when', '/user/:id', UserCtrl, { authGuards: ['isLogged'] }],
+  ['notfound', NotFoundCtrl],
+  ['do', [f1, f2]],
+  ['redirect', '/old', '/new']
+];
+
+app.routes($routes).listen();</code></pre>
+      </div>
+
+
+      <h4 id="listen" class="mt-4">listen() <small>:void</small></h4>
+      Listen for the route changes. Should be used after routes() method.
+      <br>
+      <ul>
+        ARGUMENTS:
+        <li>- no arguments</li>
+      </ul>
+
+
+
+      <h2 id="stackblitz-examples" class="mt-5">Stackblitz Examples</h2>
+      <ul>
+        <li><a href="https://stackblitz.com/edit/dodo-examples?file=src%2Fapp.js" target="_blank">Example 1</a> - how to make APP instance and how to use its methods</li>
+      </ul>
+
+
+
+    </div>
+  </div>
+
+
+  <!-- menu -->
+  <div class="col-3">
+    <div id="api-menu" class="d-none d-sm-block">
+      <ul>
+        <li><a href="#instance">Instance</a></li>
+        <li><a href="#properties">Properties</a></li>
+        <li>
+          Methods
+          <ul>
+            <li><a href="#fridge">fridge()</a></li>
+            <li><a href="#httpClient">httpClient()</a></li>
+            <li><a href="#auth">auth()</a></li>
+            <li><a href="#debug">debug()</a></li>
+            <li><a href="#preflight">preflight()</a></li>
+            <li><a href="#postflight">postflight()</a></li>
+            <li><a href="#ssr">ssr()</a></li>
+            <li><a href="#destroyflight">destroyflight()</a></li>
+            <li><a href="#i18n">i18n()</a></li>
+            <li><a href="#routes">routes()</a></li>
+            <li><a href="#listen">listen()</a></li>
+          </ul>
+        </li>
+        <li><a href="#stackblitz-examples">Stackblitz Examples</a></li>
+      </ul>
+    </div>
+  </div>
+
+</div>

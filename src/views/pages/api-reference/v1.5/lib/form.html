@@ -1,0 +1,186 @@
+<div class="row mt-5" id="api-reference">
+
+  <!-- API Content -->
+  <div class="col-12 col-sm-9">
+    <div id="api-content">
+      <h2 style="color:maroon;float:right;">v1.5</h2>
+      <h1>Form</h1>
+      <i class="desc">class Form &rarr; file: <a href="https://github.com/miko-soft/dodo/blob/master/core/lib/Form.js" target="_blank"><b>core/lib/Form.js</b></a></i>
+
+      <p class="mt-3">
+        With this library, developers can effortlessly manage HTML form field values, making it an efficient solution for handling user input in web applications.
+      </p>
+
+      <h2 id="instance" class="mt-5">Instance</h2>
+      Instance created with <code>new Form(formName)</code>
+
+      <h2 id="properties" class="mt-5">Properties</h2>
+      <div class="table-responsive">
+        <table id="proptable" class="table">
+          <tr>
+            <th>Property</th>
+            <th>Description</th>
+            <th>Type</th>
+            <th>Default</th>
+          </tr>
+          <tr>
+            <td>formName</td>
+            <td>the form name used as value in the dd-form="&lt;formName&gt;" attribute, for example: <code>dd-form="userForm"</code></td>
+            <td>string</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>$debugOpts</td>
+            <td>{setControl, setControls, getControl, getControls, getAllControls, delControl, delControls, delAllControls}</td>
+            <td>object</td>
+            <td></td>
+          </tr>
+        </table>
+      </div>
+
+
+      <h2 id="methods" class="mt-5">Methods</h2>
+
+      <h4 id="setControl">setControl(<i>key, val</i>) <small>:void</small></h4>
+      Set the form element value attribute and DOM property. Set checked for RADIO and CHECKBOX or selected for SELECT element.
+      <br>
+      <ul>
+        ARGUMENTS:
+        <li><b>key <small>:string</small></b> - the value of the "name" HTML attribute</li>
+        <li><b>val <small>:string</small></b> - value</li>
+      </ul>
+
+
+      <h4 id="setControls">setControls(<i>obj</i>) <small>:void</small></h4>
+      Set multiple form controls with one object.
+      <br>
+      <ul>
+        ARGUMENTS:
+        <li><b>obj <small>:object</small></b> - the object which represent the object values, for example: <code>{fullname:'John Doe', age:23, employed:true}</code>
+          <br><small>NOTICE: If the obj has subproperty it can be used in the name, for example:
+            <code>const fruit = {seller: {name: 'Drog Ltd'}; this.testForm.setControls(fruit);</code>
+            will set element <code>&lt;input type="text" name="seller.name"&gt;</code>
+          </small>
+        </li>
+      </ul>
+
+
+      <h4 id="getControl">getControl(<i>key, convertType=false</i>) <small>:string|any</small></h4>
+      Get the form control value. Returned value is single value or array of values for checkboxes and select-multiple.
+      <br>NOTICE: If convertType is false the returned value is string, but when convertType is true the returned value can be of any converted type.
+      <br>
+      <ul>
+        ARGUMENTS:
+        <li><b>key <small>:string</small></b> - the value of the "name" HTML attribute</li>
+        <li><b>convertType <small>:boolean</small></b> - to convert the type, for example '5' to Number or '{"a": 22}' to Object. Default is <b>false</b>.</li>
+      </ul>
+
+
+      <h4 id="getControls">getControls(<i>keys, convertType=false</i>) <small>:object</small></h4>
+      Get the form control values. Returned value is the corresponding object.
+      <br>
+      <ul>
+        ARGUMENTS:
+        <li><b>keys <small>:string[]</small></b> - the values of the "name" HTML attributes (This is an JS Array!)</li>
+        <li><b>convertType <small>:boolean</small></b> - to convert the type, for example '5' to Number or '{"a": 22}' to Object. Default is <b>false</b>.</li>
+      </ul>
+
+
+      <h4 id="getAllControls">getAllControls(<i>convertType=false</i>) <small>:object</small></h4>
+      Get all form control values. Returned value is the corresponding object.
+      <br>
+      <ul>
+        ARGUMENTS:
+        <li><b>convertType <small>:boolean</small></b> - to convert the type, for example '5' to Number or '{"a": 22}' to Object. Default is <b>false</b>.</li>
+      </ul>
+
+
+      <h4 id="delControl">delControl(<i>key</i>) <small>:void</small></h4>
+      Empty the form control value.
+      <br>
+      <ul>
+        ARGUMENTS:
+        <li><b>key <small>:string</small></b> - the value of the "name" HTML attribute</li>
+      </ul>
+
+
+      <h4 id="delControls">delControls(<i>keys</i>) <small>:void</small></h4>
+      Empty the specific form controls.
+      <br>
+      <ul>
+        ARGUMENTS:
+        <li><b>keys <small>:string[]</small></b> - the values of the "name" HTML attributes</li>
+      </ul>
+
+
+      <h4 id="delAllControls">delAllControls() <small>:void</small></h4>
+      Empty the whole form including input,select and textarea form fields.
+      <br>
+
+
+
+      <br><br><br>
+      <h2 id="example">Example</h2>
+      <pre><code class="language-javascript">
+        const { Controller, corelib } = require('@mikosoft/dodo');
+
+        class MyCtrl extends Controller {
+          constructor(app) {
+            super();
+          }
+
+          async __init (trx) {
+            this.myForm = new corelib.Form('myForm');
+          }
+
+          test() {
+            const firstName = this.myForm.getControl('first_name');
+            console.log(firstName)
+          }
+
+        }
+          </code></pre>
+
+      <pre><code class="language-html">
+        &lt;form dd-form="myForm"&gt;
+          &lt;input type="text" name="first_name"&gt;
+        &lt;/form&gt;
+          </code></pre>
+
+
+      <h2 id="stackblitz-examples" class="mt-5">Stackblitz Examples</h2>
+      <ul>
+        <li><a href="https://stackblitz.com/edit/dodo-examples?file=src%2Fviews%2Fpages%2Flib%2Fform.html,src%2Fcontrollers%2Flib%2FFormCtrl.js" target="_blank">Form</a> - test Form library methods</li>
+      </ul>
+
+
+    </div>
+  </div>
+
+
+  <!-- menu -->
+  <div class="col-3">
+    <div id="api-menu" class="d-none d-sm-block">
+      <ul>
+        <li><a href="#instance">Instance</a></li>
+        <li><a href="#properties">Properties</a></li>
+        <li>
+          Methods
+          <ul>
+            <li><a href="#setControl">setControl()</a></li>
+            <li><a href="#setControls">setControls()</a></li>
+            <li><a href="#getControl">getControl()</a></li>
+            <li><a href="#getControls">getControls()</a></li>
+            <li><a href="#getAllControls">getAllControls()</a></li>
+            <li><a href="#delControl">delControl()</a></li>
+            <li><a href="#delControls">delControls()</a></li>
+            <li><a href="#delAllControls">delAllControls()</a></li>
+          </ul>
+        </li>
+        <li><a href="#example">Form Example</a></li>
+        <li><a href="#stackblitz-examples">Stackblitz Examples</a></li>
+      </ul>
+    </div>
+  </div>
+
+</div>

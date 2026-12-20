@@ -1,0 +1,278 @@
+<div class="row mt-5" id="api-reference">
+
+  <!-- API Content -->
+  <div class="col-12 col-sm-9">
+    <div id="api-content">
+      <h2 style="color:maroon;float:right;">v1.5</h2>
+      <h1>Controller</h1>
+      <i class="desc">class Controller extends Model &rarr; file: <a href="https://github.com/miko-soft/dodo/blob/master/core/mvc/Controller.js" target="_blank"><b>mvc/Controller.js</b></a></i>
+
+      <p class="mt-3">
+        Controller defines what logic will be applied on the specific route.
+        Every controller should be injected in the app with the App.routes() or AppOne.controller() method.
+        <br>The controller class is extended with other MVC classes:
+        <b style="color:olive">MyController &rarr; Controller &rarr; Model &rarr; View &rarr; Dd &rarr; DdCloners &rarr; DdListeners &rarr; Aux</b>
+      </p>
+
+      <h2 id="instance" class="mt-5">Instance</h2>
+      The controller instance is created in App.routes() or AppOne.controller() method when route is defined.
+
+      <h2 id="properties" class="mt-5">Properties</h2>
+      The <b>controller</b> instance properties (aggregated from other extended classes) are:
+      <div class="table-responsive">
+        <table id="proptable" class="table">
+          <tr>
+            <th>Property</th>
+            <th>Description</th>
+            <th>Type</th>
+            <th>Default</th>
+          </tr>
+          <tr>
+            <td>$appName</td>
+            <td>The application name. It defines the window property. For example if $appName='myApp' then <b>window.myApp</b></td>
+            <td>string</td>
+            <td>dodoApp</td>
+          </tr>
+          <tr>
+            <td>$dd</td>
+            <td>Related to Dd class: {__initFinished, elems, listeners, noncloner_directives, cloner_directives}</td>
+            <td>object</td>
+            <td>{...}</td>
+          </tr>
+          <tr>
+            <td>$debugOpts</td>
+            <td>Debugger options. Set specific option to <code>true</code> if you want to see the debugging messages.
+              <a href="https://github.com/miko-soft/dodo/blob/master/core/conf/%24debugOpts.js" target="_blank">See all options.</a>
+            </td>
+            <td>object</td>
+            <td>{...}</td>
+          </tr>
+          <tr>
+            <td>$elem</td>
+            <td>The place where dd-elem element will be saved.</td>
+            <td>object</td>
+            <td>{}</td>
+          </tr>
+          <tr>
+            <td>$fridge</td>
+            <td>Frozen constants defined by App.fridge() method.</td>
+            <td>object</td>
+            <td>{}</td>
+          </tr>
+          <tr>
+            <td>$model</td>
+            <td>The container for model variables. When model variable is changed the render() is activated.</td>
+            <td>object</td>
+            <td>{}</td>
+          </tr>
+          <tr>
+            <td>$modeler</td>
+            <td>
+              Contains the model methods like: setValue, delvalue, getValue, mpush, mpop, munshift, mshift, mrender.
+              <a href="https://github.com/miko-soft/dodo/blob/master/core/mvc/Model.js" target="_blank">See here.</a>
+            </td>
+            <td>object</td>
+            <td>{...}</td>
+          </tr>
+          <tr>
+            <td>__initFinished</td>
+            <td>Determine if the __init() hook finished. It's used in Model to block rendering if the $model.somevar is defined in the __init().</td>
+            <td>boolean</td>
+            <td>false</td>
+          </tr>
+        </table>
+      </div>
+
+
+
+      <h2 id="methods" class="mt-5">Methods</h2>
+      <div class="text-center" style="border:1px solid silver; padding:8px;">
+        <h5>Lifecycle Hook Methods</h5>
+        There are 5 lifecycle hooks which controller will process synchronously: __loader(), __init(), __rend(), __postrend() and __destroy().
+        <br>Also there's two hooks defined by App.preflight() and App.postflight() which are mutual for all controllers.
+        <br><b style="color:green">PREFLIGHT</b> &rarr; <b style="color:orangered">LOADER &rarr; INIT &rarr; REND &rarr; POSTREND &rarr; DESTROY</b> &rarr; <b style="color:green">POSTFLIGHT</b>
+      </div>
+
+      <br><br><br>
+      <h4 id="__loader"><span>async</span> __loader(<i>trx</i>) <small>:void</small></h4>
+      A hook to load the HTML (views) and other resources (CSS, JS, ...) and set the web page properties like title, description, etc.
+      <br>Use <a href="https://github.com/miko-soft/dodo/blob/master/core/mvc/View.js" target="_blank">View methods</a> here (loadView, loadJS, loadCSS, ...).
+      <br>
+      <ul>
+        ARGUMENTS:
+        <li><b>trx <small>:object</small></b> - regoch router transitional variable (carrier) <a href="https://github.com/miko-soft/dodo/blob/master/core/misc/Router.js" target="_blank">See Router.js</a></li>
+      </ul>
+      <div class="example">
+        EXAMPLE:
+        <br>Define meta title, description, keywords, language and load views for specific controller.
+        <pre><code class="language-javascript hljs gray-bkg">import { Controller } from '@mikosoft/dodo';
+import navbar from '/views/inc/navbar.html?raw';
+import ctrl from '/views/pages/api-reference/controller.html?raw';
+import footer from '/views/inc/footer.html?raw';
+
+
+export default class APIReferenceAppCtrl extends Controller {
+
+  constructor(app) {
+    super();
+  }
+
+  async __loader(trx) {
+    this.setTitle('DoDo API Reference: Controller');
+    this.setDescription('Lightweight, easy to learn, Javascript, frontend framework for reactive apps');
+    this.setKeywords('dodo, framework, javascript, js, single page app, spa, reactive');
+    this.setLang('en');
+    this.loadView('#navbar', navbar);
+    this.loadView('#main', ctrl);
+    this.loadView('#footer', footer);
+  }
+}</code></pre>
+      </div>
+
+
+
+      <h4 id="__init" class="mt-4"><span>async</span> __init(<i>trx</i>) <small>:void</small></h4>
+      A hook to initialise the controller properties with the initial values. This is the right place for the API calls.
+      <br> If model variable (for example: this.$model.products) is initialised here the render() will not be executed and view will not be updated.
+      But the render() will be executed in next hook i.e. in the __rend().
+      <br>
+      <ul>
+        ARGUMENTS:
+        <li><b>trx <small>:object</small></b> - regoch router transitional variable (carrier) <a href="https://github.com/miko-soft/dodo/blob/master/core/misc/Router.js" target="_blank">See Router.js</a></li>
+      </ul>
+
+
+      <h4 id="__rend" class="mt-4" style="color:Gray"><span>async</span> __rend(<i>trx</i>) <small>:void</small></h4>
+      Render all elements with the "dd-..." attribute i.e. Dd, DdCloners and DdListeners.
+      <br>If this method is omitted then default Controller.render() will be executed. Recommended not to use this method until you exactly know what you are doing.
+      <br>
+      <ul>
+        ARGUMENTS:
+        <li><b>trx <small>:object</small></b> - regoch router transitional variable (carrier) <a href="https://github.com/miko-soft/dodo/blob/master/core/misc/Router.js" target="_blank">See Router.js</a></li>
+      </ul>
+
+
+      <h4 id="__postrend" class="mt-4"><span>async</span> __postrend(<i>trx</i>) <small>:void</small></h4>
+      It's a controller lifecycle hook which executes the controller code immediately after the __rend() method i.e. when the complete HTML is generated.
+      <br>
+      <ul>
+        ARGUMENTS:
+        <li><b>trx <small>:object</small></b> - regoch router transitional variable (carrier) <a href="https://github.com/miko-soft/dodo/blob/master/core/misc/Router.js" target="_blank">See Router.js</a></li>
+      </ul>
+
+
+      <h4 id="__destroy" class="mt-4"><span>async</span> __destroy() <small>:void</small></h4>
+      The code in this method is executed when controller is destroyed, i.e. when one route is replaced with another.
+      <br>
+      <ul>
+        ARGUMENTS:
+        <i>No arguments.</i>
+      </ul>
+      <div class="example">
+        EXAMPLE:
+        <br>Unload CSS which was needed only in one route.
+        <pre><code class="language-javascript hljs gray-bkg">async __loader() {
+  this.loadCSS('temporary.css');
+}
+
+async __destroy() {
+  this.unloadCSS('temporary.css');
+}</code></pre>
+      </div>
+
+
+
+
+      <h2 id="render-methods" class="mt-5">Render Methods</h2>
+
+      <h4 id="render"><span>async</span> render(<i>modelName?, renderDelay = 30</i>) <small>:void</small></h4>
+      Render the view i.e. all the dd- elements. Called automatically by __rend().
+      <br>
+      <ul>
+        ARGUMENTS:
+        <li><b>modelName <small>:string (optional)</small></b> - model name to re-render only directives bound to this model; for example in $model.users the model name is 'users'</li>
+        <li><b>renderDelay <small>:number</small></b> - delay in milliseconds before attaching event listeners (default: 30)</li>
+      </ul>
+
+      <h5 id="render-debounce" class="mt-3">Reactive render: debounce &amp; serial queue (v1.5)</h5>
+      <p>
+        Every <code>this.$model.x = value</code> assignment triggers <code>render('x')</code> automatically.
+        When multiple model properties are set in a row (e.g. resetting 5 fields on a network change), this would fire 5 renders at the same time.
+        Because <code>render()</code> removes all event listeners and re-attaches them after a 30 ms gap, two renders running at the same time can remove each other's listeners, leaving buttons and selects unresponsive.
+      </p>
+      <p>v1.5 adds two protections that run automatically — no code changes required in your controllers:</p>
+      <ul>
+        <li>
+          <b>Debounce per model property</b> — if the same property is set several times in a row, only the last value triggers a render.
+          Like an elevator that waits for everyone to step in before moving.
+        </li>
+        <li>
+          <b>Serial queue</b> — renders for <i>different</i> properties are lined up and run one after another, never at the same time.
+          This prevents the 30 ms listener re-attachment windows from overlapping.
+        </li>
+      </ul>
+      <pre><code class="language-javascript hljs gray-bkg">// All 5 assignments below happen synchronously.
+// Without debounce: 5 renders fire at the same time → listeners get clobbered.
+// With debounce + serial queue: each property renders once, in order, safely.
+async onNetworkChange() {
+  this.$model.wallets    = [];
+  this.$model.dexpools   = [];
+  this.$model.allowances = [];
+  this.$model.walletAddr = '';
+  this.$model.routerName = '';
+  await this.loadWallets();   // sets this.$model.wallets = apiResp → one render
+}</code></pre>
+
+
+      <h4 id="prerender">prerender() <small>:void</small></h4>
+      Render dd-setinitial and dd-href directives before __init() lifecycle hook.
+      <br>Called internally between __loader() and __init().
+      <br>
+      <ul>
+        ARGUMENTS:
+        <i>No arguments.</i>
+      </ul>
+
+
+
+      <h2 id="stackblitz-examples" class="mt-5">Stackblitz Examples</h2>
+      <ul>
+        <li><a href="https://stackblitz.com/edit/dodo-examples?file=src%2Fviews%2Fpages%2Fcontroller%2Fhooks.html,src%2Fcontrollers%2Fcontroller%2FControllerHooksCtrl.js" target="_blank">Controller Lifecycle Hooks</a> - shows in which order will be executed constructor(), __loader(), __init(), __postrend(), __destroy()</li>
+      </ul>
+
+
+
+    </div>
+  </div>
+
+
+  <!-- menu -->
+  <div class="col-3">
+    <div id="api-menu" class="d-none d-sm-block">
+      <ul>
+        <li><a href="#instance">Instance</a></li>
+        <li><a href="#properties">Properties</a></li>
+        <li>
+          Lifecycle Hooks
+          <ul>
+            <li><a href="#__loader">__loader()</a></li>
+            <li><a href="#__init">__init()</a></li>
+            <li><a href="#__rend">__rend()</a></li>
+            <li><a href="#__postrend">__postrend()</a></li>
+            <li><a href="#__destroy">__destroy()</a></li>
+          </ul>
+        </li>
+        <li>
+          Render Methods
+          <ul>
+            <li><a href="#render">render()</a></li>
+            <li><a href="#render-debounce">↳ debounce &amp; serial queue</a></li>
+            <li><a href="#prerender">prerender()</a></li>
+          </ul>
+        </li>
+        <li><a href="#stackblitz-examples">Stackblitz Examples</a></li>
+      </ul>
+    </div>
+  </div>
+
+</div>

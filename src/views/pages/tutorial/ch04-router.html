@@ -81,12 +81,34 @@ async __loader(trx) {
       <p>The <code>trx</code> (transitional) object is passed to every lifecycle hook. It contains everything about the current navigation:</p>
       <div class="table-responsive">
         <table class="table table-bordered ref-table">
-          <thead><tr><th>Property</th><th>Type</th><th>Example</th></tr></thead>
+          <thead>
+            <tr>
+              <th>Property</th>
+              <th>Type</th>
+              <th>Example</th>
+            </tr>
+          </thead>
           <tbody>
-            <tr><td><code>trx.uri</code></td><td>string</td><td><code>"/users/42?sort=asc"</code></td></tr>
-            <tr><td><code>trx.params</code></td><td>object</td><td><code>{ id: '42' }</code></td></tr>
-            <tr><td><code>trx.query</code></td><td>object</td><td><code>{ sort: 'asc' }</code></td></tr>
-            <tr><td><code>trx.body</code></td><td>object</td><td><code>{}</code> (always empty for SPA)</td></tr>
+            <tr>
+              <td><code>trx.uri</code></td>
+              <td>string</td>
+              <td><code>"/users/42?sort=asc"</code></td>
+            </tr>
+            <tr>
+              <td><code>trx.params</code></td>
+              <td>object</td>
+              <td><code>{ id: '42' }</code></td>
+            </tr>
+            <tr>
+              <td><code>trx.query</code></td>
+              <td>object</td>
+              <td><code>{ sort: 'asc' }</code></td>
+            </tr>
+            <tr>
+              <td><code>trx.body</code></td>
+              <td>object</td>
+              <td><code>{}</code> (always empty for SPA)</td>
+            </tr>
           </tbody>
         </table>
       </div>
@@ -134,7 +156,7 @@ const prev = this.navig.getPreviousURI(); // '/login'</code></pre>
 &lt;a href="/search?q=dodo" dd-href&gt;Search&lt;/a&gt;
 
 &lt;!-- External link — normal anchor, no dd-href --&gt;
-&lt;a href="https://github.com" target="_blank"&gt;GitHub&lt;/a&gt;</code></pre>
+&lt;a href="https://github.com/miko-soft/dodo" target="_blank"&gt;GitHub&lt;/a&gt;</code></pre>
 
       <div class="callout callout-info">
         <div class="callout-title"><i class="fa-solid fa-circle-info"></i> How it works</div>

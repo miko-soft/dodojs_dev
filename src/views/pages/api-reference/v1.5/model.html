@@ -1,0 +1,259 @@
+<div class="row mt-5" id="api-reference">
+
+  <!-- API Content -->
+  <div class="col-12 col-sm-9">
+    <div id="api-content">
+      <h2 style="color:maroon;float:right;">v1.5</h2>
+      <h1>Model</h1>
+      <i class="desc">class Model extends View &rarr; file: <a href="https://github.com/miko-soft/dodo/blob/master/core/mvc/Model.js" target="_blank"><b>mvc/Model.js</b></a></i>
+
+      <p class="mt-3">
+        The Model defines behaviour of the controller's <b>$model</b> property.
+        <br> It's one of the most important controller properties because it ensures the app reactivity.
+        Every time the $model subproperty is changed the corresponding dd- elements will be rendered (DOM will be changed).
+        For example <code>this.$model.name = 'John Doe'</code> will trigger render() method.
+        <br>The $model change will emit <b>'model-change'</b> event in the eventEmitter.
+        <br>Beside that the Model has another property called <b>$modeler</b> property.
+        It contains methods to change controller value and render HTML at the same time (setValue(), delValue(), ...)
+      </p>
+
+      <h2 id="instance" class="mt-5">Instance</h2>
+      The model instance is created in App.routes() method when controller is instantiated.
+
+      <h2 id="properties" class="mt-5">Properties</h2>
+      The <b>controller</b> instance properties (aggregated from other extended classes) are:
+      <div class="table-responsive">
+        <table id="proptable" class="table">
+          <tr>
+            <th>Property</th>
+            <th>Description</th>
+            <th>Type</th>
+            <th>Default</th>
+          </tr>
+          <tr>
+            <td>$model</td>
+            <td>The container for model variables. When model variable is changed the render() is activated and 'model-change' event emitted.</td>
+            <td>object</td>
+            <td>{}</td>
+          </tr>
+          <tr>
+            <td>$modeler</td>
+            <td>
+              Contains the model methods like: setValue, delvalue, getValue, mpush, mpop, munshift, mshift, mrender.
+              <a href="https://github.com/miko-soft/dodo/blob/master/core/mvc/Model.js" target="_blank">See here.</a>
+            </td>
+            <td>object</td>
+            <td>{...}</td>
+          </tr>
+        </table>
+      </div>
+
+
+
+      <h2 id="methods" class="mt-5">Methods of the $modeler property</h2>
+
+      <h4 id="use">use(<i>modelName</i>) <small>:object</small></h4>
+      Take the specific model name ($model property) for further methods like: setValue(), getValue(), ...
+      <br>
+      <ul>
+        ARGUMENTS:
+        <li><b>modelName <small>:string</small></b> - the model name i.e. the property of this.$model</li>
+      </ul>
+      <div class="example">
+        EXAMPLE:
+        <br>Change the subproperty of complex "car" model object and render dd elements in HTML view.
+        <pre><code class="language-javascript hljs gray-bkg">this.$modeler.use('car').setValue(2015, 'x.y.z.w.year'); // will set this.$model.car.x.y.z.w.year property</code></pre>
+      </div>
+
+
+      <h4 id="setValue" class="mt-4">setValue(<i>val, path</i>) <small>:void</small></h4>
+      Set the $model property value and render the HTML.
+      <br>
+      <ul>
+        ARGUMENTS:
+        <li><b>val <small>:any</small></b> - the model value at certain path</li>
+        <li><b>path <small>:string</small></b> - the $model property path, for example 'product.name'</li>
+      </ul>
+
+
+      <h4 id="delValue" class="mt-4">delValue(<i>path</i>) <small>:void</small></h4>
+      Delete the $model property at a certain path and render the HTML.
+      <br>
+      <ul>
+        ARGUMENTS:
+        <li><b>path <small>:string</small></b> - the $model property path, for example 'first_name'</li>
+      </ul>
+
+
+      <h4 id="getValue" class="mt-4">getValue(<i>path</i>) <small>:any</small></h4>
+      Get the $model property value at a given path. This method will not render the HTML.
+      <br>
+      <ul>
+        ARGUMENTS:
+        <li><b>path <small>:string</small></b> - the $model property path, for example 'user.age'</li>
+      </ul>
+
+
+      <h4 id="mpush" class="mt-4">mpush(<i>arrElem</i>) <small>:void</small></h4>
+      Add the element at the end of the model's array and render the HTML.
+      <br>
+      <ul>
+        ARGUMENTS:
+        <li><b>arrElem <small>:any</small></b> - a new element of the array</li>
+      </ul>
+
+
+      <h4 id="mpop" class="mt-4">mpop() <small>:void</small></h4>
+      Remove the last element from the model's array and render the HTML.
+
+      <h4 id="munshift" class="mt-4">munshift(<i>arrElem</i>) <small>:any</small></h4>
+      Add element to the beginning of the model's array and render the HTML.
+      <br>
+      <ul>
+        ARGUMENTS:
+        <li><b>arrElem <small>:any</small></b> - a new element of the array</li>
+      </ul>
+
+      <h4 id="mshift" class="mt-4">mshift() <small>:void</small></h4>
+      Remove the first element from the model's array and render the HTML.
+
+      <h4 id="mreverse" class="mt-4">mreverse() <small>:void</small></h4>
+      Reverse the model's array and render the HTML.
+
+      <h4 id="mrender" class="mt-4">mrender() <small>:void</small></h4>
+      Just render dd- elements in the HTML.
+
+
+
+
+      <h2 id="nested-proxy" class="mt-5">Nested Proxy <span class="badge bg-success ms-2" style="font-size:0.6em">NEW in v1.5</span></h2>
+
+      <p>
+        In v1.5, the <b>$model</b> proxy works at <b>any object nesting level</b> — not just at the top level.
+        Previously only a top-level assignment like <code>this.$model.user = {...}</code> triggered a re-render.
+        Now assignments at any depth also trigger <code>render('user')</code> automatically via <code>createNestedProxy</code>,
+        which wraps any object returned by the model getter.
+      </p>
+
+      <div class="example">
+        EXAMPLE:
+        <pre><code class="language-javascript hljs gray-bkg">// v1.5: ALL these trigger render('user')
+this.$model.user = { name: 'John', profile: { age: 25 } };  // top level
+this.$model.user.name = 'Jane';                               // 1 level deep
+this.$model.user.profile.age = 26;                           // 2 levels deep
+this.$model.user.profile = { age: 27, city: 'NYC' };         // replace nested object</code></pre>
+      </div>
+
+      <p>
+        This means you can now mutate deeply nested model properties directly and the framework will
+        automatically detect the change and re-render all dd- directives bound to that model name.
+        No need to reassign the top-level property or use <code>$modeler.setValue()</code> just to trigger rendering.
+      </p>
+
+
+      <h2 id="events" class="mt-5">EVENT LISTENERS</h2>
+
+      <h4 id="model-change">on('model-change', evt => { ... }) <i>&rarr;</i> <i>evt.detail.modelName , evt.detail.modelValue</i></h4>
+      This eventEmitter's event will register every change of the $model property.
+      <br>
+      <ul>
+        PARAMETERS:
+        <li><b>modelName <small>:string</small></b> - the name of the changed $model property, for example for <i>$model.lang</i> the modelName is 'lang'</li>
+        <li><b>modelValue <small>:any</small></b> - the value of the changed $model property</li>
+      </ul>
+      <div class="example">
+        EXAMPLE:
+        <br>The controller example which is listening for a <b>model-change</b> event.
+        <pre><code class="language-javascript hljs gray-bkg">import { Controller, corelib } from '@mikosoft/dodo';
+import navbar from '/views/inc/navbar.html?raw';
+import loadI18n from '/views/pages/view/loadI18n.html?raw';
+
+
+export default class ViewLoadI18nCtrl extends Controller {
+
+  constructor(app) {
+    super();
+  }
+
+  __loader(trx) {
+    this.setTitle('dd-i18n');
+    this.setDescription('The examples which shows how to use the DoDo Framework.');
+    this.setKeywords('dodo, examples');
+    this.setLang('en');
+    this.loadView('#navbar', navbar);
+    this.loadView('#main', loadI18n);
+    this.loadI18n('en');
+  }
+
+  __init(trx) {
+    this.$model.lang = trx.query.lang || 'en';
+
+    this.setPageLanguage(this.$model.lang);
+
+    // listen for $model.lang changes and update the language on the page
+    corelib.eventEmitter.on('model-change', evt => {
+      if (evt.detail.modelName === 'lang') {
+        const language = evt.detail.modelValue;
+        this.setPageLanguage(language);
+      }
+    });
+  }
+
+
+  setPageLanguage(language) {
+    console.log('selected language::', language);
+    this.setLang(language);
+    this.loadI18n(language); // update $model.$i18n
+    corelib.navig.goblind(`/view/loadi18n?lang=${language}`);
+  }
+
+}</code></pre>
+      </div>
+
+
+
+
+      <h2 id="stackblitz-examples" class="mt-5">Stackblitz Examples</h2>
+      <ul>
+        <li><a href="https://stackblitz.com/edit/dodo-examples?file=src%2Fviews%2Fpages%2Fmodel%2Fbasic.html,src%2Fcontrollers%2Fmodel%2FModelBasicCtrl.js" target="_blank">Model - Basic</a> - test string, object and array in the $model. Test $modeler methods.</li>
+        <li><a href="https://stackblitz.com/edit/dodo-examples?file=src%2Fviews%2Fpages%2Fmodel%2Fmultilevel-object.html,src%2Fcontrollers%2Fmodel%2FModelMultilevelObjectCtrl.js" target="_blank">Model - Multilevel object</a> - set and get multi level model object like $model.car.x.y.z.w.year</li>
+        <li><a href="https://stackblitz.com/edit/dodo-examples?file=src%2Fviews%2Fpages%2Fview%2FloadI18n.html,src%2Fcontrollers%2Fview%2FViewLoadI18nCtrl.js" target="_blank">loadI18n()</a> - listen for $model.lang changes and load the specific language in the page</li>
+      </ul>
+
+
+
+    </div>
+  </div>
+
+
+  <!-- menu -->
+  <div class="col-3">
+    <div id="api-menu" class="d-none d-sm-block">
+      <ul>
+        <li><a href="#instance">Instance</a></li>
+        <li><a href="#properties">Properties</a></li>
+        <li>
+          $modeler Methods
+          <ul>
+            <li><a href="#use">use()</a></li>
+            <li><a href="#setValue">setValue()</a></li>
+            <li><a href="#delValue">delValue()</a></li>
+            <li><a href="#getValue">getValue()</a></li>
+            <li><a href="#mpush">mpush()</a></li>
+            <li><a href="#mpop">mpop()</a></li>
+            <li><a href="#munshift">munshift()</a></li>
+            <li><a href="#mshift">mshift()</a></li>
+            <li><a href="#mreverse">mreverse()</a></li>
+            <li><a href="#mrender">mrender()</a></li>
+          </ul>
+        </li>
+        <li><a href="#nested-proxy">Nested Proxy ★</a></li>
+        <li><a href="#events">Event Listeners</a></li>
+        <li><a href="#stackblitz-examples">Stackblitz Examples</a></li>
+      </ul>
+      <br>
+      <small style="color:green">★ New in v1.5</small>
+    </div>
+  </div>
+
+</div>

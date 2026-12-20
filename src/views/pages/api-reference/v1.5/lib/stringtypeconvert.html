@@ -1,0 +1,17 @@
+<div class="row mt-5">
+  <div class="col-12">
+    <h2>stringTypeConvert <small class="text-muted" style="font-size:0.6em">v1.5</small></h2>
+    <p>Automatic type detection and conversion utility. Converts strings to their appropriate JavaScript types (number, boolean, array, object, etc.).</p>
+
+    <h4 class="mt-4">Import</h4>
+    <pre><code class="language-javascript">import { corelib } from '@mikosoft/dodo';
+const { stringTypeConvert } = corelib;</code></pre>
+
+    <h4 class="mt-4">Usage</h4>
+    <pre><code class="language-javascript">stringTypeConvert('123');      // 123 (number)
+stringTypeConvert('true');     // true (boolean)
+stringTypeConvert('null');     // null
+stringTypeConvert('[1,2,3]');  // [1, 2, 3] (array)
+stringTypeConvert('{"a":1}'); // {a: 1} (object)</code></pre>
+  </div>
+</div>

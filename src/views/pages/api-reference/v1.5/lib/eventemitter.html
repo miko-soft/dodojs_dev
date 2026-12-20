@@ -1,0 +1,127 @@
+<div class="row mt-5" id="api-reference">
+
+  <!-- API Content -->
+  <div class="col-12 col-sm-9">
+    <div id="api-content">
+      <h2 style="color:maroon;float:right;">v1.5</h2>
+      <h1>eventEmitter</h1>
+      <i class="desc">object eventEmitter &rarr; file: <a href="https://github.com/miko-soft/dodo/blob/master/core/lib/eventEmitter.js" target="_blank"><b>core/lib/eventEmitter.js</b></a></i>
+
+      <p class="mt-3">
+        Emit or listen the events on an easy way simmilar to NodeJS environment. All events are attached to "window" object.
+      </p>
+
+      <h2 id="instance" class="mt-5">Instance</h2>
+      Instance of the class EventEmitter exported from the file <i>lib/eventEmitter.js</i>
+
+      <h2 id="properties" class="mt-5">Properties</h2>
+      <div class="table-responsive">
+        <table id="proptable" class="table">
+          <tr>
+            <th>Property</th>
+            <th>Description</th>
+            <th>Type</th>
+            <th>Default</th>
+          </tr>
+          <tr>
+            <td>activeOns</td>
+            <td>array of listeners defined in <i>.on()</i> method</td>
+            <td>[{eventName:string, listener:Function, listenerWindow:Function}]</td>
+            <td>[]</td>
+          </tr>
+        </table>
+      </div>
+
+
+      <h2 id="methods" class="mt-5">Methods</h2>
+
+      <p>Use this methods to emit and catch events.</p>
+
+      <h4 id="emit">emit(<i>eventName, detail={}</i>) <small>:void</small></h4>
+      Create and emit the event.
+      <br>
+      <ul>
+        ARGUMENTS:
+        <li><b>eventName <small>:string</small></b> - event name, for example: 'myCustomEvent'</li>
+        <li><b>detail <small>:any</small></b> - event data; default is an empty object</li>
+      </ul>
+
+      <h4 id="on">on(<i>eventName, listener</i>) <small>:void</small></h4>
+      Attach the event listener. The listener function will be executed on every catched event.
+      <br>
+      <ul>
+        ARGUMENTS:
+        <li><b>eventName <small>:string</small></b> - event name, for example: 'myCustomEvent'</li>
+        <li><b>listener <small>:Function</small></b> - a callback JS function</li>
+      </ul>
+
+      <h4 id="once">once(<i>eventName, listener</i>) <small>:void</small></h4>
+      Attach the event listener. The listener function will be executed only first time on catched event.
+      <br>
+      <ul>
+        ARGUMENTS:
+        <li><b>eventName <small>:string</small></b> - event name, for example: 'myCustomEvent'</li>
+        <li><b>listener <small>:Function</small></b> - a callback JS function</li>
+      </ul>
+
+      <h4 id="off">off(<i>eventName, listener</i>) <small>:void</small></h4>
+      Remove the event listener for specific event.
+      <br>
+      <ul>
+        ARGUMENTS:
+        <li><b>eventName <small>:string</small></b> - event name, for example: 'myCustomEvent'</li>
+        <li><b>listener <small>:Function</small></b> - a callback JS function</li>
+      </ul>
+
+      <h4 id="offAll">offAll(<i>eventName</i>) <small>:void</small></h4>
+      Stop listening the event for all listeners with specific event name.
+      <br>
+      <ul>
+        ARGUMENTS:
+        <li><b>eventName <small>:string</small></b> - event name, for example: 'myCustomEvent'</li>
+      </ul>
+
+      <h4 id="deaf">deaf() <small>:void</small></h4>
+      Stop listening all eventEmitter's events.
+      <br>
+      <ul>
+        ARGUMENTS:
+        <li>- no arguments</li>
+      </ul>
+
+
+      <h4 id="getListeners">getListeners(<i>eventName</i>) <small>:void</small></h4>
+      Get active listeners filtered by eventName, which were defined in the <i>.on()</i>.
+      <br>
+      <ul>
+        ARGUMENTS:
+        <li><b>eventName <small>:string</small></b> - event name, for example: 'myCustomEvent'</li>
+      </ul>
+
+    </div>
+  </div>
+
+
+  <!-- menu -->
+  <div class="col-3">
+    <div id="api-menu" class="d-none d-sm-block">
+      <ul>
+        <li><a href="#instance">Instance</a></li>
+        <li><a href="#properties">Properties</a></li>
+        <li>
+          Methods
+          <ul>
+            <li><a href="#emit">emit()</a></li>
+            <li><a href="#on">on()</a></li>
+            <li><a href="#once">once()</a></li>
+            <li><a href="#off">off()</a></li>
+            <li><a href="#offAll">offAll()</a></li>
+            <li><a href="#deaf">deaf()</a></li>
+            <li><a href="#getListeners">getListeners()</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+</div>

@@ -1,0 +1,711 @@
+<div class="row mt-5" id="api-reference">
+
+  <!-- API Content -->
+  <div class="col-12 col-sm-10">
+    <div id="api-content">
+      <h2 style="color:maroon;float:right;">v1.5</h2>
+      <h1>Dd</h1>
+      <i class="desc">class Dd extends DdCloners &rarr; file: <a href="https://github.com/miko-soft/dodo/blob/master/core/mvc/Dd.js" target="_blank"><b>mvc/Dd.js</b></a></i>
+
+      <p class="mt-3">
+        The class Dd contains methods for parsing HTML elements with dd- attributes (directives).
+        The parsed elements will not be cloned (non-cloner directives).
+      </p>
+
+      <h2 id="instance" class="mt-5">Instance</h2>
+      The dd instance is created in App.routes() method when controller is instantiated.
+
+      <h2 id="properties" class="mt-5">Properties</h2>
+      There's only one property associated with Dd class.
+      <br>It's <b>$dd</b> property which is the object: <code>{listeners, observers, noncloner_directives, cloner_directives, listener_directives}</code>
+      <div class="table-responsive">
+        <table id="proptable" class="table">
+          <tr>
+            <th>Property</th>
+            <th>Description</th>
+            <th>Type</th>
+            <th>Default</th>
+          </tr>
+          <tr>
+            <td>$dd.listeners</td>
+            <td>collector of the dd- listeners [{attrName, elem, handler, eventName}]</td>
+            <td>array</td>
+            <td>[]</td>
+          </tr>
+          <tr>
+            <td>$dd.observers</td>
+            <td>collector of IntersectionObserver instances registered by ddIntersect()</td>
+            <td>array</td>
+            <td>[]</td>
+          </tr>
+          <tr>
+            <td>$dd.noncloner_directives</td>
+            <td>a list of directives which will not clone the HTML element</td>
+            <td>array</td>
+            <td>['dd-setinitial',
+              'dd-elem',
+              'dd-if', 'dd-elseif', 'dd-else',
+              'dd-visible',
+              'dd-text',
+              'dd-html',
+              'dd-value',
+              'dd-disabled',
+              'dd-checked',
+              'dd-selected',
+              'dd-class',
+              'dd-style',
+              'dd-src',
+              'dd-label',
+              'dd-attr',
+              'dd-readonly',
+              'dd-required',
+              'dd-placeholder',
+              'dd-title',
+              'dd-data',
+              'dd-min',
+              'dd-max']</td>
+          </tr>
+          <tr>
+            <td>$dd.cloner_directives</td>
+            <td>a list of directives which will clone (duplicate) the HTML element</td>
+            <td>array</td>
+            <td>['dd-each',
+              'dd-each2',
+              'dd-entries',
+              'dd-repeat']</td>
+          </tr>
+          <tr>
+            <td>$dd.listener_directives</td>
+            <td>a list of event-binding directives</td>
+            <td>array</td>
+            <td>['dd-href',
+              'dd-set',
+              'dd-model',
+              'dd-click',
+              'dd-enter',
+              'dd-keyup',
+              'dd-change',
+              'dd-evt',
+              'dd-outclick',
+              'dd-intersect',
+              'dd-swipe']</td>
+          </tr>
+        </table>
+      </div>
+
+
+
+      <br><br>
+      <h2 id="directives" class="mt-5">Directives</h2>
+
+      <br>
+      <h5>COMMON OPTIONS</h5>
+      <ul>
+        <li>
+          <b style="color:maroon">--forceRender</b> - when used the framewrok will always render the dd- directive
+          <br><i>Explanation:</i>
+          <br>&nbsp;&nbsp;Whenever there is a change in <i>$model.prop</i>, the rendering will include directives associated with <code>$model.prop</code>.
+          Additionally, the framework will render directives marked with the <code>--forceRender</code> directive.
+          For example <i>dd-text="$model.first_name"</i> will be rendered on every $model.first_name change and <i>dd-text="company.size --forceRender"</i> on every $model property change.
+        </li>
+      </ul>
+
+
+
+      <br><br>
+      <h5>EXPRESSIONS</h5>
+      The expressions are enclosed with round brackets.
+      There are several condition types which can be used in dd- directives:
+      <ul>
+        <li>
+          <b style="color:blueviolet">binary conditions</b> - simple conditions with two parameters
+          <br><i>Examples:</i>
+          <pre><code>dd-if="(!isActive)"
+dd-if="(!!isActive)"  or just dd-if="(isActive)"
+dd-visible="(x > $model.b)"
+dd-disabled="($fridge.a > $model.b)"</code></pre>
+        </li>
+        <li>
+          <b style="color:blueviolet">ternary conditions</b> - simple conditions with three parameters
+          <br><i>Examples:</i>
+          <pre><code>dd-text="(!isActive ? 'No' : 'Yes')"   -- 2nd and 3rd operators are strings (closed in single quotes)
+dd-class="($model.isRed ? ['text-red'] : ['text-green']) --replace"
+dd-class="($model.isConnected === 'yes' ? ['text-green'] : ['']) --toggle"
+dd-style="($model.x > b ? {color: 'green'} : {color: 'red'})"
+dd-text="($model.x > b ? solution.a : solution.b)"   -- 2nd and 3rd operators are controller props</code></pre>
+        </li>
+        <li>
+          <b style="color:blueviolet">math</b> - simple math equations with + - * / % and round brackets
+          <br><i>Examples:</i>
+          <pre><code>dd-text="((x + 5) * $model.a)"</code></pre>
+        </li>
+        <li>
+          <b style="color:blueviolet">string concatenation</b> - concate strings with + . The expression must contain plus and single quote.
+          <br><i>Examples:</i>
+          <pre><code>dd-text="(user.first_name + ' ' + user.last_name`)"</code></pre>
+        </li>
+      </ul>
+
+
+      <br>
+      <h5>The $fridge functions</h5>
+      The Dodo Framework allows you to define a function in the $fridge, making it accessible within dd directives. This fridged function can be used across multiple controllers or routes, ensuring consistent functionality throughout your application.
+      <pre><code>
+// View HTML File
+&lt;select id="skript_id" name="skript_id" class="form-control"&gt;
+  &lt;option value=""&gt;&lt;/option&gt;
+  &lt;option dd-each="skripts --skript,key" value="{{skript._id}}" dd-style="$fridge.ddstyle_username({{key}})"&gt;
+    [{{skript.user_id.username}}] {{skript.category}} / {{skript.title}}
+  &lt;/option&gt;
+&lt;/select&gt;
+
+// $fridge.js
+import { corelib } from '@mikosoft/dodo';
+import wsLib from './wsLib.js';
+
+export default {
+  wsLib,
+  ddstyle_username: (key) => {
+    const ctrl = corelib.navig.current.ctrl;
+    const skript = ctrl.skripts[key];
+    return ctrl.$model.loggedUser.username !== skript?.user_id.username ? { color: 'green' } : {};
+  }
+};
+</code></pre>
+
+
+      <br><br>
+      <h5>NOTICE</h5>
+      The directive can get value from:
+      <ul>
+        <li><b>controller property</b> (this include $model variables)</li>
+        <li><b>controller method</b> (this include $fridge functions)</li>
+        <li><b>expressions</b> (binary, ternary, math, concatenation)</li>
+      </ul>
+      <pre style="margin-top:-30px"><code class="hljs language-js">
+// controller property
+dd-text="firstName"   - firstName is the controller property, it can also be model $model.firstname
+dd-text="this.firstName"   - this. will not cause the error
+dd-text="$model.product.name"   - example with reactive $model property
+
+// controller method
+dd-text="printTxt('some string')"  - controller method which returns a string
+dd-style="setStyle() --replace"   - controller method
+dd-html="$fridge.printHtm('some &lt;b&gt;bold txt&lt;/b&gt;')"
+
+// expression
+dd-text="((a + $model.b) * $fridge.x / product.size)"  - math expression
+dd-text="(a &gt; $model.b ? 'YES' : 'NO')" - ternary expression
+dd-class="($model.isConnected === 'yes' ? ['text-green'] : ['']) --toggle" - ternary with class array
+dd-html="(user.first_name + ' ' + user.last_name`)" - string concatenation
+      </code></pre>
+
+
+
+
+      <br><br><br>
+      <h2>GENERAL DIRECTIVES</h2>
+
+      <h4 id="dd-setinitial" class="mt-4">dd-setinitial="<i>controllerProperty [--convertType]</i>"</h4>
+      Get the DOM element value and set the controller property value at the very beginning when controller is executed i.e. when route is opened.
+      <br>This directive can be applied on input, textarea or select tag.
+      <div class="example">
+        EXAMPLE:
+        <br>Take HTML form values and set the initial value of the controller property.
+        <pre><code class="language-html hljs gray-bkg">&lt;input value="bread" dd-setinitial="product"&gt;
+
+// convert data type automatically, for example: '1971' convert to Number, or JSON to Object.
+&lt;input value="1971" dd-setinitial="year --convertType"&gt;
+&lt;input value="{\"name\": \"John Doe\", \"age\": 22}" dd-setinitial="$model.user --convertType"&gt;</code></pre>
+      </div>
+
+
+      <h4 id="dd-elem" class="mt-4">dd-elem="<i>$elemProp</i>"</h4>
+      Transfer the DOM element to the controller property <b>this.$elem</b>.
+      <br>The $elemProp is the property of the this.$elem, for example dd-elem="myElement" &rarr; this.$elem.myElement
+      <div class="example">
+        EXAMPLE:
+        <br>Mark element in the HTML and transfer it to controller.
+        <pre><code class="language-html hljs gray-bkg">&lt;p dd-elem="paragraf"&gt;some text&lt;/p&gt;
+
+// in the controller, fetch it with this.$elem.paragraf
+const elem = this.$elem.paragraf;
+const text = elem.innerText;
+console.log(text); // prints 'some text'</code></pre>
+      </div>
+
+
+
+
+      <br><br><br>
+      <h2>WRITERS</h2>
+
+      <h4 id="dd-text" class="mt-4">
+        dd-text="<i>controllerProperty [--pipe:stringFunction()]</i>"
+        <span class="delimiter">|</span>
+        <br>dd-text="<i>controllerMethod() [--pipe:stringFunction()]</i>"
+        <span class="delimiter">|</span>
+        <br>dd-text="<i>(expression)</i>"
+      </h4>
+      Print pure text in the dd-text element.
+      <br> - The HTML tags will not be interpreted.
+      <br> - Use <b style="color:green">--pipe:stringFunction()</b> to make additional operation on a string. For example <i>dd-text="desc --pipe:slice(0, 5)"</i> will print <i>this.desc.slice(0, 5)</i>
+      <br> - Use simple math operators <b>+ - / * %</b> and round brackets to print math calculations.
+      <br> - Use simple ternary conditions <b style="color:green">condition ? solution 1 : solution2</b>.
+      <div class="example">
+        EXAMPLE:
+        <pre><code class="language-html hljs gray-bkg">dd-text="firstName"   - firstName is the controller property, it can also be model $model.firstname
+dd-text="this.firstName"   - this. will not cause the error
+dd-text="$model.product.name"   - example with reactive model property
+dd-text="$model.product.description --pipe:slice(0, 55)"   - example with pipe
+dd-text="printTxt('some string')"  - controller method which returns a string
+dd-text="((a + $model.b) * $fridge.x / product.size)"  - math expression
+dd-text="(a &gt; $model.b ? 'YES' : 'NO')" - ternary expression</code></pre>
+      </div>
+
+
+      <h4 id="dd-html" class="mt-4">
+        dd-html="<i>controllerProperty [--pipe:stringFunction()]</i>"
+        <span class="delimiter">|</span>
+        <br>dd-html="<i>controllerMethod() [--pipe:stringFunction()]</i>"
+        <span class="delimiter">|</span>
+        <br>dd-html="<i>(expression)</i>"
+      </h4>
+      Embed HTML node in the DOM at a place marked with dd-html attribute.
+      <br> - The HTML tags will be interpreted.
+      <br> - Use <b style="color:green">--pipe:stringFunction()</b> to make additional operation on a string. For example <i>dd-text="sometext --pipe:replace(/a/g, 'A')"</i> will print <i>this.sometext.replace(/a/g, 'A')</i>
+      <div class="example">
+        EXAMPLE:
+        <pre><code class="language-html hljs gray-bkg">dd-html="product"
+dd-html="this.product.name"
+dd-html="$model.product.price"
+dd-html="printHtm('some &lt;b&gt;bold txt&lt;/b&gt;')"
+dd-html="((a + $model.b) * $fridge.x / product.size)"  - math expression
+dd-html="(a &gt; $model.b ? 'YES' : 'NO')" - ternary expression</code></pre>
+      </div>
+
+
+
+      <br><br><br>
+      <h2>ATTRIBUTE MANAGERS</h2>
+
+      <h4 id="dd-value" class="mt-4">
+        dd-value="<i>controllerProperty</i>"
+        <span class="delimiter">|</span>
+        dd-value="<i>controllerMethod()</i>"
+        <span class="delimiter">|</span>
+        dd-value="<i>(expression)</i>"
+      </h4>
+      Take controller property and set the element attribute and DOM property value. It's usually used to set the HTML form element value.
+      <br>The controller property value is automatically converted to string.
+      <br>
+      <div class="example">
+        EXAMPLES:
+        <pre><code class="language-html hljs gray-bkg">&lt;input type="text" dd-value="product"&gt;
+&lt;input type="text" dd-value="setVal()"&gt;
+&lt;input type="number" dd-value="(x > a ? 3 : 5)"&gt;
+
+&lt;textarea dd-value="$model.productDescription"&gt;&lt;/textarea&gt;
+
+&lt;select name="cars" id="cars" dd-value="$model.car"&gt;
+  &lt;option value="BMW"&gt;BMW&lt;/option&gt;
+  &lt;option value="Audi"&gt;Audi&lt;/option&gt;
+  &lt;option value="WV"&gt;WV&lt;/option&gt;
+  &lt;option value="Toyota"&gt;Toyota&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+      </div>
+
+
+      <h4 id="dd-disabled" class="mt-4">
+        dd-disabled="<i>controllerProperty</i>"
+        <span class="delimiter">|</span>
+        dd-disabled="<i>controllerMethod()</i>"
+        <span class="delimiter">|</span>
+        dd-disabled="<i>(expression)</i>"
+      </h4>
+      Disable the HTML element by placing <code>disabled</code> attribute.
+      The condition operators: <b>! !== != === == &gt; &gt;= &lt; &lt;= && ||</b>
+      <br>
+      <div class="example">
+        EXAMPLES:
+        <pre><code class="language-html hljs gray-bkg">dd-disabled="isActive"   - isActive is the controller property, it can also be model $model.isActive
+dd-disabled="this.isActive"   - this. will not cause the error
+dd-disabled="(this.a &lt; 5)" or just dd-disabled="(a &lt; 5)" , also dd-disabled="(!$model.x)" - expression/condition
+dd-disabled="isDisabled()"   - controller method</code></pre>
+      </div>
+
+
+      <h4 id="dd-checked" class="mt-4">
+        dd-checked="<i>controllerProperty</i>"
+        <span class="delimiter">|</span>
+        dd-checked="<i>controllerMethod()</i>"
+        <span class="delimiter">|</span>
+        dd-checked="<i>(expression)</i>"
+      </h4>
+      Set the <code>checked</code> attribute in dependancy of the controller property value. Use it for checkbox or radio input elements only.
+      <br>CHECKBOX &rarr; The controller value should be array of strings
+      <br>RADIO &rarr; The controller value should be a string
+
+
+      <h4 id="dd-selected" class="mt-4">
+        dd-selected="<i>controllerProperty [--multiple]</i>"
+        <span class="delimiter">|</span>
+        dd-selected="<i>controllerMethod() [--multiple]</i>"
+        <span class="delimiter">|</span>
+        dd-selected="<i>(expression)</i>"
+      </h4>
+      Sets the <code>selected</code> attribute in dependancy of the controller property value. Use it for select input element.
+      <br>SELECT-MULTIPLE &rarr; The controller value should be array of strings.
+      <br>SELECT-ONE &rarr; The controller value should be a string.
+      <br>
+      <div class="example">
+        EXAMPLES:
+        <pre><code class="language-html hljs gray-bkg">dd-selected="selectedProducts --multiple"</code></pre>
+      </div>
+
+
+      <h4 id="dd-class" class="mt-4">
+        dd-class="<i>controllerProperty [--add | --remove | --toggle | --replace | --arrange]</i>"
+        <span class="delimiter">|</span>
+        dd-class="<i>controllerMethod() [--add | --remove | --toggle | --replace | --arrange]</i>"
+        <span class="delimiter">|</span>
+        dd-class="<i>(expression) [--add | --remove | --toggle | --replace | --arrange]</i>"
+      </h4>
+      Sets the <code>class</code> attribute with the controller property value.
+      <br>The controller property value should be an array of strings, for example: <code>['red-bold', 'centered-text']</code> when options --add, --remove, --toggle or --replace is used.
+      A plain string is also accepted for a single class, for example: <code>'red-bold'</code> — it is automatically wrapped into an array.
+      <br>The controller property value should be an object when option --arrange is used, for example: <code>{add: ['bg-white'], remove: ['bg-red'], toggle: ['active']}</code>.
+      Each action value inside the arrange object can also be a plain string instead of an array, for example: <code>{add: 'bg-white', remove: ['bg-red']}</code> — mixing strings and arrays is supported.
+      The operations will be executed in order how properties are defined in the object. In this case
+      <code>{add: ['bg-white'], remove: ['bg-red'], toggle: ['active']}</code> the framework will first
+      <code>add</code>, then <code>remove</code>, and finally <code>toggle</code> classes.
+      <br>The option <code>--add</code> will add new classes to existing classes (default).
+      <br>The option <code>--remove</code> will remove classes from existing classes.
+      <br>The option <code>--toggle</code> will toggle classes in existing classes.
+      <br>The option <code>--replace</code> will empty class attribute first, then add new ones.
+      <br>The option <code>--arrange</code> will arrange classes based on the object properties: <code>{add, remove, toggle, replace}</code>.
+      <br>
+      <div class="example">
+        EXAMPLES:
+        <pre><code class="language-html hljs gray-bkg">dd-class="myKlass" - add new classes to existing classes
+dd-class="myKlass --replace" - replace existing classes with new classes</code></pre>
+        <pre><code class="language-html hljs gray-bkg">dd-class="myKlass" - controller property should be array of strings (default --add)
+dd-class="myKlass --remove"
+dd-class="myKlass --toggle"
+dd-class="myKlass --replace"
+dd-class="myArrange --arrange" - controller property should be object {add, remove, toggle}</code></pre>
+
+        <pre><code class="language-js hljs gray-bkg">  // Controller
+  this.myKlass = ['text-red', 'fw-bold'];
+
+  this.myArrange = {
+    add: ['bg-white'],
+    remove: ['bg-danger'],
+    toggle: ['active']
+  };
+
+  // single strings also work inside --arrange
+  this.myArrange2 = {
+    add: 'bg-white',       // auto-wrapped to ['bg-white']
+    remove: ['bg-danger'], // explicit array still works
+    toggle: 'active'
+  };</code></pre>
+
+        <pre><code class="language-html hljs gray-bkg">dd-class="(condition ? ['text-red','fw-bold'] : 'text-green')" - single string is auto-wrapped, no need for array brackets</code></pre>
+        <pre><code class="language-js hljs gray-bkg">  // Both of these are equivalent
+  this.myKlass = 'text-red';       // plain string — auto-wrapped to ['text-red']
+  this.myKlass = ['text-red'];     // explicit array</code></pre>
+      </div>
+
+
+      <h4 id="dd-style" class="mt-4">
+        dd-style="<i>controllerProperty [--replace]</i>"
+        <span class="delimiter">|</span>
+        dd-style="<i>controllerMethod() [--replace]</i>"
+        <span class="delimiter">|</span>
+        dd-style="<i>(expression) [--replace]</i>"
+      </h4>
+      Sets the <code>style</code> attribute with the controller property value. The controller property value should be an object, for example: <code>{'font-size': '25px'}</code>
+      <br>The option <code>--replace</code> will empty style attribute first, then add new ones.
+      <br>
+      <div class="example">
+        EXAMPLES:
+        <pre><code class="language-html hljs gray-bkg">dd-style="myStyle"   - add new styles to existing styles
+dd-style="myStyle --replace"   - replace existing styles with new styles
+dd-style="setStyle() --replace"   - controller method</code></pre>
+      </div>
+
+
+      <h4 id="dd-src" class="mt-4">
+        dd-src="<i>controllerProperty [--&lt;defaultSrc&gt;]</i>"
+        <span class="delimiter">|</span>
+        dd-src="<i>controllerMethod() [--&lt;defaultSrc&gt;]</i>"
+        <span class="delimiter">|</span>
+        dd-src="<i>(expression) [--&lt;defaultSrc&gt;]</i>"
+      </h4>
+      Set the element <code>src</code> attribute.
+      <br>The option should contain default src URL which will be loaded if controllerProperty is undefined.
+      <br>
+      <div class="example">
+        EXAMPLES:
+        <pre><code class="language-html hljs gray-bkg">dd-src="imageURL"
+dd-src="imageURL --https://via.placeholder.com/130"  - if the imageURL is undefined load https://via.placeholder.com/130</code></pre>
+      </div>
+
+
+      <h4 id="dd-label" class="mt-4">
+        dd-label="<i>controllerProperty</i>"
+        <span class="delimiter">|</span>
+        dd-label="<i>controllerMethod()</i>"
+        <span class="delimiter">|</span>
+        dd-label="<i>(expression)</i>"
+      </h4>
+      Set the element <code>label</code> attribute.
+      <br>
+      <div class="example">
+        EXAMPLES:
+        <pre><code class="language-html hljs gray-bkg">dd-label="$model.label"</code></pre>
+      </div>
+
+
+      <h4 id="dd-attr" class="mt-4">
+        dd-attr="<i>controllerProperty [--&lt;attributeName&gt;]</i>"
+        <span class="delimiter">|</span>
+        dd-attr="<i>controllerMethod() [--&lt;attributeName&gt;]</i>"
+        <span class="delimiter">|</span>
+        dd-attr="<i>(expression) [--&lt;attributeName&gt;]</i>"
+      </h4>
+      Sets any attribute with the controller property value. The controller property value should be a string.
+      <br>The option defines the HTML Element attribute name, for example <i>href</i>.
+      <br>
+      <div class="example">
+        EXAMPLES:
+        <pre><code class="language-html hljs gray-bkg">&lt;a href="" dd-attr="$model.myURL --href"&gt;   - sets href in the A tag
+&lt;a href="" dd-attr="setUrl() --href"&gt;</code></pre>
+      </div>
+
+
+      <br><br><br>
+      <h2>SWITCHERS</h2>
+
+      <h4 id="dd-if" class="mt-4">
+        dd-if="<i>controllerProperty</i>"
+        <span class="delimiter">|</span>
+        dd-if="<i>controllerMethod()</i>"
+        <span class="delimiter">|</span>
+        dd-if="<i>(expression)</i>"
+      </h4>
+      Hide element on falsy value by setting <code>style="display: none"</code> or show it by removing it.
+      <br>If <b>dd-elseif</b> and <b>dd-else</b> are used as siblings to main <b>dd-if</b> element it will create a dd-if group of elements.
+      <br>The condition operators: <b>! !== != === == &gt; &gt;= &lt; &lt;= && ||</b>
+      <div class="example">
+        EXAMPLE:
+        <pre><code class="language-html hljs gray-bkg">dd-if="myBool" ; dd-else
+dd-if="condition('if')" ; dd-elseif="condition('elseif')" ; dd-else
+dd-if="($model.a !== 'something')"
+dd-if="(!$model.companies[0].opened)"
+dd-if="(!!$model.companies[0].opened)"  or just  dd-if="($model.companies[0].opened)"
+
+&lt;span&gt;
+  &lt;b dd-if="condition('if')"&gt;2&lt;/b&gt;
+  &lt;b dd-elseif="condition('elseif')"&gt;5&lt;/b&gt;
+  &lt;b dd-else&gt;not 2, not 5&lt;/b&gt;
+&lt;/span&gt;</code></pre>
+      </div>
+
+
+      <h4 id="dd-visible" class="mt-4">
+        dd-visible="<i>controllerProperty</i>"
+        <span class="delimiter">|</span>
+        dd-visible="<i>controllerMethod()</i>"
+        <span class="delimiter">|</span>
+        dd-visible="<i>(expression)</i>"
+      </h4>
+      Show or hide the HTML element by setting <code>style="visibility:'visible' | 'hidden'"</code>.
+      <br>The condition operators: <b>! !== != === == &gt; &gt;= &lt; &lt;= && ||</b>
+      <br>
+      <div class="example">
+        EXAMPLES:
+        <pre><code class="language-html hljs gray-bkg">dd-visible="isActive"   - isActive is the controller property, it can also be model $model.isActive
+dd-visible="this.$model.isActive"   - this. will not cause the error
+dd-visible="isVisible()"   - controller method
+dd-visible="($model.a !== 'something')"   - expression/condition</code></pre>
+      </div>
+
+
+      <h4 id="dd-readonly" class="mt-4">
+        dd-readonly="<i>controllerProperty</i>"
+        <span class="delimiter">|</span>
+        dd-readonly="<i>controllerMethod()</i>"
+        <span class="delimiter">|</span>
+        dd-readonly="<i>(expression)</i>"
+      </h4>
+      Toggle the <code>readonly</code> attribute on the HTML element. Truthy value sets the element as read-only.
+      <div class="example">
+        EXAMPLES:
+        <pre><code class="language-html hljs gray-bkg">dd-readonly="isReadonly"
+dd-readonly="$model.formLocked"
+dd-readonly="(!$model.isEditable)"</code></pre>
+      </div>
+
+
+      <h4 id="dd-required" class="mt-4">
+        dd-required="<i>controllerProperty</i>"
+        <span class="delimiter">|</span>
+        dd-required="<i>controllerMethod()</i>"
+        <span class="delimiter">|</span>
+        dd-required="<i>(expression)</i>"
+      </h4>
+      Toggle the <code>required</code> attribute on an input element. Truthy value marks the field as required for form validation.
+      <div class="example">
+        EXAMPLES:
+        <pre><code class="language-html hljs gray-bkg">dd-required="isRequired"
+dd-required="$model.fieldRequired"
+dd-required="(!!$model.requireAll)"</code></pre>
+      </div>
+
+
+      <h4 id="dd-placeholder" class="mt-4">
+        dd-placeholder="<i>controllerProperty</i>"
+        <span class="delimiter">|</span>
+        dd-placeholder="<i>controllerMethod()</i>"
+      </h4>
+      Set the <code>placeholder</code> attribute on an input or textarea element.
+      <div class="example">
+        EXAMPLES:
+        <pre><code class="language-html hljs gray-bkg">dd-placeholder="$model.inputHint"
+dd-placeholder="getPlaceholder()"</code></pre>
+      </div>
+
+
+      <h4 id="dd-title" class="mt-4">
+        dd-title="<i>controllerProperty</i>"
+        <span class="delimiter">|</span>
+        dd-title="<i>controllerMethod()</i>"
+      </h4>
+      Set the <code>title</code> (tooltip) attribute on any HTML element.
+      <div class="example">
+        EXAMPLES:
+        <pre><code class="language-html hljs gray-bkg">dd-title="$model.tooltipText"
+dd-title="getTooltip()"</code></pre>
+      </div>
+
+
+      <h4 id="dd-data" class="mt-4">
+        dd-data="<i>controllerProperty [--&lt;dataName&gt;]</i>"
+        <span class="delimiter">|</span>
+        dd-data="<i>controllerMethod() [--&lt;dataName&gt;]</i>"
+      </h4>
+      Sets a <code>data-*</code> attribute with the controller property value. The option suffix is the data attribute name <b>without</b> the <code>data-</code> prefix.
+      <div class="example">
+        EXAMPLES:
+        <pre><code class="language-html hljs gray-bkg">dd-data="$model.productId --product-id"   &lt;!-- sets data-product-id --&gt;
+dd-data="$model.userId --user-id"         &lt;!-- sets data-user-id --&gt;</code></pre>
+      </div>
+
+
+      <h4 id="dd-min" class="mt-4">
+        dd-min="<i>controllerProperty</i>"
+        <span class="delimiter">|</span>
+        dd-min="<i>controllerMethod()</i>"
+      </h4>
+      Set the <code>min</code> attribute on <code>input[type=number]</code>, <code>input[type=range]</code> or <code>input[type=date]</code>.
+      <div class="example">
+        EXAMPLES:
+        <pre><code class="language-html hljs gray-bkg">dd-min="$model.limits.min"
+dd-min="getMin()"</code></pre>
+      </div>
+
+
+      <h4 id="dd-max" class="mt-4">
+        dd-max="<i>controllerProperty</i>"
+        <span class="delimiter">|</span>
+        dd-max="<i>controllerMethod()</i>"
+      </h4>
+      Set the <code>max</code> attribute on <code>input[type=number]</code>, <code>input[type=range]</code> or <code>input[type=date]</code>.
+      <div class="example">
+        EXAMPLES:
+        <pre><code class="language-html hljs gray-bkg">dd-max="$model.limits.max"
+dd-max="getMax()"</code></pre>
+      </div>
+
+
+      <br><br>
+      <h2 id="stackblitz-examples" class="mt-5">Stackblitz Examples</h2>
+      <ul>
+        <!-- general directives -->
+        <li><a href="https://stackblitz.com/edit/dodo-examples?file=src%2Fviews%2Fpages%2Fdd%2Fdd-setinitial.html,src%2Fcontrollers%2Fdd%2FDdSetinitialCtrl.js" target="_blank">dd-setinitial</a> - set controller value from the element value</li>
+        <li><a href="https://stackblitz.com/edit/dodo-examples?file=src%2Fviews%2Fpages%2Fdd%2Fdd-elem.html,src%2Fcontrollers%2Fdd%2FDdElemCtrl.js" target="_blank">dd-elem</a> - pick up the DOM element</li>
+
+        <!-- writers -->
+        <li class="mt-3"><a href="https://stackblitz.com/edit/dodo-examples?file=src%2Fviews%2Fpages%2Fdd%2Fdd-text.html,src%2Fcontrollers%2Fdd%2FDdTextCtrl.js" target="_blank">dd-text</a> - print text defined in the controller property</li>
+        <li><a href="https://stackblitz.com/edit/dodo-examples?file=src%2Fviews%2Fpages%2Fdd%2Fdd-text-method.html,src%2Fcontrollers%2Fdd%2FDdTextMethodCtrl.js" target="_blank">dd-text meth</a> - print text returned from the controller method</li>
+        <li><a href="https://stackblitz.com/edit/dodo-examples?file=src%2Fviews%2Fpages%2Fdd%2Fdd-text-math.html,src%2Fcontrollers%2Fdd%2FDdTextMathCtrl.js" target="_blank">dd-text math</a> - print simple math calculations</li>
+        <li><a href="https://stackblitz.com/edit/dodo-examples?file=src%2Fviews%2Fpages%2Fdd%2Fdd-text-each.html,src%2Fcontrollers%2Fdd%2FDdTextEachCtrl.js" target="_blank">dd-text dd-each</a> - dd-text within dd-each</li>
+        <li><a href="https://stackblitz.com/edit/dodo-examples?file=src%2Fviews%2Fpages%2Fdd%2Fdd-html.html,src%2Fcontrollers%2Fdd%2FDdHtmlCtrl.js" target="_blank">dd-html</a> - embed HTML in the DOM</li>
+
+        <!-- attributers -->
+        <li class="mt-3"><a href="https://stackblitz.com/edit/dodo-examples?file=src%2Fviews%2Fpages%2Fdd%2Fdd-if.html,src%2Fcontrollers%2Fdd%2FDdIfCtrl.js" target="_blank">dd-if , dd-elseif , dd-else</a> - create element when the if statement is truthy</li>
+        <li><a href="https://stackblitz.com/edit/dodo-examples?file=src%2Fviews%2Fpages%2Fdd%2Fdd-if-expression.html,src%2Fcontrollers%2Fdd%2FDdIfExpressionCtrl.js" target="_blank">dd-if expression</a> - if with condition within expression, dd-if="($model.a &gt; 6)"</li>
+        <li><a href="https://stackblitz.com/edit/dodo-examples?file=src%2Fviews%2Fpages%2Fdd%2Fdd-if-groups.html,src%2Fcontrollers%2Fdd%2FDdIfGroupsCtrl.js" target="_blank">dd-if groups</a> - two if groups within same parent element</li>
+        <li><a href="https://stackblitz.com/edit/dodo-examples?file=src%2Fviews%2Fpages%2Fdd%2Fdd-if-nested.html,src%2Fcontrollers%2Fdd%2FDdIfNestedCtrl.js" target="_blank">dd-if (nested)</a> - nest one if in another if element</li>
+
+        <li class="mt-3"><a href="https://stackblitz.com/edit/dodo-examples?file=src%2Fviews%2Fpages%2Fdd%2Fdd-visible.html,src%2Fcontrollers%2Fdd%2FDdVisibleCtrl.js" target="_blank">dd-visible</a> - show/hide HTML elements with visibility:visible|hidden CSS property</li>
+
+        <li class="mt-3"><a href="https://stackblitz.com/edit/dodo-examples?file=src%2Fviews%2Fpages%2Fdd%2Fdd-value.html,src%2Fcontrollers%2Fdd%2FDdValueCtrl.js" target="_blank">dd-value</a> - set element value from controller property value</li>
+        <li><a href="https://stackblitz.com/edit/dodo-examples?file=src%2Fviews%2Fpages%2Fdd%2Fdd-disabled.html,src%2Fcontrollers%2Fdd%2FDdDisabledCtrl.js" target="_blank">dd-disabled</a> - disable the element</li>
+        <li><a href="https://stackblitz.com/edit/dodo-examples?file=src%2Fviews%2Fpages%2Fdd%2Fdd-checked-checkboxes.html,src%2Fcontrollers%2Fdd%2FDdCheckedCheckboxesCtrl.js" target="_blank">dd-checked (checkboxes)</a> - check the checkboxes with controller property</li>
+        <li><a href="https://stackblitz.com/edit/dodo-examples?file=src%2Fviews%2Fpages%2Fdd%2Fdd-checked-radios.html,src%2Fcontrollers%2Fdd%2FDdCheckedRadiosCtrl.js" target="_blank">dd-checked (radios)</a> - check the radios with controller property</li>
+        <li><a href="https://stackblitz.com/edit/dodo-examples?file=src%2Fviews%2Fpages%2Fdd%2Fdd-selected.html,src%2Fcontrollers%2Fdd%2FDdSelectedCtrl.js" target="_blank">dd-selected</a> - set selected attribute for select-one and select-multiple</li>
+        <li><a href="https://stackblitz.com/edit/dodo-examples?file=src%2Fviews%2Fpages%2Fdd%2Fdd-class.html,src%2Fcontrollers%2Fdd%2FDdClassCtrl.js" target="_blank">dd-class</a> - change class attribute</li>
+        <li><a href="https://stackblitz.com/edit/dodo-examples?file=src%2Fviews%2Fpages%2Fdd%2Fdd-style.html,src%2Fcontrollers%2Fdd%2FDdStyleCtrl.js" target="_blank">dd-style</a> - change style attribute</li>
+        <li><a href="https://stackblitz.com/edit/dodo-examples?file=src%2Fviews%2Fpages%2Fdd%2Fdd-src.html,src%2Fcontrollers%2Fdd%2FDdSrcCtrl.js" target="_blank">dd-src</a> - set src attribute</li>
+        <li><a href="https://stackblitz.com/edit/dodo-examples?file=src%2Fviews%2Fpages%2Fdd%2Fdd-attr.html,src%2Fcontrollers%2Fdd%2FDdAttrCtrl.js" target="_blank">dd-attr</a> - set any element attribute</li>
+      </ul>
+
+    </div>
+  </div>
+
+
+  <!-- menu -->
+  <div class="col-2">
+    <div id="api-menu" class="d-none d-sm-block">
+      <ul>
+        <li><a href="#instance">Instance</a></li>
+        <li><a href="#properties">Properties</a></li>
+        <li>
+          Directives
+          <ul>
+            <li><a href="#dd-setinitial">dd-setinitial</a></li>
+            <li><a href="#dd-elem">dd-elem</a></li>
+
+            <li><a href="#dd-text">dd-text</a></li>
+            <li><a href="#dd-html">dd-html</a></li>
+
+            <li><a href="#dd-value">dd-value</a></li>
+            <li><a href="#dd-disabled">dd-disabled</a></li>
+            <li><a href="#dd-checked">dd-checked</a></li>
+            <li><a href="#dd-selected">dd-selected</a></li>
+            <li><a href="#dd-class">dd-class</a></li>
+            <li><a href="#dd-style">dd-style</a></li>
+            <li><a href="#dd-src">dd-src</a></li>
+            <li><a href="#dd-label">dd-label</a></li>
+            <li><a href="#dd-attr">dd-attr</a></li>
+
+            <li><a href="#dd-if">dd-if</a></li>
+            <li><a href="#dd-visible">dd-visible</a></li>
+            <li><a href="#dd-readonly">dd-readonly</a></li>
+            <li><a href="#dd-required">dd-required</a></li>
+            <li><a href="#dd-placeholder">dd-placeholder</a></li>
+            <li><a href="#dd-title">dd-title</a></li>
+            <li><a href="#dd-data">dd-data</a></li>
+            <li><a href="#dd-min">dd-min</a></li>
+            <li><a href="#dd-max">dd-max</a></li>
+          </ul>
+        </li>
+        <li><a href="#stackblitz-examples">Stackblitz Examples</a></li>
+      </ul>
+    </div>
+  </div>
+
+</div>

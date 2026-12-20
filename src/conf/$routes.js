@@ -1,5 +1,6 @@
 import HomeCtrl from '../controllers/HomeCtrl.js';
 import NotfoundCtrl from '../controllers/NotfoundCtrl.js';
+import $routes_api_v1_5 from './$routes_api_v1_5.js';
 import TutorialIndexCtrl from '../controllers/tutorial/TutorialIndexCtrl.js';
 import TutorialCh01Ctrl from '../controllers/tutorial/TutorialCh01Ctrl.js';
 import TutorialCh02Ctrl from '../controllers/tutorial/TutorialCh02Ctrl.js';
@@ -26,6 +27,8 @@ const $routes = [
   ['when', '/tutorial/corelib',        TutorialCh09Ctrl],
   ['when', '/tutorial/todo-example',   TutorialCh10Ctrl],
   ['notfound', NotfoundCtrl],
+
+  ...$routes_api_v1_5,
 ];
 
 export { $routes };

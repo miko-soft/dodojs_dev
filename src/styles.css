@@ -59,6 +59,11 @@ a:hover {
   font-weight: 700;
   font-size: 1.3rem;
   letter-spacing: 0.03em;
+  text-decoration: none;
+}
+
+.dodo-navbar .navbar-brand:hover {
+  text-decoration: none;
 }
 
 .dodo-navbar .navbar-brand .brand-logo {

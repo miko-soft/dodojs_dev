@@ -1,0 +1,189 @@
+<div class="row mt-5" id="api-reference">
+
+  <!-- API Content -->
+  <div class="col-12 col-sm-9">
+    <div id="api-content">
+      <h2 style="color:maroon;float:right;">v1.5</h2>
+      <h1>AppOne</h1>
+      <p style="color:Navy">The one route i.e. one controller app. Use this class to start an application that doesn't require routing, such as a browser extension.</p>
+
+      <i class="desc">class AppOne &rarr; <a href="https://github.com/miko-soft/dodo/blob/master/core/AppOne.js" target="_blank"><b>AppOne.js</b></a></i>
+
+      <h2 id="instance" class="mt-5">Instance</h2>
+      To start the app create an object instance.
+      <pre><code class="hljs language-js">const appOne = new AppOne(appName);</code></pre>
+
+      <h2 id="properties" class="mt-5">Properties</h2>
+      The <b>appOne</b> instance properties are:
+      <div class="table-responsive">
+        <table id="proptable" class="table">
+          <tr>
+            <th>Property</th>
+            <th>Description</th>
+            <th>Type</th>
+            <th>Default</th>
+          </tr>
+          <tr>
+            <td>$appName</td>
+            <td>The application name. It defines the window property. For example if $appName='myApp' then <b style="color:orangered">window.myApp</b></td>
+            <td>string</td>
+            <td>dodoApp</td>
+          </tr>
+          <tr>
+            <td>$debugOpts</td>
+            <td>Debugger options. Set specific option to <code>true</code> if you want to see the debugging messages.
+              <a href="https://github.com/miko-soft/dodo/blob/master/core/conf/%24debugOpts.js" target="_blank">See all options.</a>
+            </td>
+            <td>object</td>
+            <td>{...}</td>
+          </tr>
+          <tr>
+            <td>ctrls</td>
+            <td>A collection of all controllers. This makes possible to use a controller's methods inside another controller.</td>
+            <td>object</td>
+            <td>{}</td>
+          </tr>
+          <tr>
+            <td>ctrlConstants</td>
+            <td>
+              A controller constants which will not be deleted when one controller is replaced by another controller (when route is changed).
+              <br><code>{$appName, $fridge, $httpClient, $auth, $debugOpts,   $model, $modeler,   $dd}</code>
+            </td>
+            <td>object</td>
+            <td>{...}</td>
+          </tr>
+        </table>
+      </div>
+
+
+      <h2 id="methods" class="mt-5">Methods</h2>
+
+      <h4 id="httpClient" class="mt-4">httpClient(<i>$httpClient</i>) <small>:AppOne</small></h4>
+      Set the $httpClient property in all controllers. It can be called with <code>this.$httpClient</code> in the controller.
+      <br>The HTTP client is used for certain API calls.
+      <br>
+      <ul>
+        ARGUMENTS:
+        <li><b>$httpClient <small>:object</small></b> - the http client object</li>
+      </ul>
+      <div class="example">
+        EXAMPLE:
+        <br>An app needs HTTP client in the controllers to fetch the JSON from API.
+        <pre><code class="language-js hljs gray-bkg">
+// src/const/$httpClient.js
+=========================
+import { corelib } from '@mikosoft/dodo';
+
+// default HTTP client
+const opts = {
+  encodeURI: true,
+  timeout: 21000,
+  responseType: '', // 'blob' for file download (https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest/responseType)
+  retry: 0,
+  retryDelay: 1300,
+  maxRedirects: 0,
+  headers: {}
+};
+const $httpClient = new corelib.HTTPClient(opts);
+
+export default $httpClient;
+
+
+// src/app.js
+=========================
+import { AppOne } from '@mikosoft/dodo';
+import $httpClient from './conf/httpClient.js';
+import SomeCtrl from './controllers/SomeCtrl.js';
+const appOne = new AppOne('myApp');
+appOne
+    .httpClient($httpClient)
+    .controller(SomeCtrl);</code></pre>
+
+        Now <code>this.$httpClient</code> is injected in the controller and can be used to call the API.
+
+        <pre><code class="language-js hljs gray-bkg">// src/controllers/SomeCtrl.js
+=============================
+import { Controller } from '@mikosoft/dodo';
+
+export default class SomeCtrl extends Controller {
+  async __init() {
+    const answer = await this.$httpClient.askJSON('https://jsonplaceholder.typicode.com/posts/1');
+  }
+}</code></pre>
+
+      </div>
+
+
+      <h4 id="debug" class="mt-4">debug(<i>$debugOpts</i>) <small>:AppOne</small></h4>
+      Set the debug options.
+      <br>
+      <ul>
+        ARGUMENTS:
+        <li><b>$debugOpts <small>:object</small></b> - debugger options - <a href="https://github.com/miko-soft/dodo/blob/master/core/conf/%24debugOpts.js" target="_blank">see all options</a></li>
+      </ul>
+      <div class="example">
+        EXAMPLE:
+        <pre><code class="language-javascript hljs gray-bkg">import { $httpClient, $debugOpts } from './conf/index.js';
+const appOne = new AppOne('myApp');
+appOne
+  .httpClient($httpClient)
+  .debug($debugOpts)
+  .controller(SomeCtrl);</code></pre>
+      </div>
+
+
+      <h4 id="i18n" class="mt-4">i18n(<i>$i18n</i>) <small>:AppOne</small></h4>
+      Set the global <b style="color:maroon">window.&lt;appName&gt;.i18n</b> property, which is used in the <i>View.loadI18n(langCode)</i> method.
+      <br>The language object $i18n can be loaded from various sources such as databases, files, browser storage, etc.
+      <br>It is not saved in the controller object to keep it as small as possible. The language $i18n object can be large and significantly increase the size of the controller object.
+      <br>
+      <ul>
+        ARGUMENTS:
+        <li><b>$i18n <small>:object</small></b> - object with language translations, for example {de: {common: {USERNAME: 'Nutzername'}, home: {TITLE: 'Startseite', LOGIN: 'Anmeldung'}}}</li>
+      </ul>
+
+
+
+      <h4 id="controller" class="mt-4">controller(<i>Ctrl</i>) <small>:void</small></h4>
+      Define and execute the app's controller. This will be the sole controller used in the application.
+      <br><i>In App.js, this is equivalent to the `route()` and `listen()` methods.</i>
+      <br>
+      <ul>
+        ARGUMENTS:
+        <li><b>Ctrl <small>:Class</small></b> - the controller class</li>
+      </ul>
+      <div class="example">
+        EXAMPLE:
+        <br>This is the simplest example
+        <pre><code class="language-javascript hljs gray-bkg">import HomeCtrl from './controllers/HomeCtrl.js';
+const appOne = new AppOne('myAppOne');
+appOne.controller(HomeCtrl); // execute the home controller</code></pre>
+      </div>
+
+
+
+
+    </div>
+  </div>
+
+
+  <!-- menu -->
+  <div class="col-3">
+    <div id="api-menu" class="d-none d-sm-block">
+      <ul>
+        <li><a href="#instance">Instance</a></li>
+        <li><a href="#properties">Properties</a></li>
+        <li>
+          Methods
+          <ul>
+            <li><a href="#httpClient">httpClient()</a></li>
+            <li><a href="#debug">debug()</a></li>
+            <li><a href="#i18n">i18n()</a></li>
+            <li><a href="#controller">controller()</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+</div>

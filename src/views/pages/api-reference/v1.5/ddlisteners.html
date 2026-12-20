@@ -1,0 +1,259 @@
+<div class="row mt-5" id="api-reference">
+
+  <!-- API Content -->
+  <div class="col-12 col-sm-9">
+    <div id="api-content">
+      <h2 style="color:maroon;float:right;">v1.5</h2>
+      <h1>DdListeners</h1>
+      <i class="desc">class DdListeners extends Aux &rarr; file: <a href="https://github.com/miko-soft/dodo/blob/master/core/mvc/DdListeners.js" target="_blank"><b>mvc/DdListeners.js</b></a></i>
+
+      <p class="mt-3">
+        The class DdListeners contains methods for parsing HTML elements with dd- attributes (directives).
+        The parsed elements get attached listeners for DOM Events like click, keyup, change.
+      </p>
+
+      <h2 id="instance" class="mt-5">Instance</h2>
+      The ddlisteners instance is created in App.routes() method when controller is instantiated.
+
+      <h2 id="properties" class="mt-5">Properties</h2>
+      <i>No properties associated with DdListeners class</i>
+
+
+
+      <br><br>
+      <h2 id="directives" class="mt-5">Directives</h2>
+
+
+      <h4 id="dd-href" class="mt-4">
+        dd-href
+        <span class="delimiter">|</span>
+        dd-href="<i>controllerProperty</i>"
+      </h4>
+      Href listener which changes the URL (browser history states).
+      <br> When <b>dd-href</b> is used with no attribute value the app will take URL from <b>href</b> attribute.
+      <br>NOTICE: The click on dd-href element will destroy current controller i.e. DdListeners.ddUNLISTEN() will be invoked.
+      <div class="example">
+        EXAMPLE:
+        <pre><code class="language-html hljs gray-bkg">&lt;a href="/product/12" dd-href&gt;Product 12&lt;/a&gt; - when link is hovered the URL will be shown in browser status bar
+
+&lt;a href="" dd-href="/product/12"&gt;Product 12&lt;/a&gt;</code></pre>
+      </div>
+
+
+      <br><br><br>
+      <h2>CONTROLLER PROPERTY CHANGERS</h2>
+
+
+      <h4 id="dd-set" class="mt-4">dd-set="<i>controllerProperty [--convertType]</i>"</h4>
+      Get the value from HTML form elements like INPUT, SELECT, TEXTAREA and when value is changed ("input" event) set the controller property.
+      <br>It's similar to dd-change where controller method is executed on the "input" event.
+      <br> If <code>this.$model</code> is set then the HTML will be rendered.
+      <br>The <code>--convertType</code> option will automatically convert the element value from string to certain type,
+      for example: "5" (string) &rarr; 5 (number) or "true" (string) &rarr; true (boolean)
+      <div class="example">
+        EXAMPLES:
+        <pre><code class="language-html hljs gray-bkg">&lt;input dd-set="myPet"&gt;
+&lt;select dd-set="$model.age --convertType"&gt;
+&lt;select dd-set="$model.user[{{ this.id }}]"&gt;   - mustache in the controller property name definition</code></pre>
+      </div>
+
+
+      <h4 id="dd-model" class="mt-4">dd-model="<i>controllerProperty [--convertType]</i>"</h4>
+      Bind controller property and value of the view elements like INPUT, SELECT, TEXTAREA, ...etc in both directions.
+      <br>When view is updated the controller property will be updated and when controller property is updated the view will be updated.
+      <br>This is a shortcut of dd-set and dd-value where $model is used, for example <code>&lt;input type="text" dd-value="$model.product" dd-set="$model.product"&gt;</code>
+      is <code>&lt;input type="text" dd-model="$model.product"&gt;</code>
+      <br>If <b>$model</b> is omitted it will be automatically added. For example <i>dd-model="var"</i> is same as <i>dd-model="$model.var"</i>
+      <br>The <code>--convertType</code> option will automatically convert the element value from string to certain type,
+      for example: '{"a": 12}' (string) &rarr; {a: 12} (object)
+      <div class="example">
+        EXAMPLES:
+        <pre><code class="language-html hljs gray-bkg">dd-model="$model.product.name"   - will not convert the value type
+dd-model="$model.product.price --convertType"    - will convert price to number</code></pre>
+      </div>
+
+
+      <br><br><br>
+      <h2>CONTROLLER METHOD INVOKERS</h2>
+
+      <h4 id="dd-click" class="mt-4">dd-click="<i>controllerMethod [--preventDefault]</i>"</h4>
+      Listen for click and execute the function i.e. controller method.
+      <br>Option <code>--preventDefault</code> is usually used to block link to be opened.
+      <div class="example">
+        EXAMPLES:
+        <pre><code class="language-html hljs gray-bkg">&lt;button dd-click="myFunc()"&gt;CLICK ME&lt;/button&gt;
+
+&lt;button dd-click="(alert('some alert'))"&gt;ALERT ME&lt;/button&gt;</code></pre>
+      </div>
+
+
+
+      <h4 id="dd-enter" class="mt-4">dd-enter="<i>controllerMethod() [--preventDefault]</i>"</h4>
+      Parse the "dd-enter" attribute. Listen for the keyup/enter event (<i>when ENTER key is pressed</i>) on certain element and execute the controller method or expression.
+      <br>Option <code>--preventDefault</code> is usually used to block a HTML form execution.
+      <div class="example">
+        EXAMPLES:
+        <pre><code class="language-html hljs gray-bkg">&lt;input type="text" dd-enter="myFunc()"&gt;   - it will execute myFunc on Enter
+
+&lt;input type="text" dd-enter="(alert('some txt')) --preventDefault"&gt;</code></pre>
+      </div>
+
+
+
+      <h4 id="dd-keyup" class="mt-4">dd-keyup="<i>controllerMethod() [--&lt;keyCode&gt;] [--delay:&lt;ms&gt;]</i>"</h4>
+      Parse the "dd-keyup" attribute. Listen for the keyup event on certain element and execute the controller method or expression.
+      <br>Option <code>--keyCode</code> defines the keyboard code. Attach the keyup event only to certain key code, for example --enter, --space, --tab.
+      <br>Option <code>--delay:ms</code> debounces execution: the method is called only after the user stops typing for the given number of milliseconds. Each new keystroke resets the timer. Both options can be combined.
+      <div class="example">
+        EXAMPLES:
+        <pre><code class="language-html hljs gray-bkg">&lt;input type="text" dd-keyup="myFunc()"&gt;   - execute myFunc on every key
+
+&lt;input type="text" dd-keyup="myFunc() --enter"&gt;   - execute myFunc on Enter only
+
+&lt;input type="text" dd-keyup="myFunc() --delay:5000"&gt;   - execute myFunc 5s after user stops typing
+
+&lt;input type="text" dd-keyup="myFunc() --enter --delay:1000"&gt;   - execute myFunc 1s after Enter is released</code></pre>
+      </div>
+
+
+      <h4 id="dd-change" class="mt-4">dd-change="<i>controllerMethod()</i>"</h4>
+      Listen for HTML element value change (HTML form elements) and execute the controller method or expression.
+      <div class="example">
+        EXAMPLES:
+        <pre><code class="language-html hljs gray-bkg">&lt;select dd-change="myFunc()"&gt;&lt;/select&gt;</code></pre>
+      </div>
+
+
+      <h4 id="dd-evt" class="mt-4">dd-evt="<i>controllerMethod1() --eventName1 && controllerMethod2() --eventName2 && ...</i>"</h4>
+      Listen for specific event and execute the controller method or JS expression. A complex event executions can be made by chaining multiple commands.
+      <div class="example">
+        EXAMPLES:
+        <pre><code class="language-html hljs gray-bkg"> dd-evt="myFunc($element, $event, 25, 'some text') --mouseenter"  - $element and $event are the DOM objects of the dd-evt element</code></pre>
+        <pre><code  class="language-js hljs gray-bkg">#### view ####
+  &lt;span style="font-weight:bold" dd-evt="
+  runEVT($element, $event, 'red') --mouseenter &&
+  runEVT($element, $event, 'green') --mouseleave &&
+  runEVT($element, $event, 'blue') --click
+  "&gt;mouseenter, mouseleave and click this text&lt;/span&gt;
+
+
+#### controller ####
+export default class DdEvtCtrl extends Controller {
+
+  constructor(app) {
+    super();
+  }
+
+  // change text color on mouseover and click
+  runEVT(elem, evt, color) {
+    elem.style.color = color;
+  }
+
+}
+        </code></pre>
+      </div>
+
+
+      <br><br><br>
+      <h2>ADVANCED LISTENERS <small>(new in v1.5)</small></h2>
+
+      <h4 id="dd-outclick" class="mt-4">dd-outclick="<i>controllerMethod()</i>" <span class="badge bg-success ms-2" style="font-size:0.6em">NEW in v1.5</span></h4>
+      Fire the controller method when the user clicks <b>outside</b> the element.
+      <br>Commonly used for closing dropdowns, modals, and tooltips.
+      <div class="example">
+        EXAMPLE:
+        <pre><code class="language-html hljs gray-bkg">&lt;div class="dropdown" dd-outclick="closeDropdown()"&gt;
+  &lt;button dd-click="toggleDropdown()"&gt;Open&lt;/button&gt;
+  &lt;ul dd-if="$model.isOpen"&gt;
+    &lt;li&gt;Item 1&lt;/li&gt;
+    &lt;li&gt;Item 2&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;</code></pre>
+        <pre><code class="language-javascript hljs gray-bkg">toggleDropdown() { this.$model.isOpen = !this.$model.isOpen; }
+closeDropdown()  { this.$model.isOpen = false; }</code></pre>
+      </div>
+
+
+      <h4 id="dd-intersect" class="mt-4">dd-intersect="<i>controllerMethod()</i>" <span class="badge bg-success ms-2" style="font-size:0.6em">NEW in v1.5</span></h4>
+      Fire the controller method when the element <b>enters the viewport</b> (uses <a href="https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API" target="_blank">IntersectionObserver</a>).
+      <br>Ideal for lazy-loading images, triggering scroll animations, and infinite scroll.
+      <div class="example">
+        EXAMPLE:
+        <pre><code class="language-html hljs gray-bkg">&lt;div dd-intersect="loadSection()"&gt;
+  &lt;!-- content loaded lazily when scrolled into view --&gt;
+&lt;/div&gt;
+
+&lt;img dd-intersect="lazyLoadImage()" data-src="/img/photo.jpg" src="/img/placeholder.jpg"&gt;</code></pre>
+        <pre><code class="language-javascript hljs gray-bkg">loadSection() { /* fetch and render content */ }
+lazyLoadImage(evt) {
+  const img = evt.target;
+  img.src = img.dataset.src;
+}</code></pre>
+      </div>
+
+
+      <h4 id="dd-swipe" class="mt-4">dd-swipe="<i>controllerMethod() [--left | --right | --up | --down]</i>" <span class="badge bg-success ms-2" style="font-size:0.6em">NEW in v1.5</span></h4>
+      Fire the controller method on a <b>touch swipe</b> gesture. Use the optional direction filter to respond only to a specific swipe direction.
+      <br>Useful for carousels, side drawers, and swipe-to-dismiss interactions.
+      <div class="example">
+        EXAMPLE:
+        <pre><code class="language-html hljs gray-bkg">&lt;div class="carousel" dd-swipe="onSwipe() --left"&gt; ... &lt;/div&gt;
+&lt;div class="carousel" dd-swipe="onSwipe() --right"&gt; ... &lt;/div&gt;
+
+&lt;!-- handle all directions in one method --&gt;
+&lt;div dd-swipe="handleSwipe($event)"&gt; ... &lt;/div&gt;</code></pre>
+        <pre><code class="language-javascript hljs gray-bkg">onSwipe() { this.nextSlide(); }
+handleSwipe(evt) {
+  if (evt.detail.direction === 'left')  this.nextSlide();
+  if (evt.detail.direction === 'right') this.prevSlide();
+}</code></pre>
+      </div>
+
+
+      <br><br>
+      <h2 id="stackblitz-examples" class="mt-5">Stackblitz Examples</h2>
+      <ul>
+        <li><a href="https://stackblitz.com/edit/dodo-examples?file=src%2Fviews%2Fpages%2FddListeners%2Fdd-href.html,src%2Fcontrollers%2FddListeners%2FDdHrefCtrl.js" target="_blank">dd-href</a> - link to another page</li>
+        <li><a href="https://stackblitz.com/edit/dodo-examples?file=src%2Fviews%2Fpages%2FddListeners%2Fdd-click.html,src%2Fcontrollers%2FddListeners%2FDdClickCtrl.js" target="_blank">dd-click</a> - click event listener</li>
+        <li><a href="https://stackblitz.com/edit/dodo-examples?file=src%2Fviews%2Fpages%2FddListeners%2Fdd-keyup.html,src%2Fcontrollers%2FddListeners%2FDdKeyupCtrl.js" target="_blank">dd-keyup</a> - keyup event listener</li>
+        <li><a href="https://stackblitz.com/edit/dodo-examples?file=src%2Fviews%2Fpages%2FddListeners%2Fdd-change.html,src%2Fcontrollers%2FddListeners%2FDdChangeCtrl.js" target="_blank">dd-change</a> - change event listener</li>
+        <li><a href="https://stackblitz.com/edit/dodo-examples?file=src%2Fviews%2Fpages%2FddListeners%2Fdd-evt.html,src%2Fcontrollers%2FddListeners%2FDdEvtCtrl.js" target="_blank">dd-evt</a> - chain any event listener</li>
+        <li><a href="https://stackblitz.com/edit/dodo-examples?file=src%2Fviews%2Fpages%2FddListeners%2Fdd-set.html,src%2Fcontrollers%2FddListeners%2FDdSetCtrl.js" target="_blank">dd-set</a> - set the controller property value</li>
+        <li><a href="https://stackblitz.com/edit/dodo-examples?file=src%2Fviews%2Fpages%2FddListeners%2Fdd-model.html,src%2Fcontrollers%2FddListeners%2FDdModelCtrl.js" target="_blank">dd-model</a> - use dd-model in different form tags: input, checkbox, radio, select, textarea</li>
+        <li><a href="https://stackblitz.com/edit/dodo-examples?file=src%2Fviews%2Fpages%2FddListeners%2Fdd-model-dd-set.html,src%2Fcontrollers%2FddListeners%2FDdModelDdSetCtrl.js" target="_blank">dd-model &amp; dd-set</a> - dd-model as replacement for dd-set with dd-value</li>
+      </ul>
+
+    </div>
+  </div>
+
+
+  <!-- menu -->
+  <div class="col-3">
+    <div id="api-menu" class="d-none d-sm-block">
+      <ul>
+        <li><a href="#instance">Instance</a></li>
+        <li><a href="#properties">Properties</a></li>
+        <li>
+          Directives
+          <ul>
+            <li><a href="#dd-href">dd-href</a></li>
+            <li><a href="#dd-set">dd-set</a></li>
+            <li><a href="#dd-model">dd-model</a></li>
+            <li><a href="#dd-click">dd-click</a></li>
+            <li><a href="#dd-enter">dd-enter</a></li>
+            <li><a href="#dd-keyup">dd-keyup</a></li>
+            <li><a href="#dd-change">dd-change</a></li>
+            <li><a href="#dd-evt">dd-evt</a></li>
+            <li><a href="#dd-outclick">dd-outclick ★</a></li>
+            <li><a href="#dd-intersect">dd-intersect ★</a></li>
+            <li><a href="#dd-swipe">dd-swipe ★</a></li>
+          </ul>
+        </li>
+        <li><a href="#stackblitz-examples">Stackblitz Examples</a></li>
+      </ul>
+      <br>
+      <small style="color:green">★ New in v1.5</small>
+    </div>
+  </div>
+
+</div>
