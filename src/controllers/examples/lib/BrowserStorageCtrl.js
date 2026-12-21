@@ -1,10 +1,12 @@
-import { Controller, corelib } from '@mikosoft/dodo';
+import { corelib } from '@mikosoft/dodo';
 import footer from '/views/inc/footer.html?raw';
 import sidebar from '/views/inc/sidebar-examples.html?raw';
 import browserstorage from '/views/pages/examples/lib/browserstorage.html?raw';
+import ExampleCtrl from '../ExampleCtrl.js';
+import ctrlSrc from './BrowserStorageCtrl.js?raw';
 
 
-export default class BrowserStorageCtrl extends Controller {
+export default class BrowserStorageCtrl extends ExampleCtrl {
 
   constructor(app) {
     super();
@@ -28,6 +30,7 @@ export default class BrowserStorageCtrl extends Controller {
       storageType: 'local'
     };
     this.storage = new corelib.BrowserStorage(browserStorageOpts, true);
+    this.loadSourceCode(ctrlSrc, browserstorage);
   }
 
   async __rend(trx) {
@@ -45,11 +48,14 @@ export default class BrowserStorageCtrl extends Controller {
         this.storage = new corelib.BrowserStorage(browserStorageOpts, true);
       }
     });
+    if (window.hljs) window.hljs.highlightAll();
   }
 
   async __destroy(trx) {
     this.$model.mainClass = [''];
     this.$model.activeExample = '';
+    this.$model.ctrlSrc = '';
+    this.$model.viewSrc = '';
   }
 
 

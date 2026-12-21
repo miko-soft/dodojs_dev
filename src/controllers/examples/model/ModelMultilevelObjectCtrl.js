@@ -1,12 +1,13 @@
-import { Controller } from '@mikosoft/dodo';
 import navbar from '/views/inc/navbar.html?raw';
 import footer from '/views/inc/footer.html?raw';
 import sidebar from '/views/inc/sidebar-examples.html?raw';
 import ddModelMultilevelObject from '/views/pages/examples/model/multilevel-object.html?raw';
+import ExampleCtrl from '../ExampleCtrl.js';
+import ctrlSrc from './ModelMultilevelObjectCtrl.js?raw';
 
 
 
-export default class ModelMultilevelObjectCtrl extends Controller {
+export default class ModelMultilevelObjectCtrl extends ExampleCtrl {
 
   constructor(app) {
     super();
@@ -28,15 +29,22 @@ export default class ModelMultilevelObjectCtrl extends Controller {
     this.$model.activeExample = 'model-multilevel-object';
     this.$model.car = { x: { y: { z: { w: {} } } } }; // this will not trigger render() method because the $model is initialised in __init()
     console.log('this.$model::', this.$model);
+    this.loadSourceCode(ctrlSrc, ddModelMultilevelObject);
   }
 
   async __rend(trx) {
     await this.render();
   }
 
+
+  async __postrend(trx) {
+    if (window.hljs) window.hljs.highlightAll();
+  }
   async __destroy() {
     this.$model.mainClass = [''];
     this.$model.activeExample = '';
+    this.$model.ctrlSrc = '';
+    this.$model.viewSrc = '';
   }
 
 

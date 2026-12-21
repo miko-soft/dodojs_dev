@@ -1,12 +1,13 @@
-import { Controller } from '@mikosoft/dodo';
 import navbar from '/views/inc/navbar.html?raw';
 import footer from '/views/inc/footer.html?raw';
 import sidebar from '/views/inc/sidebar-examples.html?raw';
 import ddEachOption from '/views/pages/examples/ddCloners/dd-each-option.html?raw';
+import ExampleCtrl from '../ExampleCtrl.js';
+import ctrlSrc from './DdEachOptionCtrl.js?raw';
 
 
 
-export default class DdEachOptionCtrl extends Controller {
+export default class DdEachOptionCtrl extends ExampleCtrl {
 
   constructor(app) {
     super();
@@ -28,15 +29,22 @@ export default class DdEachOptionCtrl extends Controller {
     this.$model.mainClass = ['container-fluid'];
     this.$model.activeExample = 'ddcloners-dd-each-option';
     this.$model.autos = [];
+    this.loadSourceCode(ctrlSrc, ddEachOption);
   }
 
   async __rend(trx) {
     await this.render();
   }
 
+
+  async __postrend(trx) {
+    if (window.hljs) window.hljs.highlightAll();
+  }
   async __destroy() {
     this.$model.mainClass = [''];
     this.$model.activeExample = '';
+    this.$model.ctrlSrc = '';
+    this.$model.viewSrc = '';
   }
 
 

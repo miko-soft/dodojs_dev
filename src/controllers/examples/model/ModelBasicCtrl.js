@@ -1,12 +1,13 @@
-import { Controller } from '@mikosoft/dodo';
 import navbar from '/views/inc/navbar.html?raw';
 import footer from '/views/inc/footer.html?raw';
 import sidebar from '/views/inc/sidebar-examples.html?raw';
 import modelBasic from '/views/pages/examples/model/basic.html?raw';
+import ExampleCtrl from '../ExampleCtrl.js';
+import ctrlSrc from './ModelBasicCtrl.js?raw';
 
 
 
-export default class ModelBasicCtrl extends Controller {
+export default class ModelBasicCtrl extends ExampleCtrl {
 
   constructor(app) {
     super();
@@ -30,15 +31,22 @@ export default class ModelBasicCtrl extends Controller {
     this.$model.user = { name: 'John Doe', age: 11 }; // this will not trigger render() method because the $model is initialised in __init()
     this.$model.pets = [];
     console.log('this.$model::', this.$model);
+    this.loadSourceCode(ctrlSrc, modelBasic);
   }
 
   async __rend(trx) {
     await this.render();
   }
 
+
+  async __postrend(trx) {
+    if (window.hljs) window.hljs.highlightAll();
+  }
   async __destroy() {
     this.$model.mainClass = [''];
     this.$model.activeExample = '';
+    this.$model.ctrlSrc = '';
+    this.$model.viewSrc = '';
   }
 
 

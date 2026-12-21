@@ -1,11 +1,13 @@
-import { Controller, corelib } from '@mikosoft/dodo';
+import { corelib } from '@mikosoft/dodo';
 import footer from '/views/inc/footer.html?raw';
 import sidebar from '/views/inc/sidebar-examples.html?raw';
 import libForm from '/views/pages/examples/lib/form.html?raw';
+import ExampleCtrl from '../ExampleCtrl.js';
+import ctrlSrc from './FormCtrl.js?raw';
 
 
 
-export default class FormCtrl extends Controller {
+export default class FormCtrl extends ExampleCtrl {
 
   constructor(app) {
     super();
@@ -38,15 +40,22 @@ export default class FormCtrl extends Controller {
     this.$model.plants = [];
 
     this.sleep = corelib.util.sleep;
+    this.loadSourceCode(ctrlSrc, libForm);
   }
 
   async __rend(trx) {
     await this.render();
   }
 
+
+  async __postrend(trx) {
+    if (window.hljs) window.hljs.highlightAll();
+  }
   async __destroy(trx) {
     this.$model.mainClass = [''];
     this.$model.activeExample = '';
+    this.$model.ctrlSrc = '';
+    this.$model.viewSrc = '';
   }
 
 

@@ -1,12 +1,13 @@
-import { Controller } from '@mikosoft/dodo';
 import navbar from '/views/inc/navbar.html?raw';
 import footer from '/views/inc/footer.html?raw';
 import sidebar from '/views/inc/sidebar-examples.html?raw';
 import ddIntersect from '/views/pages/examples/ddListeners/dd-intersect.html?raw';
+import ExampleCtrl from '../ExampleCtrl.js';
+import ctrlSrc from './DdIntersectCtrl.js?raw';
 
 
 
-export default class DdIntersectCtrl extends Controller {
+export default class DdIntersectCtrl extends ExampleCtrl {
 
   constructor(app) {
     super();
@@ -33,15 +34,22 @@ export default class DdIntersectCtrl extends Controller {
     this.$model.counter = 0;
     this.$model.counterRunning = false;
     this.$model.sentinelHits = 0;
+    this.loadSourceCode(ctrlSrc, ddIntersect);
   }
 
   async __rend(trx) {
     await this.render();
   }
 
+
+  async __postrend(trx) {
+    if (window.hljs) window.hljs.highlightAll();
+  }
   async __destroy() {
     this.$model.mainClass = [''];
     this.$model.activeExample = '';
+    this.$model.ctrlSrc = '';
+    this.$model.viewSrc = '';
   }
 
 

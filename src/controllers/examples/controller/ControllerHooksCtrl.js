@@ -1,12 +1,14 @@
-import { Controller, corelib } from '@mikosoft/dodo';
+import { corelib } from '@mikosoft/dodo';
 import navbar from '/views/inc/navbar.html?raw';
 import footer from '/views/inc/footer.html?raw';
 import sidebar from '/views/inc/sidebar-examples.html?raw';
 import hooks from '/views/pages/examples/controller/hooks.html?raw';
+import ExampleCtrl from '../ExampleCtrl.js';
+import ctrlSrc from './ControllerHooksCtrl.js?raw';
 
 
 
-export default class ControllerHooksCtrl extends Controller {
+export default class ControllerHooksCtrl extends ExampleCtrl {
 
   constructor(app) {
     super();
@@ -32,6 +34,7 @@ export default class ControllerHooksCtrl extends Controller {
     console.log('__init() --trx::', trx);
     console.log('__init() --navig::', corelib.navig);
     console.log('__init() --ctrl::', this);
+    this.loadSourceCode(ctrlSrc, hooks);
   }
 
   async __rend(trx) {
@@ -43,6 +46,7 @@ export default class ControllerHooksCtrl extends Controller {
 
   async __postrend(trx) {
     console.log('__postrend() --trx::', trx);
+    if (window.hljs) window.hljs.highlightAll();
   }
 
   async __destroy() {
@@ -51,6 +55,8 @@ export default class ControllerHooksCtrl extends Controller {
     console.log('__destroy() --navig::', corelib.navig);
     this.unloadCSS(['https://cdnjs.cloudflare.com/ajax/libs/prism/1.23.0/themes/prism-coy.min.css']);
     this.unloadJS();
+    this.$model.ctrlSrc = '';
+    this.$model.viewSrc = '';
   }
 
 }

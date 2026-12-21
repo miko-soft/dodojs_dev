@@ -1,9 +1,11 @@
-import { Controller, corelib } from '@mikosoft/dodo';
+import { corelib } from '@mikosoft/dodo';
 import footer from '/views/inc/footer.html?raw';
 import sidebar from '/views/inc/sidebar-examples.html?raw';
 import paginator from '/views/pages/examples/lib/paginator.html?raw';
+import ExampleCtrl from '../ExampleCtrl.js';
+import ctrlSrc from './PaginatorCtrl.js?raw';
 
-export default class PaginatorCtrl extends Controller {
+export default class PaginatorCtrl extends ExampleCtrl {
 
   constructor(app) {
     super();
@@ -25,17 +27,24 @@ export default class PaginatorCtrl extends Controller {
     this.$model.activeExample = 'lib-paginator';
     this.paginator = new corelib.Paginator(3, ['w3-red']);
     await this.openPage(1);
+    this.loadSourceCode(ctrlSrc, paginator);
   }
 
   async __rend(trx) {
     await this.render();
   }
 
+
+  async __postrend(trx) {
+    if (window.hljs) window.hljs.highlightAll();
+  }
   __destroy() {
     this.$model.mainClass = [''];
     this.$model.activeExample = '';
     this.unloadCSS('https://www.w3schools.com/w3css/4/w3.css');
     corelib.navig.reload(); // reload page to completely unload css
+    this.$model.ctrlSrc = '';
+    this.$model.viewSrc = '';
   }
 
 

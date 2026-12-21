@@ -1,12 +1,13 @@
-import { Controller } from '@mikosoft/dodo';
 import footer from '/views/inc/footer.html?raw';
 import sidebar from '/views/inc/sidebar-examples.html?raw';
 import exejs from '/views/pages/examples/view/exejs.html?raw';
 import jsContent from '/public/js/dom-test.js?raw';
+import ExampleCtrl from '../ExampleCtrl.js';
+import ctrlSrc from './ViewExeJSCtrl.js?raw';
 
 
 
-export default class ViewExeJSCtrl extends Controller {
+export default class ViewExeJSCtrl extends ExampleCtrl {
 
   constructor(app) {
     super();
@@ -25,15 +26,22 @@ export default class ViewExeJSCtrl extends Controller {
   async __init(trx) {
     this.$model.mainClass = ['container-fluid'];
     this.$model.activeExample = 'view-exejs';
+    this.loadSourceCode(ctrlSrc, exejs);
   }
 
   async __rend(trx) {
     await this.render();
   }
 
+
+  async __postrend(trx) {
+    if (window.hljs) window.hljs.highlightAll();
+  }
   async __destroy(trx) {
     this.$model.mainClass = [''];
     this.$model.activeExample = '';
+    this.$model.ctrlSrc = '';
+    this.$model.viewSrc = '';
   }
 
   async exeJS_test() {

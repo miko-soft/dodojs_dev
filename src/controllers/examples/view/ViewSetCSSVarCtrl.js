@@ -1,11 +1,12 @@
-import { Controller } from '@mikosoft/dodo';
 import footer from '/views/inc/footer.html?raw';
 import sidebar from '/views/inc/sidebar-examples.html?raw';
 import setcssvar from '/views/pages/examples/view/setcssvar.html?raw';
+import ExampleCtrl from '../ExampleCtrl.js';
+import ctrlSrc from './ViewSetCSSVarCtrl.js?raw';
 
 
 
-export default class ViewSetCSSVarCtrl extends Controller {
+export default class ViewSetCSSVarCtrl extends ExampleCtrl {
 
   constructor(app) {
     super();
@@ -26,15 +27,22 @@ export default class ViewSetCSSVarCtrl extends Controller {
   async __init(trx) {
     this.$model.mainClass = ['container-fluid'];
     this.$model.activeExample = 'view-setcssvar';
+    this.loadSourceCode(ctrlSrc, setcssvar);
   }
 
   async __rend(trx) {
     await this.render();
   }
 
+
+  async __postrend(trx) {
+    if (window.hljs) window.hljs.highlightAll();
+  }
   async __destroy(trx) {
     this.$model.mainClass = [''];
     this.$model.activeExample = '';
+    this.$model.ctrlSrc = '';
+    this.$model.viewSrc = '';
   }
 
   setBlue() { this.setCSSVar('--demo-color', '#3498db'); }

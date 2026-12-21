@@ -1,12 +1,13 @@
-import { Controller } from '@mikosoft/dodo';
 import navbar from '/views/inc/navbar.html?raw';
 import footer from '/views/inc/footer.html?raw';
 import sidebar from '/views/inc/sidebar-examples.html?raw';
 import ddRepeat from '/views/pages/examples/ddCloners/dd-repeat.html?raw';
+import ExampleCtrl from '../ExampleCtrl.js';
+import ctrlSrc from './DdRepeatCtrl.js?raw';
 
 
 
-export default class DdRepeatCtrl extends Controller {
+export default class DdRepeatCtrl extends ExampleCtrl {
 
   constructor(app) {
     super();
@@ -29,15 +30,22 @@ export default class DdRepeatCtrl extends Controller {
     this.$model.activeExample = 'ddcloners-dd-repeat';
     this.$model.myNumberA = 2;
     this.$model.myNumberB = 4;
+    this.loadSourceCode(ctrlSrc, ddRepeat);
   }
 
   async __rend(trx) {
     await this.render();
   }
 
+
+  async __postrend(trx) {
+    if (window.hljs) window.hljs.highlightAll();
+  }
   async __destroy() {
     this.$model.mainClass = [''];
     this.$model.activeExample = '';
+    this.$model.ctrlSrc = '';
+    this.$model.viewSrc = '';
   }
 
 

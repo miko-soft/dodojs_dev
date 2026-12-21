@@ -1,11 +1,12 @@
-import { Controller } from '@mikosoft/dodo';
 import footer from '/views/inc/footer.html?raw';
 import sidebar from '/views/inc/sidebar-examples.html?raw';
 import scrollto from '/views/pages/examples/view/scrollto.html?raw';
+import ExampleCtrl from '../ExampleCtrl.js';
+import ctrlSrc from './ViewScrollToCtrl.js?raw';
 
 
 
-export default class ViewScrollToCtrl extends Controller {
+export default class ViewScrollToCtrl extends ExampleCtrl {
 
   constructor(app) {
     super();
@@ -24,15 +25,22 @@ export default class ViewScrollToCtrl extends Controller {
   async __init(trx) {
     this.$model.mainClass = ['container-fluid'];
     this.$model.activeExample = 'view-scrollto';
+    this.loadSourceCode(ctrlSrc, scrollto);
   }
 
   async __rend(trx) {
     await this.render();
   }
 
+
+  async __postrend(trx) {
+    if (window.hljs) window.hljs.highlightAll();
+  }
   async __destroy(trx) {
     this.$model.mainClass = [''];
     this.$model.activeExample = '';
+    this.$model.ctrlSrc = '';
+    this.$model.viewSrc = '';
   }
 
   toSection1() { this.scrollTo('#section1'); }

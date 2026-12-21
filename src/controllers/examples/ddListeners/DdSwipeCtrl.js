@@ -1,12 +1,13 @@
-import { Controller } from '@mikosoft/dodo';
 import navbar from '/views/inc/navbar.html?raw';
 import footer from '/views/inc/footer.html?raw';
 import sidebar from '/views/inc/sidebar-examples.html?raw';
 import ddSwipe from '/views/pages/examples/ddListeners/dd-swipe.html?raw';
+import ExampleCtrl from '../ExampleCtrl.js';
+import ctrlSrc from './DdSwipeCtrl.js?raw';
 
 
 
-export default class DdSwipeCtrl extends Controller {
+export default class DdSwipeCtrl extends ExampleCtrl {
 
   constructor(app) {
     super();
@@ -33,15 +34,22 @@ export default class DdSwipeCtrl extends Controller {
     this.$model.drawerOpen = false;
 
     this.$model.anySwipeLog = 'Swipe anywhere in the bottom box to detect direction.';
+    this.loadSourceCode(ctrlSrc, ddSwipe);
   }
 
   async __rend(trx) {
     await this.render();
   }
 
+
+  async __postrend(trx) {
+    if (window.hljs) window.hljs.highlightAll();
+  }
   async __destroy() {
     this.$model.mainClass = [''];
     this.$model.activeExample = '';
+    this.$model.ctrlSrc = '';
+    this.$model.viewSrc = '';
   }
 
 

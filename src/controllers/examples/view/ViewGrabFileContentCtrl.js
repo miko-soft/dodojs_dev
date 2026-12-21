@@ -1,14 +1,15 @@
-import { Controller } from '@mikosoft/dodo';
 import footer from '/views/inc/footer.html?raw';
 import sidebar from '/views/inc/sidebar-examples.html?raw';
 import grabFileContent from '/views/pages/examples/view/grabFileContent.html?raw';
+import ExampleCtrl from '../ExampleCtrl.js';
+import ctrlSrc from './ViewGrabFileContentCtrl.js?raw';
 // import part1 from '/views/pages/examples/view/test/part1.html?raw';
 // import part2 from '/views/pages/examples/view/test/part2.html?raw';
 // import part3 from '/views/pages/examples/view/test/part3.html?raw';
 
 
 
-export default class ViewGrabFileContentCtrl extends Controller {
+export default class ViewGrabFileContentCtrl extends ExampleCtrl {
 
   constructor(app) {
     super();
@@ -38,15 +39,22 @@ export default class ViewGrabFileContentCtrl extends Controller {
   async __init(trx) {
     this.$model.mainClass = ['container-fluid'];
     this.$model.activeExample = 'view-grabfilecontent';
+    this.loadSourceCode(ctrlSrc, grabFileContent);
   }
 
   async __rend(trx) {
     await this.render();
   }
 
+
+  async __postrend(trx) {
+    if (window.hljs) window.hljs.highlightAll();
+  }
   async __destroy(trx) {
     this.$model.mainClass = [''];
     this.$model.activeExample = '';
+    this.$model.ctrlSrc = '';
+    this.$model.viewSrc = '';
   }
 
 }

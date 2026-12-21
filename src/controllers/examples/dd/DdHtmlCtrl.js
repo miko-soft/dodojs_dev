@@ -1,12 +1,13 @@
-import { Controller } from '@mikosoft/dodo';
 import navbar from '/views/inc/navbar.html?raw';
 import footer from '/views/inc/footer.html?raw';
 import sidebar from '/views/inc/sidebar-examples.html?raw';
 import ddHtml from '/views/pages/examples/dd/dd-html.html?raw';
+import ExampleCtrl from '../ExampleCtrl.js';
+import ctrlSrc from './DdHtmlCtrl.js?raw';
 
 
 
-export default class DdHtmlCtrl extends Controller {
+export default class DdHtmlCtrl extends ExampleCtrl {
 
   constructor(app) {
     super();
@@ -41,6 +42,7 @@ export default class DdHtmlCtrl extends Controller {
     this.$model.myHTML = '<b>bold text</b>';
 
     this.htmlWithDD = '<p dd-each="$model.pets --pet">{{pet}} <button dd-click="showPet(\'{{pet}}\')">show</button></p>';
+    this.loadSourceCode(ctrlSrc, ddHtml);
   }
 
   async __rend(trx) {
@@ -50,10 +52,13 @@ export default class DdHtmlCtrl extends Controller {
   async __destroy(trx) {
     this.$model.mainClass = [''];
     this.$model.activeExample = '';
+    this.$model.ctrlSrc = '';
+    this.$model.viewSrc = '';
   }
 
   async __postrend() {
     this.$model.pets = ['cat', 'rabbit', 'dog'];
+    if (window.hljs) window.hljs.highlightAll();
   }
 
 

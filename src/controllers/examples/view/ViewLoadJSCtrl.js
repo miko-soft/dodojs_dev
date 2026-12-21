@@ -1,11 +1,13 @@
-import { Controller, corelib } from '@mikosoft/dodo';
+import { corelib } from '@mikosoft/dodo';
 import footer from '/views/inc/footer.html?raw';
 import sidebar from '/views/inc/sidebar-examples.html?raw';
 import loadJS from '/views/pages/examples/view/loadJS.html?raw';
+import ExampleCtrl from '../ExampleCtrl.js';
+import ctrlSrc from './ViewLoadJSCtrl.js?raw';
 
 
 
-export default class ViewLoadJSCtrl extends Controller {
+export default class ViewLoadJSCtrl extends ExampleCtrl {
 
   constructor(app) {
     super();
@@ -24,16 +26,23 @@ export default class ViewLoadJSCtrl extends Controller {
   async __init(trx) {
     this.$model.mainClass = ['container-fluid'];
     this.$model.activeExample = 'view-loadjs';
+    this.loadSourceCode(ctrlSrc, loadJS);
   }
 
   async __rend(trx) {
     await this.render();
   }
 
+
+  async __postrend(trx) {
+    if (window.hljs) window.hljs.highlightAll();
+  }
   async __destroy() {
     this.$model.mainClass = [''];
     this.$model.activeExample = '';
     this.unloadAllJS_test();
+    this.$model.ctrlSrc = '';
+    this.$model.viewSrc = '';
   }
 
 

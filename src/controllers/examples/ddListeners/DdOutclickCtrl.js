@@ -1,12 +1,13 @@
-import { Controller } from '@mikosoft/dodo';
 import navbar from '/views/inc/navbar.html?raw';
 import footer from '/views/inc/footer.html?raw';
 import sidebar from '/views/inc/sidebar-examples.html?raw';
 import ddOutclick from '/views/pages/examples/ddListeners/dd-outclick.html?raw';
+import ExampleCtrl from '../ExampleCtrl.js';
+import ctrlSrc from './DdOutclickCtrl.js?raw';
 
 
 
-export default class DdOutclickCtrl extends Controller {
+export default class DdOutclickCtrl extends ExampleCtrl {
 
   constructor(app) {
     super();
@@ -30,15 +31,22 @@ export default class DdOutclickCtrl extends Controller {
     this.$model.dropdownOpen = false;
     this.$model.dropdownOpen2 = false;
     this.$model.log = 'Click outside any open panel to close it.';
+    this.loadSourceCode(ctrlSrc, ddOutclick);
   }
 
   async __rend(trx) {
     await this.render();
   }
 
+
+  async __postrend(trx) {
+    if (window.hljs) window.hljs.highlightAll();
+  }
   async __destroy() {
     this.$model.mainClass = [''];
     this.$model.activeExample = '';
+    this.$model.ctrlSrc = '';
+    this.$model.viewSrc = '';
   }
 
 

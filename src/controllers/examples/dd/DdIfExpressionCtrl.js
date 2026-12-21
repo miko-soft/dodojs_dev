@@ -1,12 +1,13 @@
-import { Controller } from '@mikosoft/dodo';
 import navbar from '/views/inc/navbar.html?raw';
 import footer from '/views/inc/footer.html?raw';
 import sidebar from '/views/inc/sidebar-examples.html?raw';
 import main from '/views/pages/examples/dd/dd-if-expression.html?raw';
+import ExampleCtrl from '../ExampleCtrl.js';
+import ctrlSrc from './DdIfExpressionCtrl.js?raw';
 
 
 
-export default class DdIfExpressionCtrl extends Controller {
+export default class DdIfExpressionCtrl extends ExampleCtrl {
 
   constructor(app) {
     super();
@@ -39,15 +40,22 @@ export default class DdIfExpressionCtrl extends Controller {
     this.bool1 = true;
     this.bool2 = true;
     this.bool3 = false;
+    this.loadSourceCode(ctrlSrc, main);
   }
 
   async __rend(trx) {
     await this.render();
   }
 
+
+  async __postrend(trx) {
+    if (window.hljs) window.hljs.highlightAll();
+  }
   async __destroy(trx) {
     this.$model.mainClass = [''];
     this.$model.activeExample = '';
+    this.$model.ctrlSrc = '';
+    this.$model.viewSrc = '';
   }
 
 }

@@ -1,12 +1,13 @@
-import { Controller } from '@mikosoft/dodo';
 import navbar from '/views/inc/navbar.html?raw';
 import footer from '/views/inc/footer.html?raw';
 import sidebar from '/views/inc/sidebar-examples.html?raw';
 import ddVisible from '/views/pages/examples/dd/dd-visible.html?raw';
+import ExampleCtrl from '../ExampleCtrl.js';
+import ctrlSrc from './DdVisibleCtrl.js?raw';
 
 
 
-export default class DdVisibleCtrl extends Controller {
+export default class DdVisibleCtrl extends ExampleCtrl {
 
   constructor(app) {
     super();
@@ -33,15 +34,22 @@ export default class DdVisibleCtrl extends Controller {
     this.$model.n1 = 5;
     this.$model.n2 = 8;
     this.$model.a = 10;
+    this.loadSourceCode(ctrlSrc, ddVisible);
   }
 
   async __rend(trx) {
     await this.render();
   }
 
+
+  async __postrend(trx) {
+    if (window.hljs) window.hljs.highlightAll();
+  }
   async __destroy(trx) {
     this.$model.mainClass = [''];
     this.$model.activeExample = '';
+    this.$model.ctrlSrc = '';
+    this.$model.viewSrc = '';
   }
 
 

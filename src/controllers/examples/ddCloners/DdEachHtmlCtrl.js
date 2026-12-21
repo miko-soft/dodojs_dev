@@ -1,12 +1,13 @@
-import { Controller } from '@mikosoft/dodo';
 import navbar from '/views/inc/navbar.html?raw';
 import footer from '/views/inc/footer.html?raw';
 import sidebar from '/views/inc/sidebar-examples.html?raw';
 import main from '/views/pages/examples/ddCloners/dd-each-html.html?raw';
+import ExampleCtrl from '../ExampleCtrl.js';
+import ctrlSrc from './DdEachHtmlCtrl.js?raw';
 
 
 
-export default class DdEachHtmlCtrl extends Controller {
+export default class DdEachHtmlCtrl extends ExampleCtrl {
 
   constructor(app) {
     super();
@@ -33,15 +34,22 @@ export default class DdEachHtmlCtrl extends Controller {
       { name: 'Cloud Ltd', size: 3 },
       { name: 'Roto Ltd', size: 5 }
     ];
+    this.loadSourceCode(ctrlSrc, main);
   }
 
   async __rend(trx) {
     await this.render();
   }
 
+
+  async __postrend(trx) {
+    if (window.hljs) window.hljs.highlightAll();
+  }
   async __destroy() {
     this.$model.mainClass = [''];
     this.$model.activeExample = '';
+    this.$model.ctrlSrc = '';
+    this.$model.viewSrc = '';
   }
 
   changeCompanies() {

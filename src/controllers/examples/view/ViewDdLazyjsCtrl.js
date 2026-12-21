@@ -1,11 +1,12 @@
-import { Controller } from '@mikosoft/dodo';
 import footer from '/views/inc/footer.html?raw';
 import sidebar from '/views/inc/sidebar-examples.html?raw';
 import ddlazyjs from '/views/pages/examples/view/ddlazyjs.html?raw';
+import ExampleCtrl from '../ExampleCtrl.js';
+import ctrlSrc from './ViewDdLazyjsCtrl.js?raw';
 
 
 
-export default class ViewDdLazyjsCtrl extends Controller {
+export default class ViewDdLazyjsCtrl extends ExampleCtrl {
 
   constructor(app) {
     super();
@@ -28,6 +29,7 @@ export default class ViewDdLazyjsCtrl extends Controller {
     this.$model.mainClass = ['container-fluid'];
     this.$model.activeExample = 'view-ddlazyjs';
     console.log('\n++++++ HOOK __init()');
+    this.loadSourceCode(ctrlSrc, ddlazyjs);
   }
 
   async __rend(trx) {
@@ -36,11 +38,14 @@ export default class ViewDdLazyjsCtrl extends Controller {
 
   async __postrend() {
     console.log('\n++++++ HOOK __postrend()');
+    if (window.hljs) window.hljs.highlightAll();
   }
 
   async __destroy(trx) {
     this.$model.mainClass = [''];
     this.$model.activeExample = '';
+    this.$model.ctrlSrc = '';
+    this.$model.viewSrc = '';
   }
 
 }

@@ -13,7 +13,7 @@
     "inst": "rm -rf node_modules && rm -f package-lock.json && npm install --prefer-online"
   },
   "dependencies": {
-    "@mikosoft/dodo": "^1.5.1",
+    "@mikosoft/dodo": "file:../dodo",
     "@mikosoft/spa-server": "^2.2.1"
   },
   "devDependencies": {

@@ -1,11 +1,12 @@
-import { Controller } from '@mikosoft/dodo';
 import footer from '/views/inc/footer.html?raw';
 import sidebar from '/views/inc/sidebar-examples.html?raw';
 import setfavicon from '/views/pages/examples/view/setfavicon.html?raw';
+import ExampleCtrl from '../ExampleCtrl.js';
+import ctrlSrc from './ViewSetFaviconCtrl.js?raw';
 
 
 
-export default class ViewSetFaviconCtrl extends Controller {
+export default class ViewSetFaviconCtrl extends ExampleCtrl {
 
   constructor(app) {
     super();
@@ -24,16 +25,23 @@ export default class ViewSetFaviconCtrl extends Controller {
   async __init(trx) {
     this.$model.mainClass = ['container-fluid'];
     this.$model.activeExample = 'view-setfavicon';
+    this.loadSourceCode(ctrlSrc, setfavicon);
   }
 
   async __rend(trx) {
     await this.render();
   }
 
+
+  async __postrend(trx) {
+    if (window.hljs) window.hljs.highlightAll();
+  }
   async __destroy() {
     this.$model.mainClass = [''];
     this.$model.activeExample = '';
     this.setFavicon('/favicon.png');
+    this.$model.ctrlSrc = '';
+    this.$model.viewSrc = '';
   }
 
   setFaviconRed() {

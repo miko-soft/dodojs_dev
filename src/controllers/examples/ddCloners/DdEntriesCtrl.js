@@ -1,12 +1,13 @@
-import { Controller } from '@mikosoft/dodo';
 import navbar from '/views/inc/navbar.html?raw';
 import footer from '/views/inc/footer.html?raw';
 import sidebar from '/views/inc/sidebar-examples.html?raw';
 import ddEntries from '/views/pages/examples/ddCloners/dd-entries.html?raw';
+import ExampleCtrl from '../ExampleCtrl.js';
+import ctrlSrc from './DdEntriesCtrl.js?raw';
 
 
 
-export default class DdEntriesCtrl extends Controller {
+export default class DdEntriesCtrl extends ExampleCtrl {
 
   constructor(app) {
     super();
@@ -41,15 +42,22 @@ export default class DdEntriesCtrl extends Controller {
         { name: 'rabbit', age: 1 }
       ]
     };
+    this.loadSourceCode(ctrlSrc, ddEntries);
   }
 
   async __rend(trx) {
     await this.render();
   }
 
+
+  async __postrend(trx) {
+    if (window.hljs) window.hljs.highlightAll();
+  }
   async __destroy() {
     this.$model.mainClass = [''];
     this.$model.activeExample = '';
+    this.$model.ctrlSrc = '';
+    this.$model.viewSrc = '';
   }
 
 }

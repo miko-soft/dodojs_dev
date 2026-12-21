@@ -1,12 +1,13 @@
-import { Controller } from '@mikosoft/dodo';
 import navbar from '/views/inc/navbar.html?raw';
 import footer from '/views/inc/footer.html?raw';
 import sidebar from '/views/inc/sidebar-examples.html?raw';
 import ddTitle from '/views/pages/examples/dd/dd-title.html?raw';
+import ExampleCtrl from '../ExampleCtrl.js';
+import ctrlSrc from './DdTitleCtrl.js?raw';
 
 
 
-export default class DdTitleCtrl extends Controller {
+export default class DdTitleCtrl extends ExampleCtrl {
 
   constructor(app) {
     super();
@@ -29,15 +30,22 @@ export default class DdTitleCtrl extends Controller {
     this.$model.activeExample = 'dd-title';
     this.myTitle = 'This is a tooltip from a controller property';
     this.$model.tip = 'Model-driven tooltip text';
+    this.loadSourceCode(ctrlSrc, ddTitle);
   }
 
   async __rend(trx) {
     await this.render();
   }
 
+
+  async __postrend(trx) {
+    if (window.hljs) window.hljs.highlightAll();
+  }
   async __destroy(trx) {
     this.$model.mainClass = [''];
     this.$model.activeExample = '';
+    this.$model.ctrlSrc = '';
+    this.$model.viewSrc = '';
   }
 
 

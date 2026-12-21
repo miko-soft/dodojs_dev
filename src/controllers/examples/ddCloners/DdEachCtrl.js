@@ -1,12 +1,13 @@
-import { Controller } from '@mikosoft/dodo';
 import navbar from '/views/inc/navbar.html?raw';
 import footer from '/views/inc/footer.html?raw';
 import sidebar from '/views/inc/sidebar-examples.html?raw';
 import ddEach from '/views/pages/examples/ddCloners/dd-each.html?raw';
+import ExampleCtrl from '../ExampleCtrl.js';
+import ctrlSrc from './DdEachCtrl.js?raw';
 
 
 
-export default class DdEachCtrl extends Controller {
+export default class DdEachCtrl extends ExampleCtrl {
 
   constructor(app) {
     super();
@@ -34,15 +35,22 @@ export default class DdEachCtrl extends Controller {
       { name: 'toyota', year: 1931 },
       { name: 'wv', year: 1978 },
     ];
+    this.loadSourceCode(ctrlSrc, ddEach);
   }
 
   async __rend(trx) {
     await this.render();
   }
 
+
+  async __postrend(trx) {
+    if (window.hljs) window.hljs.highlightAll();
+  }
   async __destroy() {
     this.$model.mainClass = [''];
     this.$model.activeExample = '';
+    this.$model.ctrlSrc = '';
+    this.$model.viewSrc = '';
   }
 
 

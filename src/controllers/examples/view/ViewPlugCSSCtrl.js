@@ -1,11 +1,12 @@
-import { Controller } from '@mikosoft/dodo';
 import footer from '/views/inc/footer.html?raw';
 import sidebar from '/views/inc/sidebar-examples.html?raw';
 import plugcss from '/views/pages/examples/view/plugcss.html?raw';
+import ExampleCtrl from '../ExampleCtrl.js';
+import ctrlSrc from './ViewPlugCSSCtrl.js?raw';
 
 
 
-export default class ViewPlugCSSCtrl extends Controller {
+export default class ViewPlugCSSCtrl extends ExampleCtrl {
 
   constructor(app) {
     super();
@@ -33,16 +34,23 @@ export default class ViewPlugCSSCtrl extends Controller {
   async __init(trx) {
     this.$model.mainClass = ['container-fluid'];
     this.$model.activeExample = 'view-plugcss';
+    this.loadSourceCode(ctrlSrc, plugcss);
   }
 
   async __rend(trx) {
     await this.render();
   }
 
+
+  async __postrend(trx) {
+    if (window.hljs) window.hljs.highlightAll();
+  }
   async __destroy() {
     this.$model.mainClass = [''];
     this.$model.activeExample = '';
     this.unplugCSS('#my-css');
+    this.$model.ctrlSrc = '';
+    this.$model.viewSrc = '';
   }
 
 }

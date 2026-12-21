@@ -1,11 +1,12 @@
-import { Controller } from '@mikosoft/dodo';
 import footer from '/views/inc/footer.html?raw';
 import sidebar from '/views/inc/sidebar-examples.html?raw';
 import preloadlink from '/views/pages/examples/view/preloadlink.html?raw';
+import ExampleCtrl from '../ExampleCtrl.js';
+import ctrlSrc from './ViewPreloadLinkCtrl.js?raw';
 
 
 
-export default class ViewPreloadLinkCtrl extends Controller {
+export default class ViewPreloadLinkCtrl extends ExampleCtrl {
 
   constructor(app) {
     super();
@@ -26,15 +27,22 @@ export default class ViewPreloadLinkCtrl extends Controller {
   async __init(trx) {
     this.$model.mainClass = ['container-fluid'];
     this.$model.activeExample = 'view-preloadlink';
+    this.loadSourceCode(ctrlSrc, preloadlink);
   }
 
   async __rend(trx) {
     await this.render();
   }
 
+
+  async __postrend(trx) {
+    if (window.hljs) window.hljs.highlightAll();
+  }
   async __destroy(trx) {
     this.$model.mainClass = [''];
     this.$model.activeExample = '';
+    this.$model.ctrlSrc = '';
+    this.$model.viewSrc = '';
   }
 
 }

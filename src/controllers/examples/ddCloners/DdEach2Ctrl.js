@@ -1,12 +1,13 @@
-import { Controller } from '@mikosoft/dodo';
 import navbar from '/views/inc/navbar.html?raw';
 import footer from '/views/inc/footer.html?raw';
 import sidebar from '/views/inc/sidebar-examples.html?raw';
 import main from '/views/pages/examples/ddCloners/dd-each2.html?raw';
+import ExampleCtrl from '../ExampleCtrl.js';
+import ctrlSrc from './DdEach2Ctrl.js?raw';
 
 
 
-export default class DdEach2Ctrl extends Controller {
+export default class DdEach2Ctrl extends ExampleCtrl {
 
   constructor(app) {
     super();
@@ -30,15 +31,22 @@ export default class DdEach2Ctrl extends Controller {
       { name: 'Peter', companies: ['Microsoft', 'IBM'] },
       { name: 'John', companies: ['Google', 'Yahoo'] }
     ];
+    this.loadSourceCode(ctrlSrc, main);
   }
 
   async __rend(trx) {
     await this.render();
   }
 
+
+  async __postrend(trx) {
+    if (window.hljs) window.hljs.highlightAll();
+  }
   async __destroy() {
     this.$model.mainClass = [''];
     this.$model.activeExample = '';
+    this.$model.ctrlSrc = '';
+    this.$model.viewSrc = '';
   }
 
 }

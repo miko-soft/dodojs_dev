@@ -1,12 +1,13 @@
-import { Controller } from '@mikosoft/dodo';
 import navbar from '/views/inc/navbar.html?raw';
 import footer from '/views/inc/footer.html?raw';
 import sidebar from '/views/inc/sidebar-examples.html?raw';
 import ddIfNested from '/views/pages/examples/dd/dd-if-nested.html?raw';
+import ExampleCtrl from '../ExampleCtrl.js';
+import ctrlSrc from './DdIfNestedCtrl.js?raw';
 
 
 
-export default class DdIfNestedCtrl extends Controller {
+export default class DdIfNestedCtrl extends ExampleCtrl {
 
   constructor(app) {
     super();
@@ -30,15 +31,22 @@ export default class DdIfNestedCtrl extends Controller {
     this.$model.activeExample = 'dd-if-nested';
     this.$model.varA = false;
     this.$model.varB = 5;
+    this.loadSourceCode(ctrlSrc, ddIfNested);
   }
 
   async __rend(trx) {
     await this.render();
   }
 
+
+  async __postrend(trx) {
+    if (window.hljs) window.hljs.highlightAll();
+  }
   async __destroy(trx) {
     this.$model.mainClass = [''];
     this.$model.activeExample = '';
+    this.$model.ctrlSrc = '';
+    this.$model.viewSrc = '';
   }
 
   check_varB(opt) {

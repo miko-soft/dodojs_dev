@@ -1,11 +1,12 @@
-import { Controller } from '@mikosoft/dodo';
 import footer from '/views/inc/footer.html?raw';
 import sidebar from '/views/inc/sidebar-examples.html?raw';
 import headsetters from '/views/pages/examples/view/headsetters.html?raw';
+import ExampleCtrl from '../ExampleCtrl.js';
+import ctrlSrc from './ViewHeadSettersCtrl.js?raw';
 
 
 
-export default class ViewHeadSettersCtrl extends Controller {
+export default class ViewHeadSettersCtrl extends ExampleCtrl {
 
   constructor(app) {
     super();
@@ -24,15 +25,22 @@ export default class ViewHeadSettersCtrl extends Controller {
   async __init(trx) {
     this.$model.mainClass = ['container-fluid'];
     this.$model.activeExample = 'view-headsetters';
+    this.loadSourceCode(ctrlSrc, headsetters);
   }
 
   async __rend(trx) {
     await this.render();
   }
 
+
+  async __postrend(trx) {
+    if (window.hljs) window.hljs.highlightAll();
+  }
   async __destroy(trx) {
     this.$model.mainClass = [''];
     this.$model.activeExample = '';
+    this.$model.ctrlSrc = '';
+    this.$model.viewSrc = '';
   }
 
 }

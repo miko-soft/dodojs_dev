@@ -1,11 +1,13 @@
-import { Controller, corelib } from '@mikosoft/dodo';
+import { corelib } from '@mikosoft/dodo';
 import footer from '/views/inc/footer.html?raw';
 import sidebar from '/views/inc/sidebar-examples.html?raw';
 import cookie from '/views/pages/examples/lib/cookie.html?raw';
+import ExampleCtrl from '../ExampleCtrl.js';
+import ctrlSrc from './CookieCtrl.js?raw';
 
 
 
-export default class CookieCtrl extends Controller {
+export default class CookieCtrl extends ExampleCtrl {
 
   constructor(app) {
     super();
@@ -34,15 +36,22 @@ export default class CookieCtrl extends Controller {
       sameSite: 'strict' // 'strict' for GET and POST, 'lax' only for POST
     };
     this.cookie = new corelib.Cookie(cookieOpts, true);
+    this.loadSourceCode(ctrlSrc, cookie);
   }
 
   async __rend(trx) {
     await this.render();
   }
 
+
+  async __postrend(trx) {
+    if (window.hljs) window.hljs.highlightAll();
+  }
   async __destroy(trx) {
     this.$model.mainClass = [''];
     this.$model.activeExample = '';
+    this.$model.ctrlSrc = '';
+    this.$model.viewSrc = '';
   }
 
 

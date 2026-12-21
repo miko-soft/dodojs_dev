@@ -1,11 +1,12 @@
-import { Controller } from '@mikosoft/dodo';
 import footer from '/views/inc/footer.html?raw';
 import sidebar from '/views/inc/sidebar-examples.html?raw';
 import setmetatag from '/views/pages/examples/view/setmetatag.html?raw';
+import ExampleCtrl from '../ExampleCtrl.js';
+import ctrlSrc from './ViewSetMetaTagCtrl.js?raw';
 
 
 
-export default class ViewSetMetaTagCtrl extends Controller {
+export default class ViewSetMetaTagCtrl extends ExampleCtrl {
 
   constructor(app) {
     super();
@@ -27,12 +28,17 @@ export default class ViewSetMetaTagCtrl extends Controller {
   async __init(trx) {
     this.$model.mainClass = ['container-fluid'];
     this.$model.activeExample = 'view-setmetatag';
+    this.loadSourceCode(ctrlSrc, setmetatag);
   }
 
   async __rend(trx) {
     await this.render();
   }
 
+
+  async __postrend(trx) {
+    if (window.hljs) window.hljs.highlightAll();
+  }
   async __destroy() {
     this.$model.mainClass = [''];
     this.$model.activeExample = '';
@@ -40,6 +46,8 @@ export default class ViewSetMetaTagCtrl extends Controller {
     this.removeMetaTag('og:title');
     this.removeMetaTag('og:image');
     this.removeMetaTag('og:description');
+    this.$model.ctrlSrc = '';
+    this.$model.viewSrc = '';
   }
 
   setRobotsNoindex() {
