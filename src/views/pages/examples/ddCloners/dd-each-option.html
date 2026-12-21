@@ -4,7 +4,7 @@
     <div class="book-content col-12 col-md-9 col-lg-10">
       <h1>dd-each select option</h1>
       Uses dd-each to generate OPTION elements inside a SELECT.
-      <br><b>Note:</b> The first option must be an empty placeholder: <i>&lt;option value=""&gt;&lt;/option&gt;</i>
+      <br><b>Note:</b> The first option can be an empty placeholder: <i>&lt;option value=""&gt;&lt;/option&gt;</i> but it is not required.
       <br><br>
 
       <button type="button" dd-click="generateAutos()">generate Autos</button>
@@ -18,14 +18,13 @@
 
       <br><br>
       <br>autos: <select name="autosN" dd-selected="$model.selected_id">
-        <option value=""></option>
+        <option value="">--choose--</option>
         <option dd-each="$model.autos --auto,key" value="{{auto.id}}" dd-text="setOptionText_1({{key}})"></option>
       </select>
 
 
       <br><br>
       <br>autos: <select name="autosN">
-        <option value=""></option>
         <option dd-each="$model.autos --auto,key" value="{{auto.id}}" dd-text="$model.autos[{{key}}].name"></option>
       </select>
       <div dd-view="#source-code"></div>

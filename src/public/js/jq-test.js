@@ -1,4 +1,5 @@
-$(document).ready(function () {
+document.addEventListener('DOMContentLoaded', function () {
   const msg = 'Some text from /public/js/jq-test.js';
-  $('#msgplace').text(msg);
+  const el = document.getElementById('msgplace');
+  if (el) { el.textContent = msg; }
 });

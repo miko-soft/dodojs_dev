@@ -5,6 +5,7 @@
       <h1>dd-data</h1>
 Sets a <b>data-*</b> attribute on an element. Use the <b>--suffix</b> option to specify the data attribute name.
 
+<div class="dd-data-examples">
 <h3>Controller property</h3>
 <i>Sets <code>data-id</code> using a controller property.</i>
 <br>dd-data="myId --id" &rarr; <span dd-data="myId --id" style="padding:4px 8px;background:#eef;border:1px solid #aaf">element</span>
@@ -14,7 +15,7 @@ Sets a <b>data-*</b> attribute on an element. Use the <b>--suffix</b> option to 
 <h3>Model</h3>
 <i>Sets <code>data-category</code> from a model property.</i>
 <br>dd-data="$model.category --category" &rarr;
-<div dd-data="$model.category --category" style="display:inline-block;padding:4px 8px;background:#efe;border:1px solid #afa">product card</div>
+<span dd-data="$model.category --category" style="display:inline-block;padding:4px 8px;background:#efe;border:1px solid #afa">product card</span>
 <br><button dd-click="changeCategory()">change category</button>
 
 <br><br>
@@ -35,14 +36,14 @@ Sets a <b>data-*</b> attribute on an element. Use the <b>--suffix</b> option to 
 <i>Data attributes set by dd-data are accessible via <code>dataset</code>.</i>
 <br>
 <button dd-data="myId --id" onclick="alert('data-id: ' + this.dataset.id)">Click to read data-id</button>
+</div>
 
-
-<style scoped>
-  div, span {
+<style>
+  .dd-data-examples span {
     margin-left: 8px;
   }
 
-  button {
+  .dd-data-examples button {
     margin: 4px;
   }
 </style>
